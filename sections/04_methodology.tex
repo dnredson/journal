@@ -98,7 +98,20 @@ The review includes 1,309 scaled first-pass scientific assessments, including 14
 
 \subsection{Classification and Data Extraction}
 \label{sec:extraction}
-% TODO: expand using frozen coding rules and evidence extraction schemas.
+The classification scheme separates the object under assessment from the property measured and the method used to produce evidence. The evaluation object identifies an LLM or LLM-based system, an evaluator, or an external application object. Study and contribution types distinguish methodological proposals, empirical analyses, benchmarks, and applications of existing measures. These distinctions prevent the use of an LLM as an evaluation tool from being conflated with validation of the LLM itself.
+
+The six lifecycle dimensions are input and specification, context and retrieval, process, agent and trajectory, output and response, conversation and interaction, and operational and system quality. Dimensions and their properties are coded as multiple labels when supported by the reported evidence. Architectural presence alone does not justify a dimension label: for example, a retrieval-augmented generation pipeline assessed only through its answers provides output evidence, not necessarily retrieval-quality evidence. Robustness, safety and security, fairness and bias, efficiency, and multimodality are recorded as cross-cutting properties.
+
+Assessment methods are classified independently of lifecycle dimensions, with the measurement protocol, reference, experimental conditions, and limitations recorded where available. Extraction distinguishes direct assessment of the target property, proxy evidence, and downstream outcomes. Operational measures and their joint analysis with quality are retained separately. A study may contribute multiple method or protocol groups, but repeated measurements do not constitute independent studies.
+
+Three further axes distinguish the scope of assessment (integration), the conditions of assessment (regime), and the empirical evaluation of the measurement instrument (evaluator reliability). Integration is not inferred from the number of dimensions reported; the use of an evaluator does not establish its reliability, and production deployment alone does not establish integrated assessment. The taxonomy section defines these axes and their categories in detail.
+
+Extraction records supporting passages and page locations, relevant models and system components, reported results, and limitations. Missing or ambiguous evidence is marked explicitly rather than inferred. Five appraisal items address the description of evaluation data, availability of comparison conditions or references, statistical reporting, availability of research artifacts, and discussion of limitations. These items characterize evidence quality and do not constitute automatic exclusion criteria.
+
+% Sources: promptsurvey@3395b16, protocol/codebook_v2.1.md sections 4--9;
+% scope amendment of 23 November 2026. The taxonomy section will expand
+% the controlled vocabulary without redefining the extraction rules.
+
 
 \subsection{Independent Validation}
 \label{sec:validation}
