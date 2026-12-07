@@ -42,7 +42,38 @@ The absence of complete historical query logs and database-specific raw counts l
 
 \subsection{Eligibility Criteria}
 \label{sec:eligibility}
-% TODO: expand from codebook v2.1 and the dated v2.2 addenda.
+Eligibility was assessed independently of topical relevance. Title and abstract screening identified potentially relevant records using a high-sensitivity criterion: insufficient information warranted further assessment rather than exclusion. Full-text eligibility required a retrievable report, reconciliation of publication versions, compliance with the temporal and language criteria, substantive relevance to the research questions, and verified publication status (Table~\ref{tab:eligibility}).
+
+\begin{table}[t]
+\caption{Eligibility criteria for the academic evidence base.}
+\label{tab:eligibility}
+\small
+\begin{tabular}{@{}p{0.21\linewidth}p{0.72\linewidth}@{}}
+\toprule
+Criterion & Requirement \\
+\midrule
+Period & Version of record from 1 January 2020 to the documented search execution date. Earlier foundational work is contextual unless a justified protocol exception applies. \\
+Language & English full text; metadata or abstract language alone does not justify exclusion. \\
+Publication & Scientific research articles in journals or conference/workshop proceedings with verifiable peer review; eligible original short research articles are not excluded solely by length or nomenclature. \\
+Identity & One canonical study, with duplicate reports and publication versions linked. \\
+Scientific scope & Substantive assessment of an LLM, LLM-based system, or its evaluation mechanism; relevant transferable methods and secondary studies are tracked separately. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The scope criterion admits both methodological contributions and explicit applications of existing evaluation methods. Assessment of a single quality property is sufficient when the measured object, property, method, and supporting evidence can be identified. Quality assessment need not be the study's principal contribution. Conversely, the presence of an LLM or a quantitative metric alone does not establish relevance. When an LLM is used as an auxiliary component, downstream application performance alone is insufficient to establish assessment of LLM quality.
+
+The synthesis distinguishes three eligible evidence categories: \emph{CORE}, substantive assessment of LLM-system quality or its evaluation mechanism; \emph{ADJACENT}, relevant transferable evaluation methods or quality relationships that do not meet the CORE criterion; and \emph{SECONDARY}, reviews and mappings relevant to LLM quality assessment. Only CORE studies enter the primary synthesis denominator. Adjacent and secondary evidence is analyzed separately, and experiments cited by secondary studies are not counted as independent observations.
+
+Publication eligibility requires evidence linking the study to an eligible published version and an applicable peer-review process. A DOI, repository deposit, or venue name alone is insufficient. Preprints with verified published counterparts are linked to the same study. Preprint-only reports, theses, dissertations, abstracts, and editorial correspondence fall outside the academic inclusion frame. Original peer-reviewed short articles are distinguished from letters to the editor. Unresolved publication evidence is recorded as pending rather than interpreted as proof that peer review did not occur.
+
+The scope and publication rules were clarified through amendments dated 23--24 November 2026 and applied retrospectively without overwriting historical decisions. Exclusions retain a primary reason and the stage at which it was established; unresolved cases remain identifiable in the audit trail.
+
+% Sources: promptsurvey@834c2b2, protocol/codebook_v2.1.md sections 2--4,
+% PQI_ADENDO_ESCOPO_TECNICAS_2026-11-23.md,
+% PQI_ADENDO_PEER_REVIEW_2026-11-23.md,
+% PQI_ADENDO_TIPOS_EDITORIAIS_2026-11-24.md.
+
 
 \subsection{Study Selection and Flow Accounting}
 \label{sec:selection}
