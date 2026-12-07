@@ -1,0 +1,14 @@
+\begin{tikzpicture}[
+  node distance=6mm,
+  stage/.style={draw,rounded corners=2pt,align=center,
+    text width=.76\linewidth,inner sep=5pt,font=\small},
+  every path/.style={>=stealth}
+]
+\node[stage] (catalogue) {Historical master catalogue\\\textbf{2,662 records}\\Raw retrieval totals not fully documented};
+\node[stage,below of=catalogue,node distance=22mm] (identity) {Identity reconciliation\\\textbf{2,529 proposed entities}\\Stage of duplicate removal not fully resolved};
+\node[stage,below of=identity,node distance=22mm] (assessment) {Scientific assessment\\\textbf{1,309 scaled first passes}\\Historical readings tracked separately};
+\node[stage,below of=assessment,node distance=22mm] (final) {Final eligibility and inclusion\\Pending human ratification};
+\draw[->] (catalogue) -- (identity);
+\draw[->,dashed] (identity) -- (assessment);
+\draw[->,dashed] (assessment) -- (final);
+\end{tikzpicture}

@@ -65,7 +65,7 @@ The scope criterion admits both methodological contributions and explicit applic
 
 The synthesis distinguishes three eligible evidence categories: \emph{CORE}, substantive assessment of LLM-system quality or its evaluation mechanism; \emph{ADJACENT}, relevant transferable evaluation methods or quality relationships that do not meet the CORE criterion; and \emph{SECONDARY}, reviews and mappings relevant to LLM quality assessment. Only CORE studies enter the primary synthesis denominator. Adjacent and secondary evidence is analyzed separately, and experiments cited by secondary studies are not counted as independent observations.
 
-Publication eligibility requires evidence linking the study to an eligible published version and an applicable peer-review process. A DOI, repository deposit, or venue name alone is insufficient. Preprints with verified published counterparts are linked to the same study. Preprint-only reports, theses, dissertations, abstracts, and editorial correspondence fall outside the academic inclusion frame. Original peer-reviewed short articles are distinguished from letters to the editor. Unresolved publication evidence is recorded as pending rather than interpreted as proof that peer review did not occur.
+Publication eligibility requires evidence linking the study to an eligible published version and an applicable peer-review process. A DOI, repository deposit, or venue name alone is insufficient. Preprints with verified published counterparts are linked to the same study. Preprint-only reports, abstracts, editorial correspondence, theses, and dissertations are excluded from the peer-reviewed article synthesis. Under a complementary-use amendment approved on 7 December 2026, defended and approved master's dissertations and doctoral theses may inform the discussion when their institutional provenance and scientific relevance are verified. They are tracked separately from the peer-reviewed evidence categories, and results duplicated in derived articles are not counted as independent evidence. Original peer-reviewed short articles are distinguished from letters to the editor. Unresolved publication evidence is recorded as pending rather than interpreted as proof that peer review did not occur.
 
 The scope and publication rules were clarified through amendments dated 23--24 November 2026 and applied retrospectively without overwriting historical decisions. Exclusions retain a primary reason and the stage at which it was established; unresolved cases remain identifiable in the audit trail.
 
@@ -77,8 +77,24 @@ The scope and publication rules were clarified through amendments dated 23--24 N
 
 \subsection{Study Selection and Flow Accounting}
 \label{sec:selection}
-% TODO: insert PRISMA diagram only after reconciliation of records, reports,
-% studies, exclusion stages and human-ratified decisions.
+The selection procedure distinguishes bibliographic records, publication reports, and underlying studies. The historical catalogue contains 2,662 records; identity reconciliation links duplicate files and publication versions using file hashes, DOI, title, authorship, and venue evidence. Identical files support document identity, whereas study-level equivalence requires bibliographic and version evidence. The reduction in catalogue entities cannot be attributed entirely to duplicate removal before screening.
+
+Selection proceeds through title and abstract screening, retrieval and bibliographic verification, full-text scientific assessment, and adjudication. Screening retains potentially relevant or uncertain records for further assessment. At full text, publication eligibility and scientific scope are checked separately. Decisions retain their supporting evidence and primary exclusion reason, with secondary reasons recorded when applicable.
+
+The review includes 1,309 scaled first-pass scientific assessments, including 147 residual representatives; these are assessment counts rather than final inclusions. Earlier pilot and adjudication records are retained separately and reconciled at study level. Independent bibliographic checks and sampled scientific assessments are validation subsets, not additional studies. Figure~\ref{fig:selection-working} distinguishes verified working counts from unresolved selection-flow quantities. The final PRISMA diagram will use stage-specific counts of records screened, reports sought and retrieved, full-text exclusions by reason, and eligible studies after reconciliation and human ratification.
+
+\begin{figure}[t]
+\centering
+\input{figures/selection_working}
+\caption{Working selection-accounting diagram. Counts describe documented review operations, not a finalized PRISMA flow; validation subsets are not additive.}
+\label{fig:selection-working}
+\Description{The historical catalogue contains 2662 records. Identity reconciliation yields 2529 proposed entities. There are 1309 scaled first-pass scientific assessments. Final selection counts remain pending.}
+\end{figure}
+
+% Replace working diagram with final PRISMA 2020 flow after ratification.
+% Counts source: promptsurvey@834c2b2, PROJECT_STATE.md and
+% final_reconciliation/PRISMA_provisorio.md.
+
 
 \subsection{Classification and Data Extraction}
 \label{sec:extraction}
