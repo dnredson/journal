@@ -18,11 +18,27 @@ The review also incorporates AI-assisted assessment involving ChatGPT and Claude
 \subsection{Search Strategy}
 \label{sec:search-strategy}
 
-The historical archive comprises 2,662 bibliographic records associated with 12 search blocks. The 50 sanitized screening batches have been reconciled with the master catalogue. The surviving search documentation confirms execution of block B1 in Google Scholar on 19 May 2026; complete execution provenance, exact filters, and raw counts by database and query were not recovered for the original campaign. A supplementary exploratory search on 23 November 2026 is documented separately and has not been incorporated into the frozen corpus.
+The historical search archive contains 2,662 bibliographic records distributed across 12 search blocks. Search terms were organized around different aspects of LLM quality assessment rather than a single general-purpose query. The surviving documentation confirms execution of block B1 in Google Scholar on 19 May 2026 and preserves the following expression in the historical planning and execution record:
 
-% TODO: reconcile all recoverable search strings, sources and dates with the
-% search archive; report unrecoverable provenance explicitly. Do not infer
-% historical execution or claim complete PRISMA-S compliance.
+\begin{quote}
+\small
+\texttt{("large language model" OR LLM) AND}\\
+\texttt{("prompt evaluation" OR "prompt quality" OR}\\
+\texttt{"prompt optimization") AND}\\
+\texttt{(metric OR benchmark OR framework)}
+\end{quote}
+
+Other platforms, including IEEE Xplore, ScienceDirect, ACM, Springer, and MDPI, appear in the planning records, but the surviving documentation does not establish which queries were executed on each platform. Accordingly, the imported block counts are reported as catalogue provenance, not as database-level retrieval totals. The 50 sanitized screening batches were reconciled against the master catalogue by record identifier and original block position.
+
+The eligibility protocol specifies English-language publications from 1 January 2020 to the recorded execution date of the applicable review run, subject to publication-status and scope checks. These criteria must be distinguished from search-engine filters: the latter cannot be fully reconstructed from the surviving historical exports.
+
+An exploratory supplementary search was documented on 23 November 2026 using seven web queries and one OpenAlex query. It identified 17 candidate leads that remain separate from the historical corpus. The search expressions, recorded filters, and access limitations are retained in the research archive. This supplementary activity does not establish exhaustive coverage of publications appearing after the original campaign.
+
+The absence of complete historical query logs and database-specific raw counts limits exact search reproducibility. We therefore distinguish verified catalogue provenance from incomplete search provenance and do not reconstruct missing retrieval counts from subsequent screening or deduplication results.
+
+% Evidence: promptsurvey@834c2b2, final_reconciliation/BUSCAS_DOCUMENTACAO.md.
+% TODO: include recoverable block counts and supplementary search log in
+% supplemental materials; retain unverified fields as explicitly unknown.
 
 \subsection{Eligibility Criteria}
 \label{sec:eligibility}
