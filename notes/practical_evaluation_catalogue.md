@@ -27,3 +27,7 @@ Select a publicly documented technique that explicitly assesses an LLM-system pr
 ## Next steps
 
 Verify exact metric formulas, reference requirements and version identifiers from official sources, link original scientific papers where available, and extract any independent comparative evidence without duplicating the academic corpus. Additional candidates to investigate include Google Vertex AI evaluation, AWS Bedrock evaluation, MLflow, Giskard, NVIDIA NeMo evaluators and benchmark harnesses. Treat these as leads, not verified capabilities. Produce a compact practice-oriented matrix for RQ2 and a supplementary metric catalogue; keep manuscript page budget near 30 pages. No new scientific screening round is authorized by this note.
+
+## Supplementary technical mapping
+
+The [technical evidence mapping, checkpoint 01](https://github.com/dnredson/promptsurvey/tree/46f67b84323c43eaf6090dc5eebe06576276bbe0/technical_evidence_v1) provides the registered protocol, search log, source-backed catalogue, PQI matrices, implementation crosswalk, validation records, and draft subsection. The checkpoint describes partial coverage and keeps a separate denominator for technical evidence.
