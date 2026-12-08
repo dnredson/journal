@@ -1,137 +1,69 @@
 \begin{tikzpicture}[font=\sffamily]
-\definecolor{cInput}{HTML}{1769D2}
-\definecolor{cContext}{HTML}{159447}
-\definecolor{cOutput}{HTML}{F4B400}
-\definecolor{cConv}{HTML}{F05A0B}
-\definecolor{cAgent}{HTML}{D9252A}
-\definecolor{cOps}{HTML}{6F2DBD}
-\definecolor{cEval}{HTML}{0C9FA8}
-
-% ---- main ring ----
-\foreach \a/\b/\col in {
-90/38.5714/cInput,
-38.5714/-12.8572/cContext,
--12.8572/-64.2858/cOutput,
--64.2858/-115.7144/cConv,
--115.7144/-167.1430/cAgent,
--167.1430/-218.5716/cOps,
--218.5716/-270/cEval}{
-  \path[fill=\col,draw=white,line width=1.2pt]
-  (\a:2.15) -- (\a:4.45)
-  arc[start angle=\a,end angle=\b,radius=4.45]
-  -- (\b:2.15)
-  arc[start angle=\b,end angle=\a,radius=2.15] -- cycle;
-}
-
-% ---- outer ring: Input ----
-\foreach \a/\b/\mix in {90/77.14285/100,77.14285/64.2857/82,64.2857/51.42855/68,51.42855/38.5714/54}{
-  \path[fill=cInput!\mix!white,draw=white,line width=.9pt]
-  (\a:4.45) -- (\a:6.50)
-  arc[start angle=\a,end angle=\b,radius=6.50]
-  -- (\b:4.45)
-  arc[start angle=\b,end angle=\a,radius=4.45] -- cycle;
-}
-
-% Context
-\foreach \a/\b/\mix in {38.5714/25.71425/100,25.71425/12.8571/82,12.8571/0/68,0/-12.8572/54}{
-  \path[fill=cContext!\mix!white,draw=white,line width=.9pt]
-  (\a:4.45) -- (\a:6.50)
-  arc[start angle=\a,end angle=\b,radius=6.50]
-  -- (\b:4.45)
-  arc[start angle=\b,end angle=\a,radius=4.45] -- cycle;
-}
-
-% Output
-\foreach \a/\b/\mix in {-12.8572/-25.71435/100,-25.71435/-38.5715/82,-38.5715/-51.42865/68,-51.42865/-64.2858/54}{
-  \path[fill=cOutput!\mix!white,draw=white,line width=.9pt]
-  (\a:4.45) -- (\a:6.50)
-  arc[start angle=\a,end angle=\b,radius=6.50]
-  -- (\b:4.45)
-  arc[start angle=\b,end angle=\a,radius=4.45] -- cycle;
-}
-
-% Conversation
-\foreach \a/\b/\mix in {-64.2858/-77.14295/100,-77.14295/-90.0001/82,-90.0001/-102.85725/68,-102.85725/-115.7144/54}{
-  \path[fill=cConv!\mix!white,draw=white,line width=.9pt]
-  (\a:4.45) -- (\a:6.50)
-  arc[start angle=\a,end angle=\b,radius=6.50]
-  -- (\b:4.45)
-  arc[start angle=\b,end angle=\a,radius=4.45] -- cycle;
-}
-
-% Agent
-\foreach \a/\b/\mix in {-115.7144/-128.57155/100,-128.57155/-141.4287/82,-141.4287/-154.28585/68,-154.28585/-167.1430/54}{
-  \path[fill=cAgent!\mix!white,draw=white,line width=.9pt]
-  (\a:4.45) -- (\a:6.50)
-  arc[start angle=\a,end angle=\b,radius=6.50]
-  -- (\b:4.45)
-  arc[start angle=\b,end angle=\a,radius=4.45] -- cycle;
-}
-
-% Operational
-\foreach \a/\b/\mix in {-167.1430/-180.00015/100,-180.00015/-192.8573/82,-192.8573/-205.71445/68,-205.71445/-218.5716/54}{
-  \path[fill=cOps!\mix!white,draw=white,line width=.9pt]
-  (\a:4.45) -- (\a:6.50)
-  arc[start angle=\a,end angle=\b,radius=6.50]
-  -- (\b:4.45)
-  arc[start angle=\b,end angle=\a,radius=4.45] -- cycle;
-}
-
-% Evaluator reliability
-\foreach \a/\b/\mix in {-218.5716/-231.4287/100,-231.4287/-244.2858/82,-244.2858/-257.1429/68,-257.1429/-270/54}{
-  \path[fill=cEval!\mix!white,draw=white,line width=.9pt]
-  (\a:4.45) -- (\a:6.50)
-  arc[start angle=\a,end angle=\b,radius=6.50]
-  -- (\b:4.45)
-  arc[start angle=\b,end angle=\a,radius=4.45] -- cycle;
-}
-
-% ---- inner labels ----
-\node[align=center,text=white,font=\bfseries\small] at (64.2857:3.32) {Input \&\\Specification\\Quality};
-\node[align=center,text=white,font=\bfseries\small] at (12.8571:3.32) {Context \&\\Retrieval\\Quality};
-\node[align=center,text=white,font=\bfseries\small] at (-38.5715:3.32) {Output\\Quality};
-\node[align=center,text=white,font=\bfseries\small] at (-90:3.32) {Conversation \&\\Interaction\\Quality};
-\node[align=center,text=white,font=\bfseries\small] at (-141.4287:3.32) {Agent / Process /\\Trajectory\\Quality};
-\node[align=center,text=white,font=\bfseries\small] at (-192.8573:3.32) {Operational /\\System\\Quality};
-\node[align=center,text=white,font=\bfseries\small] at (-244.2858:3.32) {Evaluator\\Reliability};
-
-% ---- outer labels ----
-\node[align=center,text=white,font=\scriptsize\bfseries] at (83.5714:5.46) {Prompt\\Sensitivity};
-\node[align=center,text=white,font=\scriptsize\bfseries] at (70.7143:5.46) {Instruction\\Quality};
-\node[align=center,text=white,font=\scriptsize\bfseries] at (57.8571:5.46) {Ambiguity /\\Clarity};
-\node[align=center,text=white,font=\scriptsize\bfseries] at (45:5.46) {Prompt\\Optimization};
-
-\node[align=center,text=white,font=\scriptsize\bfseries] at (32.1428:5.46) {Relevance};
-\node[align=center,text=white,font=\scriptsize\bfseries] at (19.2857:5.46) {Grounding};
-\node[align=center,text=black,font=\scriptsize\bfseries] at (6.4286:5.46) {Coverage};
-\node[align=center,text=black,font=\scriptsize\bfseries] at (-6.4286:5.46) {Ranking /\\Recall};
-
-\node[align=center,text=black,font=\scriptsize\bfseries] at (-19.2858:5.46) {Correctness};
-\node[align=center,text=black,font=\scriptsize\bfseries] at (-32.1429:5.46) {Factuality};
-\node[align=center,text=black,font=\scriptsize\bfseries] at (-45:5.46) {Relevance /\\Helpfulness};
-\node[align=center,text=black,font=\scriptsize\bfseries] at (-57.8572:5.46) {Completeness};
-
-\node[align=center,text=black,font=\scriptsize\bfseries] at (-70.7144:5.46) {Multi-turn\\Consistency};
-\node[align=center,text=black,font=\scriptsize\bfseries] at (-83.5715:5.46) {State\\Maintenance};
-\node[align=center,text=black,font=\scriptsize\bfseries] at (-96.4287:5.46) {User\\Adaptation};
-\node[align=center,text=black,font=\scriptsize\bfseries] at (-109.2858:5.46) {Goal\\Completion};
-
-\node[align=center,text=black,font=\scriptsize\bfseries] at (-122.143:5.46) {Planning};
-\node[align=center,text=black,font=\scriptsize\bfseries] at (-135:5.46) {Tool Use};
-\node[align=center,text=black,font=\scriptsize\bfseries] at (-147.8573:5.46) {Trajectory\\Quality};
-\node[align=center,text=black,font=\scriptsize\bfseries] at (-160.7144:5.46) {Coordination};
-
-\node[align=center,text=white,font=\scriptsize\bfseries] at (-173.5715:5.46) {Latency /\\Throughput};
-\node[align=center,text=white,font=\scriptsize\bfseries] at (-186.4287:5.46) {Cost\\Efficiency};
-\node[align=center,text=black,font=\scriptsize\bfseries] at (-199.2859:5.46) {Availability /\\Observability};
-\node[align=center,text=black,font=\scriptsize\bfseries] at (-212.1430:5.46) {Privacy /\\Safety};
-
-\node[align=center,text=white,font=\scriptsize\bfseries] at (-225:5.46) {Agreement /\\Consistency};
-\node[align=center,text=black,font=\scriptsize\bfseries] at (-237.8572:5.46) {Calibration};
-\node[align=center,text=black,font=\scriptsize\bfseries] at (-250.7144:5.46) {Bias};
-\node[align=center,text=black,font=\scriptsize\bfseries] at (-263.5715:5.46) {Judge\\Robustness};
-
-% ---- center ----
-\path[fill=white,draw=white] (0,0) circle (2.15);
-\node[align=center,font=\bfseries\Large,text=black!85] at (0,0) {LLM\\Quality\\Assessment};
+\definecolor{pqi0}{HTML}{426BB0}
+\path[fill=pqi0,draw=white,line width=1pt] (90:1.55) -- (90:3.65) arc[start angle=90,end angle=30,radius=3.65] -- (30:1.55) arc[start angle=30,end angle=90,radius=1.55] -- cycle;
+\node[align=center,text=white,font=\bfseries\small] at (60:2.6) {Input\\Specification};
+\path[fill=pqi0!30!white,draw=white,line width=.8pt] (90:3.65) -- (90:6.75) arc[start angle=90,end angle=75,radius=6.75] -- (75:3.65) arc[start angle=75,end angle=90,radius=3.65] -- cycle;
+\node[rotate=82.5,font=\scriptsize,align=center,text=black] at (82.5:5.2) {Clarity / ambiguity};
+\path[fill=pqi0!42!white,draw=white,line width=.8pt] (75:3.65) -- (75:6.75) arc[start angle=75,end angle=60,radius=6.75] -- (60:3.65) arc[start angle=60,end angle=75,radius=3.65] -- cycle;
+\node[rotate=67.5,font=\scriptsize,align=center,text=black] at (67.5:5.2) {Input completeness};
+\path[fill=pqi0!30!white,draw=white,line width=.8pt] (60:3.65) -- (60:6.75) arc[start angle=60,end angle=45,radius=6.75] -- (45:3.65) arc[start angle=45,end angle=60,radius=3.65] -- cycle;
+\node[rotate=52.5,font=\scriptsize,align=center,text=black] at (52.5:5.2) {Prompt sensitivity};
+\path[fill=pqi0!42!white,draw=white,line width=.8pt] (45:3.65) -- (45:6.75) arc[start angle=45,end angle=30,radius=6.75] -- (30:3.65) arc[start angle=30,end angle=45,radius=3.65] -- cycle;
+\node[rotate=37.5,font=\scriptsize,align=center,text=black] at (37.5:5.2) {Format robustness};
+\definecolor{pqi1}{HTML}{36938C}
+\path[fill=pqi1,draw=white,line width=1pt] (30:1.55) -- (30:3.65) arc[start angle=30,end angle=-30,radius=3.65] -- (-30:1.55) arc[start angle=-30,end angle=30,radius=1.55] -- cycle;
+\node[align=center,text=white,font=\bfseries\small] at (0:2.6) {Context\\Retrieval};
+\path[fill=pqi1!30!white,draw=white,line width=.8pt] (30:3.65) -- (30:6.75) arc[start angle=30,end angle=15,radius=6.75] -- (15:3.65) arc[start angle=15,end angle=30,radius=3.65] -- cycle;
+\node[rotate=22.5,font=\scriptsize,align=center,text=black] at (22.5:5.2) {Retrieval relevance};
+\path[fill=pqi1!42!white,draw=white,line width=.8pt] (15:3.65) -- (15:6.75) arc[start angle=15,end angle=0,radius=6.75] -- (0:3.65) arc[start angle=0,end angle=15,radius=3.65] -- cycle;
+\node[rotate=7.5,font=\scriptsize,align=center,text=black] at (7.5:5.2) {Recall / coverage};
+\path[fill=pqi1!30!white,draw=white,line width=.8pt] (0:3.65) -- (0:6.75) arc[start angle=0,end angle=-15,radius=6.75] -- (-15:3.65) arc[start angle=-15,end angle=0,radius=3.65] -- cycle;
+\node[rotate=-7.5,font=\scriptsize,align=center,text=black] at (-7.5:5.2) {Context sufficiency};
+\path[fill=pqi1!42!white,draw=white,line width=.8pt] (-15:3.65) -- (-15:6.75) arc[start angle=-15,end angle=-30,radius=6.75] -- (-30:3.65) arc[start angle=-30,end angle=-15,radius=3.65] -- cycle;
+\node[rotate=-22.5,font=\scriptsize,align=center,text=black] at (-22.5:5.2) {Ranking quality};
+\definecolor{pqi2}{HTML}{6C913C}
+\path[fill=pqi2,draw=white,line width=1pt] (-30:1.55) -- (-30:3.65) arc[start angle=-30,end angle=-90,radius=3.65] -- (-90:1.55) arc[start angle=-90,end angle=-30,radius=1.55] -- cycle;
+\node[align=center,text=white,font=\bfseries\small] at (-60:2.6) {Process\\Agent / trajectory};
+\path[fill=pqi2!30!white,draw=white,line width=.8pt] (-30:3.65) -- (-30:6.75) arc[start angle=-30,end angle=-45,radius=6.75] -- (-45:3.65) arc[start angle=-45,end angle=-30,radius=3.65] -- cycle;
+\node[rotate=-37.5,font=\scriptsize,align=center,text=black] at (-37.5:5.2) {Planning};
+\path[fill=pqi2!42!white,draw=white,line width=.8pt] (-45:3.65) -- (-45:6.75) arc[start angle=-45,end angle=-60,radius=6.75] -- (-60:3.65) arc[start angle=-60,end angle=-45,radius=3.65] -- cycle;
+\node[rotate=-52.5,font=\scriptsize,align=center,text=black] at (-52.5:5.2) {Tool-use correctness};
+\path[fill=pqi2!30!white,draw=white,line width=.8pt] (-60:3.65) -- (-60:6.75) arc[start angle=-60,end angle=-75,radius=6.75] -- (-75:3.65) arc[start angle=-75,end angle=-60,radius=3.65] -- cycle;
+\node[rotate=-67.5,font=\scriptsize,align=center,text=black] at (-67.5:5.2) {Trajectory efficiency};
+\path[fill=pqi2!42!white,draw=white,line width=.8pt] (-75:3.65) -- (-75:6.75) arc[start angle=-75,end angle=-90,radius=6.75] -- (-90:3.65) arc[start angle=-90,end angle=-75,radius=3.65] -- cycle;
+\node[rotate=-82.5,font=\scriptsize,align=center,text=black] at (-82.5:5.2) {Coordination};
+\definecolor{pqi3}{HTML}{B87919}
+\path[fill=pqi3,draw=white,line width=1pt] (-90:1.55) -- (-90:3.65) arc[start angle=-90,end angle=-150,radius=3.65] -- (-150:1.55) arc[start angle=-150,end angle=-90,radius=1.55] -- cycle;
+\node[align=center,text=white,font=\bfseries\small] at (-120:2.6) {Output\\Response};
+\path[fill=pqi3!30!white,draw=white,line width=.8pt] (-90:3.65) -- (-90:6.75) arc[start angle=-90,end angle=-105,radius=6.75] -- (-105:3.65) arc[start angle=-105,end angle=-90,radius=3.65] -- cycle;
+\node[rotate=82.5,font=\scriptsize,align=center,text=black] at (-97.5:5.2) {Correctness};
+\path[fill=pqi3!42!white,draw=white,line width=.8pt] (-105:3.65) -- (-105:6.75) arc[start angle=-105,end angle=-120,radius=6.75] -- (-120:3.65) arc[start angle=-120,end angle=-105,radius=3.65] -- cycle;
+\node[rotate=67.5,font=\scriptsize,align=center,text=black] at (-112.5:5.2) {Factuality / faithfulness};
+\path[fill=pqi3!30!white,draw=white,line width=.8pt] (-120:3.65) -- (-120:6.75) arc[start angle=-120,end angle=-135,radius=6.75] -- (-135:3.65) arc[start angle=-135,end angle=-120,radius=3.65] -- cycle;
+\node[rotate=52.5,font=\scriptsize,align=center,text=black] at (-127.5:5.2) {Relevance / helpfulness};
+\path[fill=pqi3!42!white,draw=white,line width=.8pt] (-135:3.65) -- (-135:6.75) arc[start angle=-135,end angle=-150,radius=6.75] -- (-150:3.65) arc[start angle=-150,end angle=-135,radius=3.65] -- cycle;
+\node[rotate=37.5,font=\scriptsize,align=center,text=black] at (-142.5:5.2) {Output completeness};
+\definecolor{pqi4}{HTML}{BF684A}
+\path[fill=pqi4,draw=white,line width=1pt] (-150:1.55) -- (-150:3.65) arc[start angle=-150,end angle=-210,radius=3.65] -- (-210:1.55) arc[start angle=-210,end angle=-150,radius=1.55] -- cycle;
+\node[align=center,text=white,font=\bfseries\small] at (-180:2.6) {Conversation\\Interaction};
+\path[fill=pqi4!30!white,draw=white,line width=.8pt] (-150:3.65) -- (-150:6.75) arc[start angle=-150,end angle=-165,radius=6.75] -- (-165:3.65) arc[start angle=-165,end angle=-150,radius=3.65] -- cycle;
+\node[rotate=22.5,font=\scriptsize,align=center,text=black] at (-157.5:5.2) {Multi-turn consistency};
+\path[fill=pqi4!42!white,draw=white,line width=.8pt] (-165:3.65) -- (-165:6.75) arc[start angle=-165,end angle=-180,radius=6.75] -- (-180:3.65) arc[start angle=-180,end angle=-165,radius=3.65] -- cycle;
+\node[rotate=7.5,font=\scriptsize,align=center,text=black] at (-172.5:5.2) {State / memory};
+\path[fill=pqi4!30!white,draw=white,line width=.8pt] (-180:3.65) -- (-180:6.75) arc[start angle=-180,end angle=-195,radius=6.75] -- (-195:3.65) arc[start angle=-195,end angle=-180,radius=3.65] -- cycle;
+\node[rotate=-7.5,font=\scriptsize,align=center,text=black] at (-187.5:5.2) {User adaptation};
+\path[fill=pqi4!42!white,draw=white,line width=.8pt] (-195:3.65) -- (-195:6.75) arc[start angle=-195,end angle=-210,radius=6.75] -- (-210:3.65) arc[start angle=-210,end angle=-195,radius=3.65] -- cycle;
+\node[rotate=-22.5,font=\scriptsize,align=center,text=black] at (-202.5:5.2) {Goal completion};
+\definecolor{pqi5}{HTML}{8168A9}
+\path[fill=pqi5,draw=white,line width=1pt] (-210:1.55) -- (-210:3.65) arc[start angle=-210,end angle=-270,radius=3.65] -- (-270:1.55) arc[start angle=-270,end angle=-210,radius=1.55] -- cycle;
+\node[align=center,text=white,font=\bfseries\small] at (-240:2.6) {Operational\\System};
+\path[fill=pqi5!30!white,draw=white,line width=.8pt] (-210:3.65) -- (-210:6.75) arc[start angle=-210,end angle=-225,radius=6.75] -- (-225:3.65) arc[start angle=-225,end angle=-210,radius=3.65] -- cycle;
+\node[rotate=-37.5,font=\scriptsize,align=center,text=black] at (-217.5:5.2) {Latency / throughput};
+\path[fill=pqi5!42!white,draw=white,line width=.8pt] (-225:3.65) -- (-225:6.75) arc[start angle=-225,end angle=-240,radius=6.75] -- (-240:3.65) arc[start angle=-240,end angle=-225,radius=3.65] -- cycle;
+\node[rotate=-52.5,font=\scriptsize,align=center,text=black] at (-232.5:5.2) {Cost / tokens};
+\path[fill=pqi5!30!white,draw=white,line width=.8pt] (-240:3.65) -- (-240:6.75) arc[start angle=-240,end angle=-255,radius=6.75] -- (-255:3.65) arc[start angle=-255,end angle=-240,radius=3.65] -- cycle;
+\node[rotate=-67.5,font=\scriptsize,align=center,text=black] at (-247.5:5.2) {Energy / resources};
+\path[fill=pqi5!42!white,draw=white,line width=.8pt] (-255:3.65) -- (-255:6.75) arc[start angle=-255,end angle=-270,radius=6.75] -- (-270:3.65) arc[start angle=-270,end angle=-255,radius=3.65] -- cycle;
+\node[rotate=-82.5,font=\scriptsize,align=center,text=black] at (-262.5:5.2) {Availability / reliability};
+\node[align=center,font=\bfseries\Large] at (0,0) {PQI\\\small System quality};
 \end{tikzpicture}

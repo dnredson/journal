@@ -1,91 +1,98 @@
 \section{Taxonomy of LLM-System Quality Assessment}
 \label{sec:taxonomy}
 
-The survey adopts a two-layer taxonomy. The first layer represents \emph{what is evaluated}: the lifecycle dimensions of an LLM-based system. The second represents \emph{how quality is evaluated}: the methods and protocols used to produce evidence about those dimensions. Evaluator reliability is positioned outside the normal execution lifecycle as a meta-evaluation layer.
+An evaluation result is meaningful only in relation to the object, property and measurement procedure that produced it. For example, a correct response from a retrieval-augmented generation system does not establish that its retriever selected all relevant evidence. Likewise, agreement between two automated judges does not establish the correctness of either judgment. The PQI taxonomy addresses these distinctions by separating assessment targets from measurement methods and the conditions under which evidence is obtained.
 
-\subsection{Lifecycle Dimensions}
+The taxonomy is an analytical framework for organizing evidence, rather than a composite quality index or a prescriptive system architecture. Its purpose is to make quality claims comparable at the appropriate level of abstraction. It accommodates multiple assessment targets within a study without assuming that every system contains every lifecycle component.
 
-The six lifecycle dimensions are summarized below.
+\subsection{Evaluation Objects and Quality Dimensions}
 
-\begin{description}
+We first distinguish three evaluation objects: the LLM or LLM-based system, the evaluator of such a system, and an external object assessed using an LLM. The distinction matters because successful application of an LLM to an external classification task does not necessarily establish the validity of its judgments. An indeterminate object is recorded when the evidence does not permit a defensible assignment.
 
-\item[Input and Specification Quality:]
-Evaluates whether the task is adequately specified and whether system behavior is robust to acceptable variations in prompts, instructions, formatting, constraints, or other input-level choices. Typical concerns include ambiguity, prompt sensitivity, instruction following, and specification robustness.
+Figure~\ref{fig:taxonomy} organizes system quality into six dimensions and 24 predefined properties. These dimensions are non-exclusive, and the property vocabulary allows additional explicitly documented constructs. Operational quality spans the lifecycle rather than constituting a final execution stage.
 
-\item[Context and Retrieval Quality:]
-Evaluates the external information supplied to the model, including retrieval, ranking, grounding, context selection, memory retrieval, and evidence coverage. Typical concerns include relevance, recall, precision, context sufficiency, grounding, and retrieval efficiency.
+\begin{figure}[t]
+\centering
+\resizebox{0.98\linewidth}{!}{\input{figures/taxonomy_sunburst.tex}}
+\caption{PQI taxonomy of system-quality dimensions and predefined properties. Equal sector sizes represent conceptual categories, not empirical frequencies or relative importance. Evaluator reliability is an independent axis.}
+\label{fig:taxonomy}
+\Description{A circular hierarchy with six equal sectors, each containing four quality properties. The sectors represent input, context, process, output, conversation and operational quality.}
+\end{figure}
 
-\item[Output Quality:]
-Evaluates the generated response or artifact. Typical concerns include correctness, factuality, faithfulness, relevance, completeness, coherence, helpfulness, safety, code correctness, and task-specific performance.
+\paragraph{Input and specification.}
+Concerns the adequacy of the task specification and the effect of acceptable variations in its representation. Clarity and ambiguity concern whether the intended task is interpretable; input completeness concerns whether the necessary requirements are supplied. Prompt sensitivity characterizes changes in behavior under input variations, whereas format robustness concerns resilience to changes in input representation. A prompt perturbation experiment may provide indirect evidence about the input through changes in output quality; it does not necessarily measure intrinsic specification quality.
 
-\item[Conversation and Interaction Quality:]
-Evaluates behavior across multiple turns or interactive sessions. Typical concerns include consistency, state maintenance, adaptation to user feedback, dialogue-policy adherence, long-horizon behavior, and user-goal completion.
+\paragraph{Context and retrieval.}
+Concerns the evidence supplied to a model, including retrieved documents and other externally selected information. Retrieval relevance measures the appropriateness of selected items; recall and coverage concern the recovery of required evidence; context sufficiency concerns whether the supplied information enables the intended task; ranking quality concerns the ordering of retrieved items. Faithfulness of an answer to supplied context remains an output property unless the retrieval or context itself is explicitly assessed.
 
-\item[Agent, Process, and Trajectory Quality:]
-Evaluates intermediate decisions and execution behavior in agentic systems. Typical concerns include planning, decomposition, routing, tool selection, tool correctness, intermediate reasoning, trajectory quality, coordination, and progress toward the task goal.
+\paragraph{Process, agent and trajectory.}
+Concerns intermediate decisions and actions during task execution. Planning assesses the organization of intended actions; tool-use correctness concerns the appropriateness and validity of tool interactions; trajectory efficiency concerns the execution path and unnecessary work; coordination concerns interactions among participating agents or components. Final task success alone cannot establish that intermediate actions were correct or efficient.
 
-\item[Operational and System Quality:]
-Evaluates whether the system can operate acceptably under deployment constraints. Typical concerns include latency, throughput, monetary cost, token consumption, memory and compute usage, energy consumption, availability, privacy, safety, and observability.
+\paragraph{Output and response.}
+Concerns the generated artifact or response. Correctness refers to satisfaction of an applicable reference or task criterion; factuality and faithfulness concern correspondence to facts or designated evidence, respectively. Relevance and helpfulness concern suitability for the request, while output completeness concerns coverage of the required response content. These properties can diverge: an answer may be factually accurate but incomplete, or helpful in appearance while unsupported by evidence.
 
-\end{description}
+\paragraph{Conversation and interaction.}
+Concerns behavior across turns and interactions. Multi-turn consistency captures compatibility of responses over time; state and memory concern retention, retrieval and appropriate updating of relevant conversational information; user adaptation concerns responsiveness to user needs or feedback; goal completion concerns achievement of the interaction objective. Evaluating a response from a multi-turn dataset is not sufficient to establish state maintenance or consistency unless the measurement depends on the relevant interaction history.
 
-\subsection{Cross-Cutting Properties}
+\paragraph{Operational and system.}
+Concerns the resources and service conditions under which quality is delivered. The predefined properties cover latency and throughput, cost and token consumption, energy and computational resources, and availability and reliability. Measurement boundaries, workload, hardware and aggregation matter: client-observed latency and server processing time, for instance, need not describe the same quantity. Operational improvements do not imply preservation of semantic quality unless this relationship is investigated.
 
-Robustness, safety and security, fairness and bias, multimodality, domain specificity, and cost/efficiency are treated as cross-cutting properties rather than lifecycle stages. A robustness study, for example, may concern prompts, retrieval, outputs, agents, or evaluators. Recording the lifecycle target and the cross-cutting property separately preserves this distinction.
+\subsection{Measurement Methods and Cross-Cutting Properties}
 
-\subsection{Evaluation-Method Families}
+Table~\ref{tab:pqi-families} summarizes the eleven method families. A family describes the mechanism used to produce evidence, not the lifecycle dimension or the scoring format. Binary decisions, rankings, pairwise preferences and rubric scores are examples of protocols or output representations that can occur in different families. Multiple family labels are retained where the reported procedure warrants them.
 
-Evaluation methods are classified independently of the dimension they assess:
-
-\begin{enumerate}
-    \item deterministic and rule-based evaluation;
-    \item lexical or reference-based metrics;
-    \item semantic or reference-aware metrics;
-    \item learned evaluators or classifiers;
-    \item human evaluation;
-    \item LLM-as-a-Judge;
-    \item multi-judge or ensemble evaluation;
-    \item task- or environment-based verification;
-    \item adversarial or red-team evaluation;
-    \item perturbation or mutation testing;
-    \item trace-aware evaluation;
-    \item statistical reliability or meta-evaluation;
-    \item hybrid approaches.
-\end{enumerate}
-
-The same method can be used at different lifecycle stages. For example, an LLM judge may score output factuality, assess a plan, evaluate a tool-use trajectory, or compare alternative responses. Accordingly, method frequency is not interpreted as evidence that a particular quality dimension is well covered.
-
-\subsection{Evaluator Reliability as a Meta-Evaluation Layer}
-
-Evaluator reliability is treated separately because it describes the quality of the measurement instrument. Relevant properties include inter- and intra-evaluator consistency, agreement with humans, calibration, bias, prompt sensitivity, presentation effects, robustness to adversarial or persuasive inputs, and dependence among evaluators.
-
-This distinction is particularly important for LLM-as-a-Judge. The statement that a study \emph{uses} an LLM judge does not imply that it evaluates the reliability of that judge. The latter requires explicit evidence about the judge itself.
-
-\subsection{Conceptual Overview}
-
-Figure~\ref{fig:taxonomy} summarizes the taxonomy as a circular hierarchy. The inner ring represents the seven primary assessment targets used in the survey: the six lifecycle dimensions and evaluator reliability as a meta-evaluation target. The outer ring decomposes each target into the recurring subdimensions used during coding and synthesis. The circular structure is deliberately not a maturity scale or a sequential execution model; rather, it is a compact map of the dimensions whose quality may be assessed independently or jointly.
-
-\begin{figure*}[t]
-    \centering
-    \resizebox{0.92\textwidth}{!}{\input{figures/taxonomy_sunburst.tex}}
-    \caption{Hierarchical taxonomy used to organize LLM-system quality assessment. The inner ring identifies the primary quality dimensions and evaluator reliability; the outer ring illustrates representative subdimensions used during classification and synthesis.}
-    \label{fig:taxonomy}
-\end{figure*}
-
-\begin{table*}[t]
-\caption{Lifecycle dimensions and representative evaluation concerns.}
-\label{tab:quality-dimensions}
-\begin{tabular}{p{0.18\textwidth} p{0.29\textwidth} p{0.24\textwidth} p{0.21\textwidth}}
+\begin{table}[t]
+\caption{Evaluation-method families in the PQI codebook.}
+\label{tab:pqi-families}
+\small
+\begin{tabular}{@{}p{0.35\linewidth}p{0.59\linewidth}@{}}
 \toprule
-\textbf{Dimension} & \textbf{Central question} & \textbf{Representative properties} & \textbf{Typical evidence} \\
+Family & Measurement principle \\
 \midrule
-Input / Specification & Is the intended task adequately and robustly specified? & sensitivity, ambiguity, instruction quality, robustness & perturbation, task performance, human assessment \\
-Context / Retrieval & Was useful and appropriate evidence supplied? & relevance, recall, grounding, coverage, context sufficiency & IR metrics, semantic evaluation, human/LLM assessment \\
-Output / Response & Is the resulting artifact correct and useful? & correctness, factuality, faithfulness, relevance, safety & reference metrics, humans, judges, execution tests \\
-Conversation / Interaction & Does quality persist across turns and feedback? & consistency, state, adaptation, goal completion & simulation, humans, task success, dialogue traces \\
-Agent / Process / Trajectory & Was the task executed through an acceptable process? & planning, tools, intermediate decisions, coordination & traces, environment checks, judges, task outcomes \\
-Operational / System & Can the system operate acceptably in practice? & latency, throughput, cost, availability, resources, privacy & telemetry, profiling, monitoring, load tests \\
-Meta-evaluation & Can the quality judgment itself be trusted? & agreement, calibration, bias, consistency, robustness & human comparison, reliability statistics, perturbation \\
+Deterministic / execution & Rules, assertions, execution or environment checks \\
+Lexical / reference & Surface-form comparison against a reference \\
+Semantic metric & Meaning-oriented similarity or relatedness \\
+Learned evaluator & Trained scoring or classification instrument \\
+Human evaluation & Judgments elicited from human assessors \\
+LLM-as-a-Judge & Assessment produced using an LLM \\
+Multi-judge / ensemble & Combined judgments from multiple evaluators \\
+Adversarial / perturbation & Controlled changes or challenging inputs \\
+Trace-aware & Assessment using intermediate actions or execution traces \\
+Statistical reliability & Statistical analysis of measurement behavior \\
+Hybrid / multi-metric & Explicit combination of complementary measurement mechanisms \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
+
+Robustness, safety and security, fairness and bias, efficiency, and multimodality are cross-cutting properties. They qualify assessment targets rather than define additional lifecycle stages. For example, robustness may concern input perturbations, retrieval noise, agent failures or the susceptibility of an evaluator to misleading evidence. Recording the target and cross-cutting concern separately prevents a common label from obscuring different constructs.
+
+\subsection{Independent Assessment Axes}
+
+Three further axes characterize integration, evaluation regime and evaluator reliability independently of the dimensions and method families. Figure~\ref{fig:pqi-lifecycle} illustrates their relationship to system execution.
+
+\begin{figure}[t]
+\centering
+\resizebox{0.98\linewidth}{!}{\input{figures/pqi_lifecycle.tex}}
+\caption{Illustrative lifecycle and assessment axes. Retrieval, execution and interaction may recur or be absent. Operational quality spans the system, while evaluator reliability concerns the measurement instrument.}
+\label{fig:pqi-lifecycle}
+\Description{Five connected quality targets with a feedback loop from interaction to input. An operational-quality band spans the targets. Integration and evaluation regime are separate axes, and evaluator reliability concerns the assessment instrument.}
+\end{figure}
+
+\paragraph{Integration.}
+Isolated evaluation assesses a single dimension or reports multiple dimensions without relating them. Cross-stage assessment explicitly examines a relationship between at least two stages. Black-box end-to-end evaluation measures the final outcome of a multi-stage system without stage-level attribution. Lifecycle-integrated evaluation, as operationalized in this survey, requires explicit cross-stage relationships and joint analysis of operational quality or evaluator reliability with the stage-level evidence. An undetermined category preserves cases with insufficient information. These categories describe measurement scope, not an ordinal ranking of study quality. Proposed and discussed relationships are distinguished from empirically evaluated relationships; only the latter support the empirical synthesis of RQ3.
+
+\paragraph{Evaluation regime.}
+Offline evaluation uses previously assembled tasks or data; online evaluation involves live interactions; continuous monitoring involves repeated assessment over time; and production evaluation takes place in real deployments with real users. These labels may overlap. Deployment or monitoring does not establish cross-stage integration.
+
+\paragraph{Evaluator reliability.}
+The use of a measurement instrument is distinguished from evidence concerning its reliability. The codebook records whether reliability is not assessed, discussed, or empirically evaluated, and identifies empirical facets such as human agreement, consistency, calibration, bias and judge robustness. Agreement is not synonymous with validity: evaluators may agree while sharing systematic errors. This distinction applies to human judgments, reference metrics, learned scorers, LLM judges, multi-judge systems and execution oracles.
+
+\subsection{Interpreting Evidence Across the Taxonomy}
+
+The taxonomy preserves the distinction between direct measurement, proxy evidence and downstream outcomes. Consider a hypothetical RAG study that reports answer correctness and request latency. These measurements support output and operational assessments, but do not establish retrieval quality. If the study also measures retrieval recall and explicitly investigates its relationship with answer correctness, it supports cross-stage assessment. If that relationship is jointly analyzed with latency under a specified workload, it may additionally satisfy the survey's lifecycle-integrated criterion. Reporting the same three metrics in unrelated tables would not establish that integration.
+
+This example illustrates why counting dimensions, metrics or tools alone is insufficient. The synthesis retains the evaluated object, measurement procedure, reference, evidence status and scope of each claim. Study-level distributions and method-level comparisons are therefore reported separately, and the complementary technical catalogue is mapped to the same conceptual framework without adding its entries to the academic study denominator.
+
+% Source: promptsurvey@af40497c0abe7b8f664df413852125bd85040608,
+% protocol/codebook_v2.1.md sections 5--7 and frozen technical protocol.
+% Conceptual section; empirical distributions belong in subsequent sections.

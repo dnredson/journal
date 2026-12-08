@@ -1,0 +1,15 @@
+\begin{tikzpicture}[font=\sffamily,>=latex]
+\foreach \x/\lab/\col in {0/{Input}/426BB0,2.7/{Context}/36938C,5.4/{Process}/6C913C,8.1/{Output}/B87919,10.8/{Interaction}/BF684A}{
+\definecolor{stage}{HTML}{\col}
+\node[draw=stage,fill=stage!12,rounded corners=2pt,minimum width=2.35cm,minimum height=.9cm,font=\small\bfseries] at (\x,0) {\lab};
+}
+\foreach \x in {0,2.7,5.4,8.1}{\draw[->,thick] (\x+1.18,0) -- (\x+1.52,0);}
+\draw[->,gray] (10.8,.45) -- (10.8,1.0) -- (0,1.0) -- (0,.45);
+\node[fill=white,font=\scriptsize] at (5.4,1.0) {Interaction and iterative feedback};
+\definecolor{ops}{HTML}{8168A9}
+\node[draw=ops,fill=ops!13,rounded corners=2pt,minimum width=13.15cm,minimum height=.75cm,font=\small\bfseries] at (5.4,-1.05) {Operational and system quality};
+\foreach \x in {0,2.7,5.4,8.1,10.8}{\draw[dashed,ops] (\x,-.45)--(\x,-.675);}
+\node[draw=gray,rounded corners=2pt,minimum width=6.4cm,minimum height=.85cm,align=center] at (2.025,-2.05) {\small\bfseries Integration\\[-1pt]\scriptsize Isolated / Cross-stage / Black-box / Integrated};
+\node[draw=gray,rounded corners=2pt,minimum width=6.4cm,minimum height=.85cm,align=center] at (8.775,-2.05) {\small\bfseries Evaluation regime\\[-1pt]\scriptsize Offline / Online / Monitoring / Production};
+\node[draw=gray,rounded corners=2pt,minimum width=13.15cm,minimum height=.85cm,align=center] at (5.4,-3.1) {\small\bfseries Evaluator reliability\\[-1pt]\scriptsize Human agreement / Consistency / Calibration / Bias / Robustness};
+\end{tikzpicture}
