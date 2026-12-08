@@ -31,3 +31,7 @@ Verify exact metric formulas, reference requirements and version identifiers fro
 ## Supplementary technical mapping
 
 The [technical evidence mapping, checkpoint 01](https://github.com/dnredson/promptsurvey/tree/46f67b84323c43eaf6090dc5eebe06576276bbe0/technical_evidence_v1) provides the registered protocol, search log, source-backed catalogue, PQI matrices, implementation crosswalk, validation records, and draft subsection. The checkpoint describes partial coverage and keeps a separate denominator for technical evidence.
+
+## Frozen technical mapping — 2026-12-08
+
+The exploratory inventory above is retained for provenance and superseded by the [frozen catalogue of 81 techniques](https://github.com/dnredson/promptsurvey/tree/af40497c0abe7b8f664df413852125bd85040608/technical_evidence_v1/frozen). See the [closure report](https://github.com/dnredson/promptsurvey/blob/af40497c0abe7b8f664df413852125bd85040608/technical_evidence_v1/frozen/README.md) for the bounded zero-yield passes and documentary limitations. No additional discovery is planned for this snapshot. The academic denominator and PRISMA accounting remain separate. Use the frozen matrices for manuscript synthesis rather than the preliminary leads above.
