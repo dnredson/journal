@@ -1,0 +1,91 @@
+\section{Reliability and Validity of Evaluation Instruments}
+\label{sec:evaluator-reliability}
+
+RQ4 concerns the quality of the measurement instrument, independently of the lifecycle property being measured. An evaluator can be inexpensive, repeatable and easy to deploy while systematically misrepresenting the intended construct. Conversely, a measurement that is appropriate for a particular task may become unstable under a different prompt, reference set or application domain. We distinguish evidence about the evaluated system from evidence about the evaluator itself.
+
+\subsection{Agreement, Consistency and Construct Validity}
+
+Agreement describes correspondence between judgments, but the interpretation depends on the scale, reference and comparison design. For two assessors assigning nominal categories to the same items, Cohen's chance-adjusted agreement coefficient can be written as
+\begin{equation}
+\kappa=\frac{p_o-p_e}{1-p_e},
+\end{equation}
+where $p_o$ denotes observed agreement and $p_e$ the expected agreement under the marginal-label model. The coefficient is undefined when $p_e=1$ and may be sensitive to class prevalence and marginal distributions. Raw agreement and the distribution of disagreements remain important alongside a chance-adjusted statistic.
+
+Agreement between a model and human preferences is not necessarily agreement with objective task correctness. Likewise, rank correlation measures correspondence in ordering rather than equality of numerical scores. A judge may preserve a ranking while systematically overestimating quality. The construct, scale, reference procedure and sampling design must therefore determine the choice of validation statistic.
+
+G-Eval illustrates the use of human annotations to evaluate an LLM-based scoring procedure \cite{liu2023geval}; MT-bench examines model judgments and their alignment with human preferences \cite{zheng2023mtbench}. These studies support the distinction between evaluator use and evaluator validation, but their findings remain conditional on the tasks, models and protocols examined. They do not establish the validity of every implementation derived from the same method.
+
+\subsection{Calibration, Bias and Robustness}
+
+Calibration concerns whether expressed confidence corresponds to observed correctness or another explicitly defined event. For confidence values interpreted as probabilities of correctness, one common binned estimator is
+\begin{equation}
+\mathrm{ECE}=\sum_{b=1}^{B}\frac{|S_b|}{N}
+\left|\operatorname{acc}(S_b)-\operatorname{conf}(S_b)\right|,
+\end{equation}
+where $S_b$ is the set of observations in bin $b$, $N$ is the total number of observations, and the accuracy and mean confidence are computed within each nonempty bin. The result depends on the binning scheme, sample size and reference labels. An arbitrary rubric score should not be interpreted as a probability of correctness without additional justification. Calibration assessment in HELM illustrates this distinction between performance and the interpretation of confidence \cite{liang2023helm}.
+
+For comparative judges, position, verbosity and self-enhancement biases can affect preferences \cite{zheng2023mtbench}. Repeated evaluation of the same items assesses stochastic consistency; reversing answer order tests sensitivity to presentation; and controlled rubric or prompt variations investigate stability under changes intended to preserve the evaluation criterion. Such experiments should preserve the identity of the evaluated item and distinguish changes to the intended construct from changes that are irrelevant to it.
+
+The trustworthy-verdict-rate study explicitly examines correctness, repeated judgments and answer-order instability \cite{kumar-etal-2026-verdicts}. It illustrates why a judge audit may require multiple measurements rather than a single agreement score. A high consistency rate alone cannot distinguish a reliably correct judge from one that repeatedly makes the same error.
+
+\subsection{Reference Quality and Dependence Between Evaluators}
+
+Human reference judgments are valuable when the intended property requires contextual or domain-specific assessment, but their validity depends on expertise, task instructions, annotation coverage and disagreement resolution. Where an executable or independently verifiable reference exists, it can provide complementary evidence. A reference itself may be incomplete or noisy; treating it as error-free requires justification.
+
+ARES illustrates a different use of human labels: a calibration sample supports prediction-powered estimates of RAG evaluation quantities \cite{saadfalcon2024ares}. This is distinct from reporting agreement on individual examples, and the statistical assumptions and target population delimit the resulting estimates. Comparative studies of RAG evaluators further illustrate that nominally similar instruments need not produce equivalent judgments \cite{cho2026graphene,neloy2026metarag}.
+
+Multi-judge protocols introduce additional dependence concerns. Voting or averaging cannot be assumed to reduce error when evaluators share systematic biases. If $J$ numerical measurements have common variance $\sigma^2$ and common pairwise correlation $\rho$, the variance of their arithmetic mean is
+\begin{equation}
+\operatorname{Var}(\bar{q})=
+\frac{\sigma^2}{J}\left[1+(J-1)\rho\right].
+\end{equation}
+This illustrative identity assumes equal variances and equicorrelation; it is not a model fitted to the surveyed judges. It explains why increasing the number of correlated measurements may yield much less variance reduction than independence would suggest. Moreover, variance reduction does not establish reduced systematic bias or improved construct validity.
+
+\subsection{Evidence in the Complementary Technical Catalogue}
+
+The frozen technical mapping contains 11 of 81 techniques classified as having empirical evaluator-reliability evidence; the remaining 70 carry the recorded classification \texttt{NOT\_ASSESSED} \cite{surveytechnicalcatalogue2026}. Among the 28 techniques assigned to the LLM-judge family, seven carry the empirical reliability classification. These counts describe evidence recorded for the bounded catalogue, not an experimentally measured rate of reliable or unreliable evaluators.
+
+\begin{table}[t]
+\caption{Empirical evaluator-reliability facets recorded in the frozen technical catalogue. The denominator is the 11 technique identifiers with empirical reliability evidence. Facets may overlap.}
+\label{tab:technical-reliability-facets}
+\small
+\begin{tabular}{@{}p{0.76\linewidth}r@{}}
+\toprule
+Recorded facet & Techniques \\
+\midrule
+Human agreement & 8 \\
+Bias & 2 \\
+Consistency & 1 \\
+Calibration & 0 \\
+Judge robustness & 0 \\
+Other: correctness discrimination & 1 \\
+Other: comparative faithfulness evaluation & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:technical-reliability-facets} reports the existing facet assignments without reclassifying the techniques. In particular, a zero in the calibration facet does not mean the catalogue contains no calibration metric: HELM confidence calibration (T066) is a documented measurement of model confidence and correctness, distinct from empirical validation of the measurement instrument itself. The ARES calibration sample (T047) is recorded under human agreement in the frozen classification. These examples illustrate the importance of preserving the object and scope of a reliability claim.
+
+The recorded evidence also varies in provenance. Original author experiments, comparisons against human judgments and related independent evaluator audits are not interchangeable. Evidence for one model, dataset or prompt configuration does not automatically transfer to a software implementation using a different scorer or release. The technical catalogue is not an independent performance benchmark of its constituent evaluators.
+
+\subsection{Implications for Reliable Quality Assessment}
+
+\begin{table}[t]
+\caption{Interpretive questions for evaluating the strength of measurement-instrument evidence. The examples describe validation designs rather than a new scoring scheme.}
+\label{tab:evaluator-validation-questions}
+\small
+\begin{tabular}{@{}p{0.24\linewidth}p{0.34\linewidth}p{0.35\linewidth}@{}}
+\toprule
+Concern & Evidence to examine & Limitation of the evidence \\
+\midrule
+Human agreement & Paired judgments on shared items & Agreement depends on reference quality and task scope \\
+Consistency & Repeated judgments under controlled conditions & Stable judgments may remain wrong \\
+Calibration & Confidence compared with observed outcomes & Depends on probability interpretation and reference \\
+Bias & Controlled variations of order or presentation & Tested biases do not exhaust possible biases \\
+Robustness & Perturbations preserving the intended criterion & Depends on whether the perturbation preserves that criterion \\
+Dependence & Joint errors and single-evaluator comparisons & Ensemble agreement does not establish independence \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:evaluator-validation-questions} connects the interpretation of reliability evidence to the measurement-transparency and evaluator-validation requirements discussed in Section~\ref{sec:assessment-requirements}. These questions apply to human, learned, reference-based and execution-based instruments as well as LLM judges. The required depth of validation depends on the claim, risk and intended use of the assessment. The final academic synthesis will characterize evaluator-reliability evidence at the study level, separately from the complementary technical counts and separately from agreement among reviewers conducting this survey.

@@ -327,13 +327,3 @@ DynamoLLM \cite{stojkovic2025dynamollm} & Energy/carbon/cost under SLOs & Cluste
 These studies establish that operational assessment already includes sophisticated relationships among latency, throughput, memory, power, cost, and workload structure. Therefore, our survey must not claim that operational evaluation is absent or uniformly one-dimensional. The more specific unresolved question is \emph{how frequently and with what evidence} operational properties are assessed together with specification, retrieval, generated-output correctness, conversational behavior, agent trajectories, and evaluator reliability. Tail-latency compliance during serving is not equivalent to task-level success, and a throughput--cost optimum need not be a quality optimum from the user's perspective.
 
 In the final coding, an operational dimension will be assigned only when measured or analyzed rather than merely mentioned. We will distinguish offline profiling from online service measurements; average latency from tail latency; raw throughput from SLO-constrained goodput; estimated from measured energy; modeled from observed cost; and performance reliability from service availability. We will record explicitly whether system interventions are tested for effects on downstream semantic or interaction quality. Only such evidence will support claims about cross-stage relationships or lifecycle-integrated quality; a dashboard containing several operational indicators is not, by itself, an integrated assessment.
-
-\subsection{Evaluator Reliability and Meta-Evaluation}
-\label{sec:evaluator-reliability}
-
-% TODO:
-% - Human agreement and evaluator alignment.
-% - LLM-judge consistency, bias, calibration, prompt sensitivity.
-% - Multi-judge dependence and ensemble reliability.
-% - Distinguish use of a judge from validation of a judge.
-% - Statistical reliability measures and meta-evaluation studies.
