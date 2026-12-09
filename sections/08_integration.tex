@@ -1,7 +1,7 @@
 \section{From Component Metrics to End-to-End Assessment}
 \label{sec:integration}
 
-A high final-answer score does not identify whether quality originated in the prompt, retrieval, model, tool execution, or infrastructure. Likewise, reporting several metrics is not equivalent to establishing relationships among their targets. This section distinguishes four levels of integration as an analytical framework rather than claiming their prevalence in the final corpus.
+A high final-answer score does not identify whether quality originated in the prompt, retrieval, model, tool execution, or infrastructure. Likewise, reporting several metrics is not equivalent to establishing relationships among their targets. This section distinguishes four levels of integration as analytical categories rather than claiming their prevalence in the final corpus.
 
 \subsection{Isolated Component Evaluation}
 
@@ -9,7 +9,7 @@ An isolated evaluation measures a quality construct without explicitly analyzing
 
 \subsection{Cross-Stage Evaluation}
 
-Cross-stage assessment explicitly investigates a relationship between at least two stages. Prompt variations measured against downstream task performance provide input-to-output evidence \cite{sclar2024formatting,chatterjee2024posix}. Retrieval and generation metrics can support analogous analyses in RAG \cite{es2024ragas,ru2024ragchecker}, and progress signals can connect an agent's actions with eventual outcomes \cite{ma2024agentboard}. Merely displaying two scores does not establish a relationship, however. We separately code co-reporting, correlation, controlled intervention, and substantiated causal attribution.
+Cross-stage assessment explicitly investigates a relationship between at least two stages. Prompt variations measured against downstream task performance provide input-to-output evidence \cite{sclar2024formatting,chatterjee2024posix}. Retrieval and generation metrics can support analogous analyses in RAG \cite{es2024ragas,ru2024ragchecker}, and progress signals can connect an agent's actions with eventual outcomes \cite{ma2024agentboard}. Merely displaying two scores does not establish a relationship, however. These forms of evidence should be distinguished when interpreting the reported relationships; co-reporting alone remains isolated evaluation.
 
 \subsection{Black-Box End-to-End Evaluation}
 
@@ -17,12 +17,12 @@ Black-box end-to-end assessment measures completion of a multistage task without
 
 \subsection{Lifecycle-Integrated Evaluation}
 
-For this mapping we operationalize lifecycle-integrated assessment as joint evaluation of at least three stages or quality dimensions, including evaluator reliability or operational quality, with an explicit analyzed relationship or joint model. This is a survey coding definition, not a purported universal standard. HELM demonstrates breadth across standardized metrics and scenarios \cite{liang2023helm}, but multidimensionality does not automatically prove quality attribution among application stages. We separately classify whether an integration is empirically evaluated, conceptually proposed, or discussed by a secondary study.
+For this mapping we operationalize lifecycle-integrated assessment as explicitly relating the quality of at least two stages and jointly analyzing operational quality or evaluator reliability with the stage-level results. This is a survey coding definition, not a purported universal standard. HELM demonstrates breadth across standardized metrics and scenarios \cite{liang2023helm}, but multidimensionality does not automatically prove quality attribution among application stages. We separately classify whether an integration is empirically evaluated, conceptually proposed, or discussed by a secondary study.
 
 \subsection{Integration Without Attribution}
 
 A quality dashboard or composite index may aggregate accuracy, faithfulness, latency, cost, and robustness without explaining dependencies. Aggregation requires decisions about scaling, weighting, missing values, and compensability. An average score can conceal severe failure in one critical dimension, while correlated measures may be counted twice. A composite score thus requires application-specific justification and sensitivity analysis before interpretation as overall system quality.
 
-\subsection{An Evidence-Oriented Definition of End-to-End Quality}
+\subsection{Interpreting End-to-End Quality Claims}
 
-An end-to-end evaluation should measure the application outcome and explicitly state how relevant upstream stages, process observations, evaluator uncertainty, and operational constraints support the final claim. This does not require every conceivable metric, but it does require a defensible relationship between the constructs measured and the system behavior being evaluated. The final screened mapping will test the distribution of integration levels, supported relationships, and remaining gaps. No frequencies are reported before human-adjudicated classification.
+A black-box end-to-end evaluation can legitimately measure an application outcome without decomposing its internal stages. Stronger claims about integrated quality or failure attribution require additional evidence linking relevant upstream stages, process observations, evaluator behavior or operational constraints to the outcome. The appropriate scope depends on the evaluation objective and the system under assessment. The final screened mapping will test the distribution of integration levels, supported relationships, and remaining gaps. No frequencies are reported before human-adjudicated classification.

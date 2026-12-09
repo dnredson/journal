@@ -1,9 +1,9 @@
 \section{Taxonomy of LLM-System Quality Assessment}
 \label{sec:taxonomy}
 
-An evaluation result is meaningful only in relation to the object, property and measurement procedure that produced it. For example, a correct response from a retrieval-augmented generation system does not establish that its retriever selected all relevant evidence. Likewise, agreement between two automated judges does not establish the correctness of either judgment. The PQI taxonomy addresses these distinctions by separating assessment targets from measurement methods and the conditions under which evidence is obtained.
+An evaluation result is meaningful only in relation to the object, property and measurement procedure that produced it. For example, a correct response from a retrieval-augmented generation system does not establish that its retriever selected all relevant evidence. Likewise, agreement between two automated judges does not establish the correctness of either judgment. The lifecycle-oriented taxonomy addresses these distinctions by separating assessment targets from measurement methods and the conditions under which evidence is obtained.
 
-The taxonomy is an analytical framework for organizing evidence, rather than a composite quality index or a prescriptive system architecture. Its purpose is to make quality claims comparable at the appropriate level of abstraction. It accommodates multiple assessment targets within a study without assuming that every system contains every lifecycle component.
+The taxonomy is an classification scheme for organizing evidence, rather than a composite quality index or a prescriptive system architecture. Its purpose is to make quality claims comparable at the appropriate level of abstraction. It accommodates multiple assessment targets within a study without assuming that every system contains every lifecycle component.
 
 \subsection{Evaluation Objects and Quality Dimensions}
 
@@ -14,7 +14,7 @@ Figure~\ref{fig:taxonomy} organizes system quality into six dimensions and 24 pr
 \begin{figure}[t]
 \centering
 \resizebox{0.98\linewidth}{!}{\input{figures/taxonomy_sunburst.tex}}
-\caption{PQI taxonomy of system-quality dimensions and predefined properties. Equal sector sizes represent conceptual categories, not empirical frequencies or relative importance. Evaluator reliability is an independent axis.}
+\caption{Taxonomy of system-quality dimensions and predefined properties. Equal sector sizes represent conceptual categories, not empirical frequencies or relative importance. Evaluator reliability is an independent axis.}
 \label{fig:taxonomy}
 \Description{A circular hierarchy with six equal sectors, each containing four quality properties. The sectors represent input, context, process, output, conversation and operational quality.}
 \end{figure}
@@ -42,7 +42,7 @@ Concerns the resources and service conditions under which quality is delivered. 
 Table~\ref{tab:pqi-families} summarizes the eleven method families. A family describes the mechanism used to produce evidence, not the lifecycle dimension or the scoring format. Binary decisions, rankings, pairwise preferences and rubric scores are examples of protocols or output representations that can occur in different families. Multiple family labels are retained where the reported procedure warrants them.
 
 \begin{table}[t]
-\caption{Evaluation-method families in the PQI codebook.}
+\caption{Evaluation-method families in the review codebook.}
 \label{tab:pqi-families}
 \small
 \begin{tabular}{@{}p{0.35\linewidth}p{0.59\linewidth}@{}}
@@ -91,7 +91,7 @@ The use of a measurement instrument is distinguished from evidence concerning it
 
 The taxonomy preserves the distinction between direct measurement, proxy evidence and downstream outcomes. Consider a hypothetical RAG study that reports answer correctness and request latency. These measurements support output and operational assessments, but do not establish retrieval quality. If the study also measures retrieval recall and explicitly investigates its relationship with answer correctness, it supports cross-stage assessment. If that relationship is jointly analyzed with latency under a specified workload, it may additionally satisfy the survey's lifecycle-integrated criterion. Reporting the same three metrics in unrelated tables would not establish that integration.
 
-This example illustrates why counting dimensions, metrics or tools alone is insufficient. The synthesis retains the evaluated object, measurement procedure, reference, evidence status and scope of each claim. Study-level distributions and method-level comparisons are therefore reported separately, and the complementary technical catalogue is mapped to the same conceptual framework without adding its entries to the academic study denominator.
+This example illustrates why counting dimensions, metrics or tools alone is insufficient. The synthesis retains the evaluated object, measurement procedure, reference, evidence status and scope of each claim. Study-level distributions and method-level comparisons are therefore reported separately, and the complementary technical catalogue is mapped to the same taxonomy without adding its entries to the academic study denominator.
 
 % Source: promptsurvey@af40497c0abe7b8f664df413852125bd85040608,
 % protocol/codebook_v2.1.md sections 5--7 and frozen technical protocol.

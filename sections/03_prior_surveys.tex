@@ -5,7 +5,7 @@ The literature on LLM evaluation includes general surveys, reviews of particular
 
 \subsection{General Evaluation and Benchmark Surveys}
 
-Chang et al.~\cite{chang2024evaluation} organize LLM evaluation around what, where and how to evaluate, providing a broad account of evaluation targets, application settings and methods. This distinction anticipates important elements of our framework. Ibrahimo\u{g}lu et al.~\cite{ibrahimoglu2026systematic} extend the systematic treatment of evaluation methods, benchmarks and taxonomic organization. Consequently, neither a taxonomy of evaluation methods nor a catalogue of benchmarks is, by itself, a sufficient differentiating contribution of the present survey.
+Chang et al.~\cite{chang2024evaluation} organize LLM evaluation around what, where and how to evaluate, providing a broad account of evaluation targets, application settings and methods. This distinction anticipates important elements of our analytical perspective. Ibrahimo\u{g}lu et al.~\cite{ibrahimoglu2026systematic} extend the systematic treatment of evaluation methods, benchmarks and taxonomic organization. Consequently, neither a taxonomy of evaluation methods nor a catalogue of benchmarks is, by itself, a sufficient differentiating contribution of the present survey.
 
 Other reviews investigate particular limitations of conventional evaluation. Saleh et al.~\cite{saleh2025evaluating} emphasize efficiency, applications and performance, complementing capability-oriented evaluation with resource and deployment considerations. G\'{o}mez et al.~\cite{gomez2026benchmarks} examine benchmark capability coverage, scientific quality and saturation. These perspectives are important because benchmark quality and system quality are distinct: limitations in a benchmark can affect the interpretation of system scores even when the evaluated system is unchanged.
 
@@ -13,21 +13,21 @@ Other reviews investigate particular limitations of conventional evaluation. Sal
 
 Agent-oriented reviews address evaluation in interactive environments, where actions, feedback and task completion extend the measurement boundary beyond a single response. Yehudai et al.~\cite{yehudai2026surveyagents} organize agent evaluation around capabilities, benchmarks and evaluation frameworks. Nageshwaran et al.~\cite{nageshwaran2026agent} examine benchmark validity and methodological challenges in agent evaluation, including execution-related considerations. Their scope overlaps with our treatment of process quality and evaluator reliability.
 
-Retrieval-augmented generation is another important area of overlap. Knollmeyer et al.~\cite{knollmeyer2026rag} examine evaluation dimensions, metrics and application settings for RAG. Such work is directly relevant to the relationship between retrieved context and generated responses. Our framework retains this relationship while asking whether comparable forms of assessment are reported for specification, agent execution, conversation and operational behavior.
+Retrieval-augmented generation is another important area of overlap. Knollmeyer et al.~\cite{knollmeyer2026rag} examine evaluation dimensions, metrics and application settings for RAG. Such work is directly relevant to the relationship between retrieved context and generated responses. Our analytical perspective retains this relationship while asking whether comparable forms of assessment are reported for specification, agent execution, conversation and operational behavior.
 
-Evaluator-oriented surveys provide detailed accounts of the instruments used to produce judgments. Nad\u{a}\c{s}~\cite{nadas2026judges} examines LLM-based evaluation, critique, preference modeling and feedback. This perspective informs our distinction between using an evaluator and empirically assessing its measurement behavior. The PQI framework applies this distinction beyond LLM judges, including human assessments, reference metrics and execution-based verification.
+Evaluator-oriented surveys provide detailed accounts of the instruments used to produce judgments. Nad\u{a}\c{s}~\cite{nadas2026judges} examines LLM-based evaluation, critique, preference modeling and feedback. This perspective informs our distinction between using an evaluator and empirically assessing its measurement behavior. Our analysis applies this distinction beyond LLM judges, including human assessments, reference metrics and execution-based verification.
 
 \subsection{Positioning the Present Survey}
 
 Table~\ref{tab:survey-rq-coverage} summarizes the relationship between these representative reviews and the analytical questions of this survey. Rather than assigning binary marks for the presence or absence of broad topics, the comparison identifies the organizing focus of each work and the question through which we extend or complement that focus.
 
 \begin{table}[t]
-\caption{Representative related surveys and their relationship to the PQI analytical scope. The comparison describes organizing emphasis, not exhaustive topic coverage or relative study quality.}
+\caption{Representative related surveys and their relationship to the analytical scope of this survey. The comparison describes organizing emphasis, not exhaustive topic coverage or relative study quality.}
 \label{tab:survey-rq-coverage}
 \small
 \begin{tabular}{@{}p{0.25\linewidth}p{0.31\linewidth}p{0.37\linewidth}@{}}
 \toprule
-Review & Organizing focus & Complementary PQI question \\
+Review & Organizing focus & Complementary question \\
 \midrule
 Chang et al.~\cite{chang2024evaluation} & General evaluation targets, settings and methods & How are assessment targets related across system stages? \\
 Ibrahimo\u{g}lu et al.~\cite{ibrahimoglu2026systematic} & Evaluation methods, benchmarks and taxonomy & Which reported measurements establish explicit cross-stage relationships? \\

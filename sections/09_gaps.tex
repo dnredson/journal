@@ -33,11 +33,30 @@ Different evaluation frameworks may assign materially different scores to identi
 
 This direction links RQ2 and RQ4: a measurement should be reproducible and construct-valid before it can be meaningfully aggregated into a system-wide quality claim. Meta-evaluation should also test robustness under domain and model shifts.
 
-\subsection{From Collections of Metrics to Integrated Quality Models}
+\subsection{Requirements for Quality-Assessment Methods}
+\label{sec:assessment-requirements}
 
-A unified quality index is a possible response to fragmented measurement, but aggregation is not automatically integration. A weighted average may obscure severe failure in a critical dimension, double-count correlated metrics, or prioritize properties that matter little to a given application. Frameworks such as HELM illustrate the benefits of multidimensional reporting \cite{liang2023helm}, while RAG-specific methods provide finer component evidence \cite{es2024ragas,ru2024ragchecker}. Neither multidimensionality nor fine granularity alone proves that an aggregate score is meaningful.
+The preceding discussion motivates a set of design requirements for quality-assessment methods. These requirements synthesize lessons from the representative literature rather than specify a new metric, algorithm or executable framework. Their relevance depends on the intended evaluation claim: a component-specific measurement need not cover an entire application lifecycle, whereas a claim about system-wide quality requires a correspondingly broader justification.
 
-An integrated model should specify its quality constructs, the source and reliability of each metric, dependency assumptions, aggregation rules, and treatment of missing or inapplicable measures. Weights may reflect domain-specific requirements, expert elicitation, empirical calibration, or decision constraints; their choice should be documented and sensitivity-tested. Critical failures may require non-compensatory rules rather than a compensating numerical score. These requirements also suggest that an explanatory model of cross-stage relationships and a decision-oriented summary index should be evaluated separately.
+\begin{description}
+\item[Construct validity.] Define the evaluation object, the intended quality property and the measurement boundary. Demonstrate that the measurement captures the intended construct rather than an unrelated proxy, and state any limits on interpretation.
+
+\item[Context and applicability.] Specify the task, reference requirements, system configuration and applicable quality dimensions. Distinguish unavailable observations from genuinely inapplicable properties.
+
+\item[Measurement transparency and reproducibility.] Document the scoring operation, inputs, reference data, scales, aggregation rules, evaluator configuration and versions. Provide sufficient artifacts or procedural detail to permit independent scrutiny and, where feasible, reproduction.
+
+\item[Evaluator validation.] Examine the reliability and validity of the measurement instrument under the intended conditions. Relevant evidence can include agreement with independently assessed examples, repeated measurements, calibration and tests of systematic bias or robustness. Agreement alone is not a substitute for construct validity.
+
+\item[Diagnostic adequacy.] Match the scope of evidence to the claim. For claims about cross-stage quality, preserve relevant intermediate observations and explicitly analyze relationships between stages. Distinguish observational associations from causal attribution.
+
+\item[Operational relevance.] Where deployment quality is part of the evaluation objective, specify workloads, resource budgets, measurement boundaries and service constraints. Analyze trade-offs with task or semantic quality rather than assuming that improvements in one imply improvements in the other.
+
+\item[Responsible aggregation.] If multiple measures are combined, justify normalization, weights, dependencies, missing-data treatment and compensability. Multidimensional reporting may be preferable when a single score would conceal critical failures or incompatible constructs.
+
+\item[Uncertainty and generalizability.] Report relevant variability, limitations and conditions under which the conclusions may not transfer. Evaluate sensitivity to changes in tasks, models, evaluators or environments when making broader claims.
+\end{description}
+
+These requirements build on distinctions illustrated by multidimensional evaluation \cite{liang2023helm}, retrieval and generation assessment \cite{es2024ragas,ru2024ragchecker}, judge validation \cite{liu2023geval,zheng2023mtbench}, process assessment \cite{ma2024agentboard}, and constrained serving evaluation \cite{zhong2024distserve}. They are intended to guide the selection, interpretation and future development of evaluation methods. Their corpus-wide evidentiary support and relative emphasis will be established through the final synthesis of RQ1--RQ6. No composite score, universal weighting scheme or empirically validated new assessment procedure is claimed.
 
 \subsection{Research Agenda and Evidence Requirements}
 
@@ -57,7 +76,7 @@ Evaluator reliability & Use of judges without direct validation & Judge usage an
 Process observability & Terminal success without intermediate analysis & Trace availability, trace scoring, failure diagnosis & RQ3, RQ6 \\
 Operational integration & Serving metrics disconnected from task quality & Joint operational and semantic/task evaluations & RQ5 \\
 Framework consistency & Incompatible scores for nominally similar constructs & Shared-example comparisons, construct definitions, calibration & RQ2, RQ4 \\
-Integrated models & Aggregated scores without justified dependencies & Aggregation rules, weights, sensitivity and trade-off analysis & RQ3, RQ6 \\
+Aggregation & Aggregated scores without justified dependencies & Aggregation rules, weights, sensitivity and trade-off analysis & RQ3, RQ6 \\
 \bottomrule
 \end{tabular}
 \end{table*}
