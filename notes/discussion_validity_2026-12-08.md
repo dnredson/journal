@@ -1,0 +1,5 @@
+# Discussion and validity draft — 2026-12-08
+
+Sources checked: `dnredson/promptsurvey@92886197752041927dae49cf41e7145aa0291416`, PROJECT_STATE.md; `extraction/consolidated_scientific_v2_2/validation/scientific_comparison/comparison_counts.json`; `directed_adjudication/final_reconciliation/{BUSCAS_DOCUMENTACAO.md,controle_FN_decisao.md}` beneath that directory; `technical_evidence_v1/frozen/README.md`. Technical descriptive results from prior frozen derivation notes.
+
+No new research stages, coding variables, ratifications or searches were performed. Threats section is a working draft, particularly historical search provenance (later recovery must be incorporated), complementary search execution, confidence attribution, human reference coverage and final adjudication. The FN decision source explicitly says human decision remains blank; the bound is conditional on the detection procedure and frame. The academic selection and final RQ answers remain open. Review all provisional claims after final reconciliation. Requirements remain recommendations, not a new named framework or score.

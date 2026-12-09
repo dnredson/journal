@@ -1,19 +1,21 @@
 \section{Research Gaps and Directions}
 \label{sec:gaps}
 
-The earlier sections reveal several tensions in how the quality of LLM-based systems is conceptualized and measured. Nevertheless, a research gap cannot be established merely because a proposed taxonomy contains a category or because selected examples do not address it. The following directions are therefore evidence-motivated hypotheses, derived from representative studies, that will be tested against the fully screened and human-adjudicated corpus. We distinguish a missing method from a method that exists but lacks sufficient validation, and avoid treating lack of evidence in this preliminary synthesis as proof of absence.
+RQ6 synthesizes the preceding analyses into directions for research and requirements for quality assessment. A gap may concern construct coverage, measurement validity, diagnostic attribution, reproducibility or the conditions under which evidence transfers to a deployment setting. These are different problems: an available technique can be poorly validated, a well-validated metric can have a narrow scope, and a technically feasible integration can lack empirical evidence.
+
+The complementary catalogue establishes bounded observations about documented techniques (Sections~\ref{sec:technical-methods}--\ref{sec:operational-tradeoffs}). Representative academic studies illustrate mechanisms and limitations. Neither source alone establishes the prevalence of a limitation in the eligible academic corpus. The research directions below therefore distinguish demonstrated methodological concerns from corpus-wide gap claims that require the completed academic synthesis.
 
 \subsection{Quality Attribution Across Stages}
 
 Many evaluation approaches quantify individual properties, while a system-level failure can involve interacting causes. Prompt-format variations affect downstream accuracy \cite{sclar2024formatting,chatterjee2024posix}; RAG evaluation frameworks distinguish retrieval and generation evidence \cite{es2024ragas,ru2024ragchecker}. These findings demonstrate meaningful cross-stage measurement, so it would be incorrect to claim that the literature ignores inter-stage relationships. A more specific question is whether measured relationships allow a failure to be attributed to one stage or interaction rather than simply displaying correlated scores.
 
-Future work could compare controlled interventions at multiple stages, preserve intermediate evidence, and report uncertainties in causal or diagnostic claims. For RQ3 and RQ6, the interpretation of the final mapping should distinguish co-reported scores, observational associations, intervention-based comparisons, and stronger attribution claims. Whether the latter are uncommon remains to be established empirically.
+Future work could compare controlled interventions at multiple stages, preserve intermediate evidence, and report uncertainties in causal or diagnostic claims. For RQ3 and RQ6, the interpretation of the final mapping should distinguish co-reported scores, observational associations, intervention-based comparisons, and stronger attribution claims. The technical catalogue illustrates the distinction: four of its seven techniques with two assigned dimensions are classified as isolated (Section~\ref{sec:integration}). This supports the need to distinguish co-reporting from explicit relationships, not a population-level estimate of missing attribution.
 
 \subsection{Reliability of Automated Evaluators}
 
 LLM-based judgments enable scalable assessment, but their own behavior can change with the scoring rubric, model, or presentation protocol. G-Eval reports model-based scoring against human annotations \cite{liu2023geval}, while MT-bench examines judgment biases and agreement \cite{zheng2023mtbench}. Thus evaluator reliability is already an active research topic; the unresolved issue is how often validation accompanies the use of such instruments in other evaluation studies.
 
-Future protocols should identify the intended construct, report judge specifications, test repeatability and relevant perturbations, and compare with independently adjudicated examples when feasible. For RQ4, the corpus audit will distinguish studies that merely employ judges from those that systematically validate them. This distinction also applies to specialized learned evaluators and human annotation protocols.
+Future protocols should identify the intended construct, report judge specifications, test repeatability and relevant perturbations, and compare with independently adjudicated examples when feasible. For RQ4, the corpus audit will distinguish studies that merely employ judges from those that systematically validate them. This distinction also applies to specialized learned evaluators and human annotation protocols. In the complementary catalogue, 11 of 81 technique entries carry empirical evaluator-reliability evidence (Section~\ref{sec:evaluator-reliability}); this is a documentary coverage observation rather than evidence that the remaining instruments are unreliable.
 
 \subsection{Trace and Process Visibility}
 
@@ -60,7 +62,7 @@ These requirements build on distinctions illustrated by multidimensional evaluat
 
 \subsection{Research Agenda and Evidence Requirements}
 
-Table~\ref{tab:gaps-agenda} summarizes testable candidate gaps and the evidence needed to determine whether each is supported by the complete review. We will revise or remove these hypotheses if the final corpus contradicts them. The objective is an evidence-based agenda, not a declaration that particular methods are missing from an incompletely audited literature.
+Table~\ref{tab:gaps-agenda} connects the research directions to the evidence needed to substantiate broader gap claims. The evidence required differs by question; a count of techniques cannot establish evaluator validity or the effectiveness of an integrated experimental design.
 
 \begin{table*}[t]
 \centering
@@ -81,4 +83,8 @@ Aggregation & Aggregated scores without justified dependencies & Aggregation rul
 \end{tabular}
 \end{table*}
 
-The resulting agenda is deliberately conditional. The survey's contribution will be strongest when it demonstrates not merely which evaluation mechanisms exist, but which quality claims have been validated, which relationships have been measured, and which apparently integrated proposals remain conceptual rather than experimentally substantiated.
+The requirements in Section~\ref{sec:assessment-requirements} are not an ordinal quality scale, a mandatory checklist for every specialized metric, or a new evaluation framework. They summarize considerations whose relevance depends on the intended claim. Further work may operationalize and experimentally validate these requirements in particular application settings, but that development is outside the scope of this survey.
+
+% Final synthesis gate: replace conditional prevalence statements only when the
+% academic denominators and study-level evidence are ratified. Link final RQ6
+% claims to specific extraction results; retain contrary evidence.
