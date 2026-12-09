@@ -1,0 +1,659 @@
+% Retained detailed narrative from the pre-condensation manuscript.
+% Not included in main.tex; intended for editorial review and later supplement.
+\section{Evidence Synthesis by Quality Dimension}
+\label{sec:dimensions}
+
+This section will contain the evidence-driven synthesis of the academic corpus after the peer-review audit and final classification freeze. Each subsection will follow the same structure: definition and scope, dominant quality constructs, evaluation methods, representative studies, recurring datasets or benchmarks, evidence of cross-stage relations, limitations, and open gaps.
+
+\subsection{Input and Specification Quality}
+\label{sec:input-quality}
+
+\paragraph{Scope and construct.}
+Input and specification quality concerns the conditions under which an intended task is communicated to an LLM-based system. Relevant properties include the clarity and completeness of instructions, consistency under meaning-preserving reformulations, sensitivity to prompt templates and examples, and the effectiveness of prompt optimization. Importantly, the object of assessment is not always an intrinsically good or bad prompt. In many studies, the measured construct is instead the \emph{relationship} between input design and subsequent model behavior. A well-formed specification can still yield an incorrect response, just as an underspecified request can occasionally produce a plausible one. Observing a poor output therefore does not by itself establish whether the failure arose from the input or the model.
+
+A useful operational separation is between \emph{sensitivity analysis}, which measures how behavior changes under controlled prompt variations, and \emph{prompt optimization}, which searches for input formulations that improve a target outcome. Both often rely on downstream task performance, but they support different claims. Sensitivity studies test stability or measurement validity; optimization studies seek a better-performing input under a specified objective. Neither automatically measures the general clarity, completeness, or user-level adequacy of a task specification.
+
+\paragraph{Sensitivity to meaning-preserving variation.}
+Sclar et al.\ demonstrate that apparently inconsequential formatting choices can substantially change few-shot LLM performance \cite{sclar2024formatting}. Their ICLR study reports differences as large as 76 accuracy points for a tested LLaMA-2-13B setting and introduces \emph{FormatSpread} to characterize performance across sampled plausible formats. The methodological lesson is not that every model exhibits the same magnitude of sensitivity, but that a benchmark result obtained with a single arbitrary template can confound model capability with prompt design. Because format preferences transfer only weakly across models in their experiments, using one common prompt is not necessarily a neutral comparison protocol.
+
+Chatterjee et al.\ make prompt stability more explicit as a measurable property through \emph{POSIX}, an index based on relative changes in response log-likelihood under intent-preserving prompt substitutions \cite{chatterjee2024posix}. Their experiments examine wording, spelling, templates, and few-shot exemplars. They report that larger model size or instruction tuning does not necessarily remove sensitivity, while the most disruptive type of change depends on the task: template alterations are especially influential for multiple-choice questions, whereas paraphrases can be more consequential for open-ended generation. POSIX illustrates a different evaluation strategy from task-accuracy spread: it measures changes in the model's support for a response, rather than simply comparing final task scores.
+
+Liu and Chu extend this line of inquiry with an analytical account of prompt sensitivity \cite{liu2026promptsensitivity}. Using a first-order Taylor approximation of next-token log probabilities, they derive a bound that relates changes in hidden-state representations to changes in output probabilities. Their experiments connect the bound to an existing sensitivity measure and find that prompt templates can affect logits more strongly than the question content in the studied settings. The contribution is primarily \emph{explanatory}: it links input perturbations to internal representations and token-level behavior, rather than proposing a general-purpose measure of specification clarity. Together, these studies suggest that prompt stability is a system-dependent property requiring controlled variation and explicit reporting of the associated output measure.
+
+\paragraph{Optimization and the meaning of a better prompt.}
+Prompt optimization takes a complementary perspective. Pryzant et al.\ propose ProTeGi, which uses natural-language critiques of errors on minibatches as textual gradients, edits prompts accordingly, and uses beam search and bandit selection to explore candidates \cite{pryzant2023protegi}. Yang et al.\ introduce Optimization by PROmpting (OPRO), in which an LLM generates candidate instructions from a history of candidate solutions and their evaluated scores \cite{yang2024opro}. Both approaches demonstrate that performance is responsive to prompt design, but their objectives are task-specific: an optimized prompt is better \emph{with respect to a chosen metric, model, and evaluation set}, not necessarily clearer or more reliable for every task or user.
+
+This qualification is not merely theoretical. Zhang et al.\ revisit OPRO with smaller models and report limited effectiveness relative to the setting in which the method was initially demonstrated \cite{zhang2024revisitingopro}. The result cautions against treating prompt-optimization gains as model-agnostic. It also exposes a practical tension: iterative optimization can consume evaluations and model calls, so the benefit of a better final prompt may need to be balanced against search cost. Ramnath et al.\ provide a peer-reviewed synthesis of automatic prompt optimization techniques and organize the design space with a five-part unifying framework \cite{ramnath2025aposurvey}. That survey is important secondary evidence for optimization methods, but it should not be counted as a separate empirical validation of every method it reviews.
+
+\paragraph{From prompt-level assessment to system-level quality.}
+The studies above show that input-related properties are commonly evaluated through \emph{downstream signals}: accuracy differences across prompt variants, relative token log-likelihood, or improvements in task scores after optimization. This is valuable cross-stage evidence because it explicitly links input choices to model behavior. It is not, however, equivalent to a complete evaluation of an LLM-based application. For example, Khattab et al.\ introduce DSPy to compile and optimize language-model pipelines against an objective, including settings with multistep reasoning and retrieval \cite{khattab2024dspy}. Their contribution moves beyond an isolated prompt string, yet pipeline-level improvement should not automatically be interpreted as attribution of quality to every internal stage.
+
+Table~\ref{tab:input-quality-studies} compares representative contributions along the distinction between \emph{input intervention}, \emph{measurement mechanism}, and \emph{evidence actually produced}. The entries are illustrative, not a frequency estimate for our final screened corpus.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Representative peer-reviewed research on input and specification quality. These are qualitative evidence summaries; final study counts and integration labels will follow the corpus audit.}
+\label{tab:input-quality-studies}
+\begin{tabular}{p{0.18\textwidth} p{0.21\textwidth} p{0.25\textwidth} p{0.25\textwidth}}
+\toprule
+\textbf{Study} & \textbf{Input intervention or target} & \textbf{Evaluation signal / method} & \textbf{What the evidence supports} \\
+\midrule
+Sclar et al.\ \cite{sclar2024formatting} & Meaning-preserving few-shot formatting & Performance variation; FormatSpread & Sensitivity of benchmark results to format selection \\
+Chatterjee et al.\ \cite{chatterjee2024posix} & Templates, paraphrases, spelling and examples & Relative response log-likelihood; POSIX & Quantification of prompt sensitivity across conditions \\
+Liu and Chu \cite{liu2026promptsensitivity} & Meaning-preserving prompt changes & Taylor-based bound, hidden states and token probabilities & Mechanistic account of prompt-to-output sensitivity \\
+Pryzant et al.\ \cite{pryzant2023protegi} & Automatic instruction editing & Textual feedback, beam/bandit search and task scores & Task-specific improvement from prompt optimization \\
+Yang et al.\ \cite{yang2024opro} & Iteratively generated instructions & Candidate-score feedback; downstream accuracy & Prompt optimization under a defined task objective \\
+Zhang et al.\ \cite{zhang2024revisitingopro} & OPRO with smaller LLMs & Comparative downstream performance & Model-dependence and limitations of optimization gains \\
+Khattab et al.\ \cite{khattab2024dspy} & Declarative prompts within multi-step pipelines & Compiled pipeline performance on task metrics & Pipeline optimization, not necessarily per-stage attribution \\
+Ramnath et al.\ \cite{ramnath2025aposurvey} & Automatic prompt optimization literature & Secondary-study taxonomy and synthesis & Map of method families; not independent primary validation \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Synthesis and implications for integration.}
+Three distinctions follow from this initial evidence. First, \emph{robustness to meaning-preserving prompts} is different from \emph{maximizing performance for one selected prompt}; high peak accuracy may coexist with high sensitivity. Second, performance-based prompt evaluation typically mixes properties of the input and of the model, so reporting the prompt variants, underlying evaluator, and task metric is necessary for interpretable comparisons. Third, demonstrating that prompt changes affect task outcomes provides evidence of an input-to-output relationship, but does not by itself establish lifecycle-integrated quality assessment involving retrieval, process traces, evaluator reliability, or operational constraints.
+
+For the present survey, we will therefore code input quality only when input properties are deliberately measured, perturbed, optimized, or explicitly related to downstream quality. We will record the downstream metric separately from the input property, and distinguish observed cross-stage relationships from black-box final-task scoring. Whether this literature systematically underrepresents clarity, completeness, user intent, or deployment-aware prompt assessment remains an \emph{open empirical question} until the complete peer-reviewed corpus is audited.
+
+\subsection{Context and Retrieval Quality}
+\label{sec:context-quality}
+
+\paragraph{Scope and attribution.}
+Retrieval-augmented generation (RAG) introduces a particularly useful test case for the distinction between component quality and system quality. A retriever must locate information relevant to a query; a generator must use that information appropriately; and the final answer must satisfy the user's task. These requirements overlap but are not interchangeable. A relevant passage may be insufficient to answer the question, an answer may be faithful to a passage that is factually wrong, and a correct answer may arise from model knowledge even when retrieval fails. Consequently, answer correctness, evidence-grounded faithfulness, context relevance, and context coverage are different constructs.
+
+For this survey, \emph{context and retrieval quality} is coded only when the retrieved evidence, its selection, coverage, ranking, or use is explicitly assessed. Merely including a retriever in the architecture is insufficient. Similarly, a final answer score for a RAG pipeline does not automatically establish retrieval-stage quality. The critical question for cross-stage assessment is whether a study independently characterizes retrieval and then analyzes how its properties relate to answer quality, rather than reporting several scores without examining their relationship.
+
+\paragraph{Separating retrieval from generation.}
+Es et al.\ introduce RAGAs, a reference-free evaluation framework that distinguishes the relevance of retrieved context from the faithfulness and quality of generation \cite{es2024ragas}. Its contribution is to operationalize different evaluation dimensions without requiring ground-truth reference answers for every example. However, a framework that computes several component-level metrics does not, by that fact alone, demonstrate causal attribution between components; the evaluator choices and validity of each score remain important.
+
+Saad-Falcon et al.\ propose ARES, which separately evaluates \emph{context relevance}, \emph{answer faithfulness}, and \emph{answer relevance} using lightweight learned judges trained on synthetically constructed examples \cite{saadfalcon2024ares}. ARES additionally uses a small human-annotated set with prediction-powered inference to correct aggregate estimates, and reports experiments across eight knowledge-intensive tasks and domain shifts. Its important methodological distinction is that automated judging is paired with explicit human calibration; human evidence is used to estimate evaluation quality rather than assuming a learned judge is intrinsically reliable. The resulting three dimensions should still be interpreted as distinct assessments, not as proof that retrieval alone caused a particular final answer.
+
+Ru et al.\ take a more diagnostic approach with RAGChecker \cite{ru2024ragchecker}. Rather than relying exclusively on a single holistic score, its fine-grained metrics target retrieval and generation behavior and support the analysis of module-specific failures. The authors evaluate eight RAG systems and report meta-evaluation against human judgments. This moves toward stage-aware diagnosis, yet its conclusions remain conditional on the annotated constructs, available reference evidence, and the reliability of the diagnostic metrics themselves. In particular, localizing a failure to a retrieval or generation component is stronger evidence than reporting final-answer correctness, but it is not automatically a causal intervention demonstrating that changing one component will improve the system.
+
+\paragraph{Evaluator choice is part of the evidence.}
+A retrieval-aware score is only as interpretable as the measurement procedure that produces it. Cho et al.\ provide a domain-specific empirical comparison in materials science, evaluating graphene-synthesis questions with human experts, BERTScore, LLM-as-a-Judge, and RAGAS \cite{cho2026graphene}. Across 20 questions, the evaluators did not respond equivalently to retrieval augmentation: the study reports that RAGAS detected relative improvements associated with RAG in its setting, while BERTScore and the tested LLM-judge protocol were less discriminative for that purpose. The authors also caution against interpreting RAGAS scores as absolute judgments of scientific answer quality. These results support a claim about \emph{evaluator behavior in a bounded scientific domain}, not universal superiority of one framework.
+
+Neloy and Islam broaden the concern through a controlled meta-analysis that applies 20 RAG evaluation frameworks to the same 200 question--context--answer examples \cite{neloy2026metarag}. They report heterogeneous judgments and a low median pairwise correlation ($r=0.21$) between frameworks. Importantly, this discrepancy should not be simplified into the claim that all evaluators are erroneous: different frameworks may be operationalizing different constructs, applying different scales, or making different assumptions about evidence. It does establish that scores from nominally similar RAG evaluators are not necessarily interchangeable, making construct definition, calibration, and evaluator selection essential parts of quality assessment.
+
+\paragraph{What integrated RAG evaluation currently means.}
+Recent secondary studies have already synthesized retrieval and generation within unified RAG-specific taxonomies. Knollmeyer et al.\ review 12 studies and organize context relevance, faithfulness, answer relevance, correctness, and citation quality together with evaluator families and dataset prerequisites \cite{knollmeyer2026rag}. Their framework is a \emph{proposed conceptual synthesis}, not an experimental validation that all its dimensions can be measured reliably in combination. Wu et al.\ provide a wider system-oriented RAG survey that explicitly distinguishes retrieval quality, generation quality, end-to-end robustness, and system-level efficiency; its discussion includes operational measures such as tail latency, throughput, and cost per query \cite{wu2026ragsurvey}. These contributions are particularly relevant prior work for the present survey and prevent any claim that RAG research has ignored multidimensional or system-level assessment.
+
+A further conceptual example is the reliability-aware architecture proposed by García-López and Guillén-Yparrea \cite{garcialopez2026reliabilityrag}. It brings contextual accuracy, faithfulness, refusal, latency, and human review into one proposed quality model for higher-education decision support. Its inclusion illustrates the need to record whether evaluation integration was \emph{proposed}, \emph{discussed}, or \emph{empirically used}: an integrated design can be a valuable research contribution without being treated as validated measurement evidence.
+
+Table~\ref{tab:context-quality-studies} compares representative primary and secondary contributions by the evidence each actually provides. It is a purposive illustration, not a prevalence analysis or the final integration coding of the complete corpus.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Representative peer-reviewed contributions to retrieval/context evaluation and their evidentiary limits.}
+\label{tab:context-quality-studies}
+\begin{tabular}{p{0.16\textwidth} p{0.20\textwidth} p{0.28\textwidth} p{0.27\textwidth}}
+\toprule
+\textbf{Study} & \textbf{Main focus} & \textbf{Evaluation evidence or design} & \textbf{Interpretation / limitation} \\
+\midrule
+Es et al.\ \cite{es2024ragas} & RAG metrics & Reference-free context and generation measures & Multiple measured dimensions do not alone prove stage attribution \\
+Saad-Falcon et al.\ \cite{saadfalcon2024ares} & Automated RAG evaluation & Three criteria; synthetic training plus human-calibrated estimates & Judge calibration is explicit; criteria remain distinguishable \\
+Ru et al.\ \cite{ru2024ragchecker} & Fine-grained diagnosis & Retrieval/generation metrics; eight systems; human meta-evaluation & Supports module-level diagnosis, subject to construct validity \\
+Cho et al.\ \cite{cho2026graphene} & Domain-specific evaluator comparison & Experts, BERTScore, LLM judge, RAGAS; 20 questions & Evaluator sensitivity and absolute-score interpretation differ \\
+Neloy and Islam \cite{neloy2026metarag} & Framework reliability & Twenty evaluators on 200 shared examples & Strong disagreement; metrics may capture different constructs \\
+Knollmeyer et al.\ \cite{knollmeyer2026rag} & RAG evaluation review & Dimensional framework and dataset/evaluator mapping & Conceptual synthesis, not an independent validation experiment \\
+Wu et al.\ \cite{wu2026ragsurvey} & System-oriented RAG review & Retrieval, generation, robustness and efficiency & Broad subsystem synthesis; not a lifecycle-wide LLM-quality audit \\
+García-López and Guillén-Yparrea \cite{garcialopez2026reliabilityrag} & Reliability-aware architecture & Proposed joint assessment including latency and human review & Proposed integration; not equivalent to empirical validation \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Synthesis for the research questions.}
+The RAG literature already contains both modular evaluation frameworks and studies that examine evaluator reliability; the missing piece cannot be asserted to be the mere existence of retrieval--generation links. Instead, this survey asks three more discriminating questions. First, which studies \emph{measure relationships} between retrieval and downstream outcomes, as opposed to presenting side-by-side metrics or a black-box answer score? Second, when a metric or judge is used to substantiate such relationships, what evidence establishes its validity and stability? Third, when trade-offs involving latency, cost, refusal, or operational reliability are introduced, are they jointly evaluated and attributed to system stages, or merely discussed as additional desiderata?
+
+These distinctions provide concrete evidence categories for RQ1--RQ5. They also guard against prematurely labeling any RAG study as \emph{lifecycle-integrated} based only on its architecture or its use of the term end-to-end. The distribution of studies across integration levels, and any claim that particular relationships remain underexplored, will be reported only after the academic corpus and human coding are finalized.
+
+\subsection{Output and Response Quality}
+\label{sec:output-quality}
+
+\paragraph{The quality construct.}
+Output quality is the assessment of a response or artifact produced by an LLM-based system, but the term cannot be reduced to a single notion of correctness. A response may be fluent yet false, semantically similar to a reference yet omit essential conditions, supported by a retrieved document yet fail to answer the user's actual question, or preferred by human evaluators despite violating a verifiable instruction. We therefore separate \emph{task correctness}, \emph{factual truthfulness}, \emph{faithfulness to provided evidence}, \emph{semantic similarity}, \emph{instruction compliance}, and \emph{human-perceived usefulness}. Safety and fairness may further qualify any of these constructs as cross-cutting properties. The purpose of this distinction is not to multiply labels unnecessarily, but to prevent scores obtained from different measurement assumptions from being interpreted as equivalent evidence of quality.
+
+\paragraph{Reference-based similarity and factual support.}
+Traditional lexical matching rewards overlap between an answer and one or more references, whereas contextual-embedding metrics aim to tolerate paraphrase and lexical variation. BERTScore, for example, aligns candidate and reference tokens in a contextual embedding space rather than requiring exact word matches \cite{zhang2020bertscore}. Its ICLR evaluation reports improved correlation with human judgments in the translation and captioning settings investigated. This establishes the usefulness of semantic reference similarity, not factual truth: a response can closely resemble a reference while preserving the wrong entity, quantity, or causal relation.
+
+Adlakha et al.\ make a more directly LLM-oriented distinction by evaluating \emph{correctness} against user information needs and \emph{faithfulness} against provided knowledge in question answering \cite{adlakha2024correctness}. Through human-annotated analysis, they show why conventional exact match and token-level F1 can be inadequate for verbose instruction-following responses. They propose simple overlap-based indicators for the two dimensions and examine abstention when supplied knowledge is irrelevant. Their evidence is particularly important for our taxonomy: output correctness, evidence faithfulness, and appropriate refusal can produce different assessments of the same answer. Nonetheless, because the evidence is explicitly conditioned on provided passages, the measured faithfulness should not be equated with factual verification against an independently established world state.
+
+\paragraph{Atomic factuality and hallucination detection.}
+TruthfulQA demonstrates that factuality cannot be inferred from a model's general ability to generate plausible language. Lin et al.\ construct 817 questions spanning 38 categories designed to expose answers that reproduce common misconceptions \cite{lin2022truthfulqa}. This is a targeted benchmark for truthfulness, not a general-purpose measurement of completeness, style, or usefulness.
+
+For long-form generations, Min et al.\ introduce FActScore, which decomposes responses into atomic factual claims and assesses the fraction supported by a trusted knowledge source \cite{min2023factscore}. Atomic decomposition is preferable to a single binary passage label when correct and unsupported assertions coexist. The method also illustrates a key measurement dependency: evidence collection and claim verification form part of the \emph{evaluation pipeline}. FActScore's use of retrieval to check generated statements does not necessarily mean that the generator under evaluation employed retrieval. The source of verification evidence must therefore be distinguished from the context available to the generation system.
+
+Zha et al.\ instead study factual consistency through AlignScore, a learned text-alignment function trained on heterogeneous supervision and evaluated on 22 datasets \cite{zha2023alignscore}. It estimates support or consistency between pieces of text, making it suitable for comparing an output with supplied evidence across tasks. The broader limitation remains construct-level: \emph{consistency with a source} is not synonymous with the source's \emph{independent factual correctness}. Manakul et al.\ propose SelfCheckGPT, which uses disagreement among stochastic samples from a black-box generator as an indicator of potentially non-factual statements \cite{manakul2023selfcheckgpt}. This reduces dependence on external reference documents, but mutual agreement among outputs is not, by itself, proof of truth; shared or repeated errors may remain stable across samples. Thus, these three approaches provide distinct signals---atomic evidence support, learned alignment, and self-consistency---rather than alternative names for one universal hallucination score.
+
+\paragraph{Human preferences and model-based judges.}
+Open-ended tasks such as summarization and dialogue also require criteria that are not always exhausted by reference matching or factual verification. G-Eval uses a strong LLM with a structured form-filling protocol to score natural-language generations and reports improved correspondence with human judgments in its evaluated summarization setting \cite{liu2023geval}. Its analysis simultaneously raises the possibility of preference bias toward LLM-generated text. This is an instructive instance in which the \emph{output} is the principal quality target, the \emph{LLM judge} is the method, and the reported agreement and bias analysis are evidence about the \emph{evaluator} itself. These aspects must be coded separately.
+
+Zheng et al.\ further examine judge-based assessment of conversational assistants with MT-Bench and Chatbot Arena, including human preference comparisons and known judge biases \cite{zheng2023mtbench}. Their contribution extends beyond individual response metrics, but it does not establish that an evaluator aligned with aggregate human preference will also verify factual statements, adhere to every instruction, or identify failures within a multi-stage application. As in the previous section, evaluator agreement is meaningful only relative to the target construct and the protocol used to elicit judgments.
+
+\paragraph{Verifiable constraints and executable outcomes.}
+Some output requirements are amenable to deterministic checks. Gu et al.\ introduce DINGO, an instruction-following evaluation benchmark organized around a fine-grained hierarchy of real-world user instructions \cite{gu2024dingo}. It reveals that treating instruction compliance as a single aggregate capability can obscure which kinds of constraints a model fails to satisfy. The boundary with input quality is important: a paper is classified as evaluating \emph{input/specification quality} only when properties of the specification are themselves measured or manipulated, not merely because a fixed instruction is supplied to test the produced response.
+
+The same distinction applies to generated code and software artifacts. SWE-bench evaluates whether a generated code change resolves a real-world repository issue under executable tests \cite{jimenez2024swebench}. Task-resolution success provides a stronger observable outcome than stylistic similarity to a reference patch, but does not reveal whether an agent used safe tools, efficient steps, or a reliable trajectory unless those are measured separately. In other words, final executable correctness can be a valid \emph{black-box task outcome} even when process and operational quality remain unobserved.
+
+\paragraph{Beyond a single output score.}
+A useful counterpoint to narrowly defined output metrics is HELM, which evaluates language models across scenarios using multiple desiderata including accuracy, calibration, robustness, fairness, bias, toxicity, and efficiency \cite{liang2023helm}. This provides important evidence that multi-metric evaluation existed before the recent surge of agentic and RAG-specific frameworks. However, multi-metric coverage should not automatically be counted as \emph{lifecycle-integrated assessment}: reporting accuracy alongside efficiency, for example, need not connect input specifications, retrieved evidence, intermediate behavior, or evaluator reliability through an explicit attribution model.
+
+Table~\ref{tab:output-quality-studies} summarizes the scope and evidentiary boundaries of representative peer-reviewed studies. It is a purposive comparison and does not imply their frequency or final integration level in the complete screened corpus.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Representative output-quality studies, distinguishing the quality construct, assessment mechanism, and the principal limit of inference.}
+\label{tab:output-quality-studies}
+\begin{tabular}{p{0.16\textwidth} p{0.20\textwidth} p{0.25\textwidth} p{0.27\textwidth}}
+\toprule
+\textbf{Study} & \textbf{Primary construct} & \textbf{Measurement mechanism} & \textbf{Interpretation / boundary} \\
+\midrule
+Zhang et al.\ \cite{zhang2020bertscore} & Semantic similarity & Contextual-embedding match to reference & Similarity is not independent factual verification \\
+Lin et al.\ \cite{lin2022truthfulqa} & Truthfulness & Targeted misconception-based questions & Benchmark is construct-specific, not overall helpfulness \\
+Min et al.\ \cite{min2023factscore} & Long-form factual support & Atomic claim decomposition and verification & Depends on evidence and claim checking; not coverage of all quality dimensions \\
+Zha et al.\ \cite{zha2023alignscore} & Evidence consistency & Learned source--output alignment & Agreement with source is not proof the source is true \\
+Adlakha et al.\ \cite{adlakha2024correctness} & Correctness, faithfulness, abstention & Human analysis and task-dependent overlap metrics & Output dimensions can disagree on a common response \\
+Manakul et al.\ \cite{manakul2023selfcheckgpt} & Hallucination indicators & Cross-sample consistency in a black-box model & Consistent generations may share unsupported claims \\
+Liu et al.\ \cite{liu2023geval} & Open-ended generation quality & Structured LLM-as-a-Judge; human agreement & Judge alignment and preference bias require separate analysis \\
+Gu et al.\ \cite{gu2024dingo} & Instruction following & Fine-grained benchmark of varied requests & Tests output compliance; not automatically input quality \\
+Jimenez et al.\ \cite{jimenez2024swebench} & Software task success & Executable repository-level test outcomes & Final success alone does not assess process or tool safety \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Implications for quality integration.}
+The evidence suggests that several seemingly similar output scores address genuinely different questions: \emph{Is the answer right? Is it supported by the supplied evidence? Does it satisfy the request? Is its style useful to a person? Does executable behavior meet the task objective?} No single metric should be assumed to answer all of them. Moreover, an output benchmark cannot explain failures in retrieval, specification, tool use, or operation unless those relations are explicitly investigated. The present survey will therefore record the measured output construct and its evaluation method independently, distinguish output evaluation from judge meta-evaluation, and treat cross-stage and lifecycle-integrated claims as empirical questions for final corpus coding rather than conclusions established by the existence of a multi-metric scorecard.
+
+\subsection{Conversation and Interaction Quality}
+\label{sec:conversation-quality}
+
+\paragraph{From response quality to interaction quality.}
+A conversation is not simply a set of independent outputs. User goals may change, earlier constraints may remain binding, new information may correct previous assumptions, and the system may need to recover from errors or ask for clarification. Consequently, a model that answers each turn plausibly in isolation may still provide a poor overall interaction. We distinguish \emph{cross-turn consistency}, \emph{recollection and state maintenance}, \emph{adaptation to feedback or revised instructions}, \emph{long-term memory}, and \emph{interaction-level goal completion}. These constructs partly overlap with input, context, and output quality but are not reducible to any of them. In coding this dimension, we therefore require evaluation of an actual turn dependency, persistent state, or interactive feedback loop; merely presenting several unrelated prompts does not suffice.
+
+\paragraph{Cross-turn dependencies and error propagation.}
+Kwan et al.\ introduce MT-Eval to examine four recurring interaction patterns: recollection, expansion, refinement, and follow-up \cite{kwan2024mteval}. Importantly, they construct single-turn counterparts for 1,170 multi-turn queries and compare ten models. The observed performance degradation in multi-turn settings makes the evaluation more informative than simply aggregating answer scores across turns. Their analysis identifies both the distance to relevant earlier information and the propagation of prior errors as factors affecting conversational performance. The paired evaluation design provides evidence of a \emph{cross-turn effect}, although it should not be interpreted as causal attribution to a single internal subsystem.
+
+Deshpande et al.\ approach the same problem from challenging realistic interactions. MultiChallenge targets four situations requiring instruction following, context allocation, and in-context reasoning across turns \cite{deshpande2025multichallenge}. Its authors report that the evaluated frontier systems remained below 50\% accuracy, despite high performance on existing conversation benchmarks; the top system in their experiments achieved 41.4\%. The result should be understood within the specific challenge construction and evaluated model versions, not as a universal accuracy estimate for deployed assistants. MultiChallenge also employs instance-level rubrics and LLM-based judges, with comparisons to experienced human raters. This creates two separately coded objects: \emph{conversation quality} as the target and \emph{judge agreement} as meta-evaluation evidence. Importantly, the existence of a judge does not itself establish its reliability.
+
+CMT-Eval extends benchmark design to Chinese-language, persona-sensitive conversational settings \cite{tian2025cmteval}. Its speech-act-driven dataset contains 596 dialogues and 4,431 turns, with variation in user personas and interaction challenges. The work illustrates that evaluation scenarios and conversational conventions are themselves methodological choices: a test suite restricted to one language, interaction style, or persona distribution cannot be presumed to cover all forms of user adaptation. The relevant concern is not only final-turn correctness but whether the assistant responds appropriately to evolving dialogue intentions.
+
+\paragraph{Memory across sessions.}
+Memory-oriented evaluations introduce a further distinction between retaining conversational information and using it correctly when needed. Maharana et al.\ introduce LoCoMo, a dataset of very long-term conversations grounded in personas and temporal event graphs \cite{maharana2024locomo}. Its dialogues average approximately 600 turns and 16,000 tokens across as many as 32 sessions, and the benchmark probes question answering, event summarization, and multimodal dialogue generation. Their experimental comparisons indicate substantial difficulties with long-range temporal and causal understanding despite improvements from long-context models or retrieval-augmented strategies. A single correct answer to a memory question does not reveal whether the relevant event was retrieved correctly, whether chronology was reconstructed, or whether a generated answer relied on unsupported assumptions.
+
+LongMemEval offers a more explicitly decomposable perspective \cite{wu2025longmemeval}. Its 500 questions test information extraction, multi-session reasoning, temporal reasoning, knowledge updates, and abstention. Beyond reporting a drop in memory accuracy over sustained interactions, Wu et al.\ analyze memory systems through \emph{indexing}, \emph{retrieval}, and \emph{reading}, and investigate design interventions at these stages. This is an important cross-stage counterexample to any claim that conversational evaluation is limited to final response scoring. However, such studies primarily analyze long-term conversational memory: they do not automatically integrate evaluator reliability, agent trajectories, and operational quality into a common system-wide measurement.
+
+\paragraph{Feedback, simulation, and interactive task success.}
+Static transcript evaluation differs from an environment in which the user or system reacts to previous behavior. MINT explicitly evaluates multi-turn interaction with tools and natural-language feedback \cite{wang2024mint}. Its controlled setup allows LLMs to execute Python-based tools and receive feedback simulated by GPT-4, with tests spanning reasoning, coding, and decision-making. Its experiments show that stronger single-turn capability need not predict greater benefit from feedback or tools. In our taxonomy, interaction quality and process/trajectory quality can both be evaluated in a study when the evidence genuinely targets each; tool availability by itself is not enough to infer that tool-use quality was measured.
+
+For goal-oriented conversations, Yao et al.\ present $\tau$-bench, which simulates user--agent exchanges in retail and airline domains with tools and policy constraints \cite{yao2025taubench}. Rather than asking a judge whether the final message sounds helpful, the benchmark compares the resulting database state with the annotated goal state and uses the $\mathrm{pass}^{k}$ metric to characterize reliability over repeated trials. The paper reports substantial inconsistency under repeated executions. This is stronger verification of interactive task completion than a single natural-language score, but it remains a \emph{task-level outcome}: a correct final state does not necessarily establish that every intermediate action was safe, efficient, or policy-compliant unless the relevant trace is also examined. The setup additionally depends on the validity of simulated user behavior and the specified database goals.
+
+Zhou et al.\ study another form of interaction with SOTOPIA, an environment for role-play scenarios involving communication, cooperation, competition, and social goals \cite{zhou2024sotopia}. SOTOPIA-Eval assesses social intelligence in simulated human/agent interactions, thus targeting qualities that may be difficult to express through exact-match outcomes. The contribution broadens the interpretation of interaction quality beyond information recall or task completion, but the ecological validity of a simulated social environment and the reliability of judgment protocols remain separate questions. Together, MINT, $\tau$-bench, and SOTOPIA demonstrate that interaction evaluation can involve dynamic feedback, environment state, human-like social goals, and evaluators with very different measurement assumptions.
+
+\paragraph{Comparative evidence.}
+Table~\ref{tab:conversation-quality-studies} summarizes representative peer-reviewed contributions. The table records the \emph{construct evaluated} and \emph{evidence produced}; it does not preassign final integration levels, which require the complete coding protocol.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Representative evaluations of conversation and interaction quality.}
+\label{tab:conversation-quality-studies}
+\begin{tabular}{p{0.16\textwidth} p{0.21\textwidth} p{0.27\textwidth} p{0.25\textwidth}}
+\toprule
+\textbf{Study} & \textbf{Interaction construct} & \textbf{Evaluation design / signal} & \textbf{Important boundary} \\
+\midrule
+MT-Eval \cite{kwan2024mteval} & Recollection, expansion, refinement, follow-up & Paired single-/multi-turn performance & Reveals turn effects, not internal causal attribution \\
+MultiChallenge \cite{deshpande2025multichallenge} & Cross-turn instruction/context handling & Challenging interactions; rubric judge; human agreement & Judge validity and task accuracy are separate \\
+CMT-Eval \cite{tian2025cmteval} & Speech acts and persona-sensitive dialogue & 596 dialogues; 4,431 turns & Dataset language/persona restricts generalization \\
+LoCoMo \cite{maharana2024locomo} & Long-range memory, temporal/causal coherence & Multi-session dialogue QA, summaries, multimodal tasks & Final recall does not identify memory failure stage \\
+LongMemEval \cite{wu2025longmemeval} & Memory updates, temporal reasoning, abstention & 500 questions; indexing/retrieval/reading analysis & Strong memory-stage analysis, not total system quality \\
+MINT \cite{wang2024mint} & Feedback adaptation and interactive tool use & Multi-step tasks; simulated user feedback and tools & Simulated feedback and trace scope affect interpretation \\
+$\tau$-bench \cite{yao2025taubench} & Goal completion and repeatability & Simulated users; database goal state; $\mathrm{pass}^{k}$ & End-state success alone does not verify trajectory \\
+SOTOPIA \cite{zhou2024sotopia} & Social interaction and goal achievement & Interactive role-play; SOTOPIA-Eval & Social judgment validity is protocol-dependent \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Synthesis for lifecycle integration.}
+These studies demonstrate why conversation quality is a distinct lifecycle target rather than an enlarged output benchmark. Interaction failures may arise from forgotten instructions, outdated or incorrectly updated memory, inappropriate responses to user feedback, or incorrect actions within an evolving environment. Evidence of \emph{cross-turn deterioration} is not equivalent to evidence of \emph{memory-stage attribution}; likewise, task success over several turns is not proof of correct intermediate behavior. The measurement method also matters: reference answers, rubric-based LLM judges, environment-state checks, and repeatability statistics target different constructs and require different validation.
+
+For our final synthesis, we will therefore code conversation/interaction quality alongside, but separately from, context retrieval and agent/process quality. We will record whether earlier state is explicitly manipulated or assessed, whether feedback changes subsequent behavior, whether tasks are judged turn-by-turn or from final outcomes, and whether simulated users and evaluators have independent reliability evidence. The existence and prevalence of \emph{lifecycle-integrated} conversation-quality frameworks remain empirical questions for the fully screened corpus; they cannot be inferred from a long dialogue, a multi-metric scoreboard, or the use of an LLM simulator alone.
+
+\subsection{Agent, Process, and Trajectory Quality}
+\label{sec:agent-quality}
+
+\paragraph{Evaluating a process, not only its result.}
+Agentic LLM systems execute sequences of decisions that may include goal decomposition, planning, memory access, tool selection, invocation, environment observation, recovery, and coordination with other agents. Their evaluation therefore raises a question not answered by output accuracy alone: \emph{did the system reach an acceptable result through acceptable actions?} A successful final artifact can conceal redundant tool calls, unsafe intermediate operations, unintended side effects, or dependence on accidental environmental conditions. Conversely, a partially successful trajectory can reveal useful progress even when the final objective is not achieved. In our taxonomy, the mere presence of a chain of thought, tool interface, or multiple agents is insufficient to establish process-quality evaluation. The study must explicitly measure, verify, compare, or diagnose properties of the agent's actions, decisions, or trajectory.
+
+A useful distinction is between \emph{task outcome verification} (did the goal state occur?), \emph{trajectory or step-level assessment} (which actions were valid, effective, or problematic?), and \emph{evaluator meta-assessment} (is the mechanism judging the trajectory trustworthy?). These are complementary forms of evidence but should not be conflated. The distinction also matters for RQ3: a multi-step system tested solely by the final outcome may qualify as \emph{black-box end-to-end evaluation}, whereas intermediate progress and cross-stage links provide stronger, but still bounded, diagnostic evidence.
+
+\paragraph{Interactive environments and final-goal benchmarks.}
+Liu et al.\ introduce AgentBench, which evaluates LLMs as agents across eight interactive environments involving reasoning and decision making \cite{liu2024agentbench}. The benchmark exposes persistent difficulties in long-horizon decision making, instruction following, and task completion, and its environmental breadth is valuable for comparing agents beyond static question answering. However, combining scores from different environments does not automatically attribute failures to particular plans or tool calls. Even when authors analyze observed failure patterns, the quality construct underlying each environment's reward must be distinguished from the intermediate behavior that produced it.
+
+WebArena offers a realistic, reproducible environment with functional websites and tasks evaluated by the correctness of the resulting website state \cite{zhou2024webarena}. Its published baseline includes an end-to-end success rate of 14.41\% for the best GPT-4-based agent, compared with 78.24\% for human participants, under the tested conditions. WorkArena similarly assesses browser agents on enterprise knowledge-work tasks using a ServiceNow environment, with 33 task types in its ICML version of record \cite{drouin2024workarena}. Both provide substantial evidence about functional task success in an environment, but such outcomes do not independently certify the safety, efficiency, reversibility, or necessity of every intermediate action. The phrase \emph{end-to-end} here describes task execution from request to final state; it should not be mistaken for validated lifecycle-wide quality attribution.
+
+GAIA takes a different benchmark route by posing 466 general-assistant questions requiring combinations of reasoning, browsing, multimodal interpretation, and tool use \cite{mialon2024gaia}. Its published comparison emphasizes the performance gap between human respondents and a GPT-4 system with plugins. This is a useful \emph{black-box capability and outcome benchmark} for tasks that may require several operations. It is not, solely by virtue of requiring tools, a measurement of tool-selection correctness, trajectory efficiency, or quality propagation across the underlying stages.
+
+\paragraph{Progress-aware and trace-sensitive evaluation.}
+Ma et al.\ directly address the limits of final success by introducing AgentBoard and its \emph{progress rate} metric \cite{ma2024agentboard}. The framework is designed to expose incremental task completion and facilitate more fine-grained inspection of agents in partially observable, multi-round settings. This is important evidence that the literature already contains stage- and progress-aware agent evaluation; a claim that prior benchmarks ignore the process altogether would be incorrect. At the same time, progress toward an environment-defined goal is not a universal measurement of action safety, policy compliance, or operational cost.
+
+Yang et al.\ use SWE-agent to study how the design of an agent-computer interface changes agents' ability to navigate repositories, edit files, and execute tests \cite{yang2024sweagent}. Their NeurIPS experiments assess downstream software-task performance and analyze interface-mediated behavior. The study connects a change in the interaction interface with observed outcomes, offering evidence of a process-related intervention. Nevertheless, a higher repository-task success rate should not be interpreted as proving that each generated patch, tool invocation, or intermediate decision was independently validated. This distinction is especially relevant when interpreting agent frameworks that expose detailed traces primarily for debugging rather than using them as validated evaluation targets.
+
+\paragraph{Agentic evaluation as a measurement method.}
+Agent-as-a-Judge, proposed by Zhuge et al., evaluates multi-step solutions using an evaluator with agentic capabilities \cite{zhuge2025agentjudge}. The study introduces DevAI, with 55 code-generation tasks and 365 manually annotated hierarchical requirements, and compares its agentic evaluator with LLM-as-a-Judge and human assessment. Its central contribution is not just another benchmark for the tested coding agents: the work investigates a \emph{method for judging intermediate and final behavior} and provides evidence against a human evaluation baseline. It thus spans process quality as a target and evaluator reliability as a meta-evaluation concern.
+
+Lù et al.\ further investigate measurement reliability with AgentRewardBench, published at COLM 2025 \cite{lu2025agentrewardbench}. The dataset contains 1,302 web-agent trajectories from five benchmarks, annotated by experts for task success, side effects, and repetitiveness; the authors compare 12 LLM-based evaluators and find no universally best judge across the examined settings. They also report that rule-based success checks can miss successful executions. These findings matter for system-quality assessment because the \emph{choice of judge can change the observed success signal}. It would be inappropriate to treat a rule-based outcome, a human judgment, and a trajectory-aware LLM judgment as equivalent evidence without examining their agreement, error patterns, and construct coverage.
+
+The validity-centered systematic survey by Nageshwaran et al.\ provides additional secondary context \cite{nageshwaran2026agent}. Its capability--scoring--environment meta-taxonomy and discussion of non-determinism, contamination, and execution cost show that the relationship between benchmark design and score meaning is already a major concern in agent evaluation. For our synthesis, this review is treated as secondary evidence rather than as an additional experimental validation of its constituent benchmarks.
+
+\paragraph{Comparing the evidentiary claims.}
+Table~\ref{tab:agent-process-studies} distinguishes representative peer-reviewed contributions according to the evaluation target and the strength of evidence about intermediate behavior. The table is illustrative; it is not the final distribution of integration levels in the screened corpus.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Representative studies of agent, process, and trajectory quality. The evidence column describes what is explicitly evaluated, not the mere presence of an agent architecture.}
+\label{tab:agent-process-studies}
+\begin{tabular}{p{0.17\textwidth} p{0.20\textwidth} p{0.28\textwidth} p{0.25\textwidth}}
+\toprule
+\textbf{Study} & \textbf{Primary target} & \textbf{Reported evaluation evidence} & \textbf{Boundary of inference} \\
+\midrule
+AgentBench \cite{liu2024agentbench} & Interactive agent capabilities & Success and failure across eight environments & Multi-environment scores do not ensure step attribution \\
+WebArena \cite{zhou2024webarena} & Web task completion & Functional correctness of website outcome & End state need not reveal trajectory validity \\
+WorkArena \cite{drouin2024workarena} & Enterprise browser tasks & Task outcomes in ServiceNow / BrowserGym & Environment specificity limits generalization \\
+GAIA \cite{mialon2024gaia} & General-assistant outcomes & Answers requiring browsing, reasoning, tools & Tool dependence alone is not tool-quality assessment \\
+AgentBoard \cite{ma2024agentboard} & Incremental agent progress & Progress rate; trajectory-oriented visualization & Progress and compliance/safety are distinct \\
+SWE-agent \cite{yang2024sweagent} & Agent-computer interface & Interface intervention and software-task outcomes & Better task success does not certify every step \\
+Agent-as-a-Judge \cite{zhuge2025agentjudge} & Trajectory evaluation method & Hierarchical requirements and human baseline & Judge validation is method-specific \\
+AgentRewardBench \cite{lu2025agentrewardbench} & Agent evaluator reliability & Expert labels for 1,302 trajectories; 12 judges & Evaluators disagree; avoid interchangeable scores \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Implications for integration and eligibility.}
+The surveyed examples establish a progression from black-box goal verification to progress metrics, action-sensitive evaluation, and direct reliability studies of the evaluator. However, these are \emph{different measurement designs}, not successive ranks of paper quality. In particular, evaluator disagreement can alter apparent agent success without the agent's behavior changing, while action traces may reveal undesirable side effects hidden by a correct final state. The presence of trace access is not sufficient evidence of trace-based measurement, and the addition of operational metrics is not sufficient evidence that such metrics have been related to process or outcome quality.
+
+We consequently code agent/process quality only when execution behavior is a substantive evaluation target, record final task success as a separate outcome, and distinguish process-aware evaluator methods from empirical studies of evaluator reliability. A paper on orchestration or agent architecture without actual agent-quality assessment may provide background but does not automatically satisfy the primary review's \emph{Core} relevance criterion. The distribution of isolated, cross-stage, black-box end-to-end, and lifecycle-integrated studies must be established by the audited corpus; it cannot be inferred from the terminology used by the papers.
+
+\subsection{Operational and System Quality}
+\label{sec:operational-quality}
+
+\paragraph{Quality under deployment constraints.}
+An LLM-based application can generate correct and useful outputs in an offline experiment while failing to provide acceptable service when deployed under concurrent demand, limited memory, latency constraints, or a fixed energy budget. Operational and system quality therefore concerns the resources and service properties required to deliver model behavior in practice. Representative constructs include \emph{time to first token} (TTFT), \emph{time per output token} (TPOT), end-to-end response latency, tail latency, throughput, capacity subject to service-level objectives (SLOs), memory utilization, energy consumption, financial cost, and service reliability. Availability and service reliability are operational properties; observability can provide measurement evidence, while privacy and safety are cross-cutting concerns whose assignment depends on the assessed target. Architectural presence or discussion alone does not imply empirical evaluation.
+
+These quantities are not interchangeable. For example, throughput can improve while individual requests suffer additional delay; a cost-saving policy can reduce the resources available to meet latency objectives; and a model with attractive token throughput may still have unacceptable end-to-end latency in a retrieval-and-tool-using workflow. Likewise, a high proportion of requests meeting a latency SLO is evidence about \emph{performance compliance}, not necessarily measured service \emph{uptime or availability}. Our classification consequently records the operational construct, workload, hardware, units, and aggregation statistic rather than treating all system benchmarks as one generic efficiency score.
+
+\paragraph{Memory, batching, and serving capacity.}
+Kwon et al.\ introduce PagedAttention and the vLLM serving system to address fragmentation and redundant duplication of the growing key--value cache \cite{kwon2023vllm}. Their SOSP evaluation reports approximately 2--4 times higher throughput than compared serving systems at a similar latency in the tested configurations. This is a direct measurement of inference-serving efficiency, not evidence that semantic accuracy or the quality of an agent's decisions improved. Its results also depend on request lengths, batch scheduling, decoding strategy, model, and accelerator configuration; a throughput multiplier should not be generalized without retaining these experimental conditions.
+
+Agrawal et al.\ analyze the interaction between the compute-intensive prompt-prefill stage and token-by-token decoding in Sarathi-Serve \cite{agrawal2024sarathi}. Chunked prefills and stall-free batching improve capacity under tail-latency constraints in the authors' OSDI experiments. By exposing how two phases interfere, this study provides a relationship between inference-serving phases: optimizing average throughput alone is insufficient when serving objectives apply to individual requests or decoding tokens. However, the phases in this example are inference-serving phases rather than our entire application lifecycle; measuring prefill--decode interactions is not equivalent to integrating retrieval, output correctness, judge reliability, and production operations.
+
+DistServe addresses a related trade-off by disaggregating prefill and decoding across GPUs \cite{zhong2024distserve}. Its OSDI study jointly considers TTFT and TPOT constraints, defining \emph{goodput} through the request rate served while satisfying latency requirements. In the evaluated settings, it reports substantial improvements in request-handling capacity while meeting latency bounds for over 90\% of requests. This makes an important methodological point: a system-oriented evaluation must specify both \emph{the performance objective} and \emph{the feasibility constraint}. Raw requests per second without latency compliance can give an incomplete account of delivered service quality.
+
+\paragraph{Resource efficiency, cost, and structured workloads.}
+The relative cost of inference phases also motivates Splitwise, which assigns prompt processing and token generation to different machines optimized for their resource demands \cite{patel2024splitwise}. Its ISCA experiments report configurations delivering up to 1.4 times the throughput at 20\% lower cost, or greater throughput under fixed power and cost budgets. These results show that cost, power, and throughput may be evaluated jointly rather than as unrelated engineering concerns. They do not, on their own, demonstrate how these resource savings affect response faithfulness, user-perceived utility, or interaction quality.
+
+At the language-program level, Zheng et al.\ introduce SGLang, combining a programming interface with runtime optimizations such as reuse of key--value states and accelerated constrained decoding \cite{zheng2024sglang}. Evaluations cover structured generation, tool-oriented programs, RAG pipelines, and multi-turn interactions, with up to 6.4 times the throughput of compared serving systems in reported workloads. The inclusion of higher-level LLM applications is important: operational behavior can depend on control flow, prompt reuse, and output-format restrictions. Nevertheless, benchmarking an application's runtime does not automatically establish quality of its retrieved evidence or the correctness of its output.
+
+\paragraph{Energy and performance-aware adaptation.}
+Efficiency evaluation is expanding beyond throughput and monetary cost. Poddar et al.\ benchmark inference energy across models, tasks, prompts, and system configurations \cite{poddar2025energy}. Their NAACL study finds a strong relationship between energy, response time, and output length, and investigates the effects of quantization and batching. In our taxonomy, energy is explicitly a quality-related system property when measured, while output quality must remain a distinct target unless the experiment connects energy-saving interventions to changes in answer quality. An energy reduction by itself is not evidence of semantic equivalence.
+
+Stojkovic et al.\ evaluate DynamoLLM, an approach for dynamically configuring inference clusters to reduce energy and operational carbon emissions under service-level constraints \cite{stojkovic2025dynamollm}. Their HPCA study reports average energy savings of approximately 52\%, operational carbon reductions of 38\%, and customer-cost reductions of 61\%, while satisfying the studied latency SLOs. This offers stronger evidence of an \emph{operational trade-off under constraints} than merely reporting accelerator utilization. It remains dependent on the simulation or deployment assumptions, workload traces, regional power/carbon inputs, and hardware selection documented in the original study. Such results cannot be interpreted as universally portable savings.
+
+\paragraph{System-level metrics and their limits.}
+Table~\ref{tab:operational-quality-studies} contrasts representative peer-reviewed studies according to their evaluation targets. Although these papers all measure important aspects of service quality, they are not evidence that one universally accepted composite metric for LLM-system quality has emerged.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Representative peer-reviewed evaluations of operational and system quality. The studies are illustrative and are not yet the final included corpus.}
+\label{tab:operational-quality-studies}
+\begin{tabular}{p{0.17\textwidth} p{0.21\textwidth} p{0.27\textwidth} p{0.24\textwidth}}
+\toprule
+\textbf{Study} & \textbf{Primary operational target} & \textbf{Evaluation signal / constraint} & \textbf{Boundary of evidence} \\
+\midrule
+vLLM \cite{kwon2023vllm} & KV-cache memory and batching & Throughput at comparable latency & Does not directly assess answer quality \\
+Sarathi-Serve \cite{agrawal2024sarathi} & Prefill/decoding scheduling & Serving capacity with tail-latency constraints & Inference phases, not full application lifecycle \\
+DistServe \cite{zhong2024distserve} & Prefill/decoding disaggregation & TTFT/TPOT-constrained goodput & SLO compliance differs from uptime \\
+Splitwise \cite{patel2024splitwise} & Power, hardware, cost & Throughput--cost--power alternatives & Quality of generated content not directly established \\
+SGLang \cite{zheng2024sglang} & Structured LLM program execution & Runtime throughput across application workloads & Workload execution not a factuality guarantee \\
+Poddar et al.\ \cite{poddar2025energy} & Inference energy & Measured energy across tasks, models, settings & Energy savings not proof of semantic equivalence \\
+DynamoLLM \cite{stojkovic2025dynamollm} & Energy/carbon/cost under SLOs & Cluster adaptation and latency compliance & Reported savings are workload-dependent \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Implications for lifecycle integration.}
+These studies establish that operational assessment already includes sophisticated relationships among latency, throughput, memory, power, cost, and workload structure. Therefore, our survey must not claim that operational evaluation is absent or uniformly one-dimensional. The more specific unresolved question is \emph{how frequently and with what evidence} operational properties are assessed together with specification, retrieval, generated-output correctness, conversational behavior, agent trajectories, and evaluator reliability. Tail-latency compliance during serving is not equivalent to task-level success, and a throughput--cost optimum need not be a quality optimum from the user's perspective.
+
+In the final coding, an operational dimension will be assigned only when measured or analyzed rather than merely mentioned. We will distinguish offline profiling from online service measurements; average latency from tail latency; raw throughput from SLO-constrained goodput; estimated from measured energy; modeled from observed cost; and performance reliability from service availability. We will record explicitly whether system interventions are tested for effects on downstream semantic or interaction quality. Only such evidence will support claims about cross-stage relationships or lifecycle-integrated quality; a dashboard containing several operational indicators is not, by itself, an integrated assessment.
+
+
+\subsection{Research Questions}
+\label{sec:research-questions}
+
+The survey is guided by six research questions designed to move from descriptive mapping to integration analysis and gap identification.
+
+\begin{description}
+
+\item[RQ1:] \textbf{Which quality dimensions of LLM-based systems are evaluated in the existing literature?}
+
+RQ1 maps the literature onto the lifecycle-oriented taxonomy and examines how attention is distributed across input/specification, context/retrieval, output, conversation/interaction, agent/process/trajectory, and operational/system quality. It also records cross-cutting concerns such as robustness, safety, security, fairness, multimodality, and efficiency.
+
+\item[RQ2:] \textbf{Which evaluation methods and protocols are used to assess these quality dimensions?}
+
+RQ2 separates the construct being evaluated from the mechanism used to measure it. We examine deterministic and rule-based checks, lexical and reference-based metrics, semantic metrics, learned evaluators, human evaluation, LLM-as-a-Judge, multi-judge approaches, task- and environment-based verification, adversarial testing, perturbation-based methods, trace-aware evaluation, and statistical reliability analysis. We additionally record protocols such as absolute scoring, pairwise comparison, ranking, rubric scoring, binary classification, critique, preference judgment, and task-success verification.
+
+\item[RQ3:] \textbf{To what extent does the literature connect quality across multiple stages of an LLM-based system?}
+
+RQ3 investigates whether evaluation remains isolated at one component, explicitly relates multiple stages, measures a multi-stage workflow only through its final outcome, or provides a lifecycle-integrated assessment. This question directly addresses the difference between black-box end-to-end evaluation and stage-aware quality attribution.
+
+\item[RQ4:] \textbf{How is the reliability of the evaluation mechanism itself assessed?}
+
+RQ4 treats evaluator quality as a meta-evaluation problem. We examine whether studies assess consistency, human agreement, calibration, bias, robustness, prompt sensitivity, dependence among multiple evaluators, or other properties that determine whether an automated or human judgment can be trusted.
+
+\item[RQ5:] \textbf{How are operational and deployment-oriented properties incorporated into LLM quality assessment?}
+
+RQ5 examines whether semantic or task-level quality is considered together with latency, throughput, monetary cost, token and memory consumption, energy use, availability, observability, privacy, safety, and related system-level constraints. The goal is to identify whether operational quality is treated as part of overall system quality or as a separate engineering concern.
+
+\item[RQ6:] \textbf{What evidence gaps remain toward reliable end-to-end quality assessment of LLM-based systems?}
+
+RQ6 synthesizes the preceding results to identify dimensions that are well studied in isolation but weakly connected, evaluation methods whose reliability is insufficiently characterized, and lifecycle relationships for which empirical evidence remains scarce. This final question provides the basis for the research agenda proposed in the survey.
+
+\end{description}
+
+
+The six questions are intentionally cumulative. RQ1 and RQ2 establish the descriptive map of the field; RQ3 tests whether the resulting dimensions are merely co-reported or explicitly connected; RQ4 evaluates the trustworthiness of the measurement layer; RQ5 brings deployment constraints into the same analytical frame; and RQ6 synthesizes the preceding evidence into a gap analysis. Table~\ref{tab:rq-operationalization} makes this operationalization explicit.
+
+\begin{table*}[t]
+\caption{Operationalization of the research questions.}
+\label{tab:rq-operationalization}
+\begin{tabular}{p{0.07\textwidth} p{0.29\textwidth} p{0.31\textwidth} p{0.25\textwidth}}
+\toprule
+\textbf{RQ} & \textbf{What we want to know} & \textbf{Evidence extracted from each study} & \textbf{Planned synthesis} \\
+\midrule
+RQ1 & Where in the LLM-system lifecycle is quality actually assessed? & Evaluation object; lifecycle dimensions; subdimensions; cross-cutting properties & Frequency and co-occurrence of dimensions; under- and over-represented stages \\
+RQ2 & How is each quality claim produced and operationalized? & Method family; protocol; reference/reference-free setting; human/automated evaluator; task/environment verification & Dimension--method matrix; method concentration; protocol patterns and blind spots \\
+RQ3 & Does the literature connect quality across stages or only report separate metrics? & Integration links; component/end-to-end regime; isolated vs cross-stage vs black-box vs lifecycle-integrated coding & Integration-level distribution; recurrent cross-stage relations; attribution gaps \\
+RQ4 & Can the measurement mechanism itself be trusted? & Agreement; calibration; bias; consistency; robustness; human alignment; multi-judge dependence & Meta-evaluation evidence; validated vs unvalidated evaluator use \\
+RQ5 & Is practical deployment quality part of the quality claim? & Latency; throughput; cost; resources; availability; observability; privacy; safety; development/production regime & Semantic/task quality vs operational-quality relationships and trade-offs \\
+RQ6 & What remains missing for end-to-end quality assessment? & Combined evidence from RQ1--RQ5, including uncertain and weakly connected areas & Evidence-backed gap map and research agenda; eventual positioning of integrated quality models \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+\section{Research Gaps and Directions}
+\label{sec:gaps}
+
+RQ6 synthesizes the preceding analyses into directions for research and requirements for quality assessment. A gap may concern construct coverage, measurement validity, diagnostic attribution, reproducibility or the conditions under which evidence transfers to a deployment setting. These are different problems: an available technique can be poorly validated, a well-validated metric can have a narrow scope, and a technically feasible integration can lack empirical evidence.
+
+The complementary catalogue establishes bounded observations about documented techniques (Sections~\ref{sec:technical-methods}--\ref{sec:operational-tradeoffs}). Representative academic studies illustrate mechanisms and limitations. Neither source alone establishes the prevalence of a limitation in the eligible academic corpus. The research directions below therefore distinguish demonstrated methodological concerns from corpus-wide gap claims that require the completed academic synthesis.
+
+\subsection{Quality Attribution Across Stages}
+
+Many evaluation approaches quantify individual properties, while a system-level failure can involve interacting causes. Prompt-format variations affect downstream accuracy \cite{sclar2024formatting,chatterjee2024posix}; RAG evaluation frameworks distinguish retrieval and generation evidence \cite{es2024ragas,ru2024ragchecker}. These findings demonstrate meaningful cross-stage measurement, so it would be incorrect to claim that the literature ignores inter-stage relationships. A more specific question is whether measured relationships allow a failure to be attributed to one stage or interaction rather than simply displaying correlated scores.
+
+Future work could compare controlled interventions at multiple stages, preserve intermediate evidence, and report uncertainties in causal or diagnostic claims. For RQ3 and RQ6, the interpretation of the final mapping should distinguish co-reported scores, observational associations, intervention-based comparisons, and stronger attribution claims. The technical catalogue illustrates the distinction: four of its seven techniques with two assigned dimensions are classified as isolated (Section~\ref{sec:integration}). This supports the need to distinguish co-reporting from explicit relationships, not a population-level estimate of missing attribution.
+
+\subsection{Reliability of Automated Evaluators}
+
+LLM-based judgments enable scalable assessment, but their own behavior can change with the scoring rubric, model, or presentation protocol. G-Eval reports model-based scoring against human annotations \cite{liu2023geval}, while MT-bench examines judgment biases and agreement \cite{zheng2023mtbench}. Thus evaluator reliability is already an active research topic; the unresolved issue is how often validation accompanies the use of such instruments in other evaluation studies.
+
+Future protocols should identify the intended construct, report judge specifications, test repeatability and relevant perturbations, and compare with independently adjudicated examples when feasible. For RQ4, the corpus audit will distinguish studies that merely employ judges from those that systematically validate them. This distinction also applies to specialized learned evaluators and human annotation protocols. In the complementary catalogue, 11 of 81 technique entries carry empirical evaluator-reliability evidence (Section~\ref{sec:evaluator-reliability}); this is a documentary coverage observation rather than evidence that the remaining instruments are unreliable.
+
+\subsection{Trace and Process Visibility}
+
+Final-outcome evaluation is useful for verifying task completion, as shown by interactive benchmarks and executable software tasks \cite{jimenez2024swebench,zhou2024webarena}. Yet the terminal state alone may conceal poor plans, invalid intermediate actions, or excessive tool usage. AgentBoard and AgentJudge illustrate efforts to move beyond a single final success indicator \cite{ma2024agentboard,zhuge2025agentjudge}. The open question is not whether trace-aware evaluation exists, but how diagnostic evidence is connected to final outcomes and whether intermediate attribution claims are experimentally supported.
+
+A useful agenda includes standardized trace schemas, explicit intermediate success criteria, and controlled tests of proposed failure causes. Such protocols would make agent evaluations more actionable without presuming that every observable event is equally informative.
+
+\subsection{Operational Quality as Part of Overall Quality}
+
+LLM-serving research already measures important deployment properties: PagedAttention/vLLM studies serving efficiency \cite{kwon2023vllm}, and DistServe investigates serving performance under latency-related objectives \cite{zhong2024distserve}. These metrics are necessary for usable systems. However, low latency or high throughput does not establish factuality, task completion, or interaction quality, just as high answer accuracy does not establish acceptable cost or availability.
+
+The research challenge is to evaluate quality under explicit operational constraints and characterize trade-offs rather than merely co-report independent numbers. RQ5 will examine which studies jointly test operational and semantic/task-level outcomes, and whether resource changes affect the measured quality of delivered results. No general claim about the rarity of such work is made until the corpus is coded.
+
+\subsection{Agreement Between Evaluation Frameworks}
+
+Different evaluation frameworks may assign materially different scores to identical artifacts. Comparative RAG studies illustrate this problem \cite{cho2026graphene,neloy2026metarag}. Disagreement is not necessarily evidence that one evaluator is defective: distinct methods may assess relevance, faithfulness, correctness, or stylistic preference under different assumptions. Future evaluations should first harmonize constructs and protocols, then examine calibration, ranking stability, and agreement on common examples.
+
+This direction links RQ2 and RQ4: a measurement should be reproducible and construct-valid before it can be meaningfully aggregated into a system-wide quality claim. Meta-evaluation should also test robustness under domain and model shifts.
+
+\subsection{Requirements for Quality-Assessment Methods}
+\label{sec:assessment-requirements}
+
+The preceding discussion motivates a set of design requirements for quality-assessment methods. These requirements synthesize lessons from the representative literature rather than specify a new metric, algorithm or executable framework. Their relevance depends on the intended evaluation claim: a component-specific measurement need not cover an entire application lifecycle, whereas a claim about system-wide quality requires a correspondingly broader justification.
+
+\begin{description}
+\item[Construct validity.] Define the evaluation object, the intended quality property and the measurement boundary. Demonstrate that the measurement captures the intended construct rather than an unrelated proxy, and state any limits on interpretation.
+
+\item[Context and applicability.] Specify the task, reference requirements, system configuration and applicable quality dimensions. Distinguish unavailable observations from genuinely inapplicable properties.
+
+\item[Measurement transparency and reproducibility.] Document the scoring operation, inputs, reference data, scales, aggregation rules, evaluator configuration and versions. Provide sufficient artifacts or procedural detail to permit independent scrutiny and, where feasible, reproduction.
+
+\item[Evaluator validation.] Examine the reliability and validity of the measurement instrument under the intended conditions. Relevant evidence can include agreement with independently assessed examples, repeated measurements, calibration and tests of systematic bias or robustness. Agreement alone is not a substitute for construct validity.
+
+\item[Diagnostic adequacy.] Match the scope of evidence to the claim. For claims about cross-stage quality, preserve relevant intermediate observations and explicitly analyze relationships between stages. Distinguish observational associations from causal attribution.
+
+\item[Operational relevance.] Where deployment quality is part of the evaluation objective, specify workloads, resource budgets, measurement boundaries and service constraints. Analyze trade-offs with task or semantic quality rather than assuming that improvements in one imply improvements in the other.
+
+\item[Responsible aggregation.] If multiple measures are combined, justify normalization, weights, dependencies, missing-data treatment and compensability. Multidimensional reporting may be preferable when a single score would conceal critical failures or incompatible constructs.
+
+\item[Uncertainty and generalizability.] Report relevant variability, limitations and conditions under which the conclusions may not transfer. Evaluate sensitivity to changes in tasks, models, evaluators or environments when making broader claims.
+\end{description}
+
+These requirements build on distinctions illustrated by multidimensional evaluation \cite{liang2023helm}, retrieval and generation assessment \cite{es2024ragas,ru2024ragchecker}, judge validation \cite{liu2023geval,zheng2023mtbench}, process assessment \cite{ma2024agentboard}, and constrained serving evaluation \cite{zhong2024distserve}. They are intended to guide the selection, interpretation and future development of evaluation methods. Their corpus-wide evidentiary support and relative emphasis will be established through the final synthesis of RQ1--RQ6. No composite score, universal weighting scheme or empirically validated new assessment procedure is claimed.
+
+\subsection{Research Agenda and Evidence Requirements}
+
+Table~\ref{tab:gaps-agenda} connects the research directions to the evidence needed to substantiate broader gap claims. The evidence required differs by question; a count of techniques cannot establish evaluator validity or the effectiveness of an integrated experimental design.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Candidate gaps and planned tests against the completed systematic mapping. These are hypotheses, not established corpus-wide frequencies.}
+\label{tab:gaps-agenda}
+\begin{tabular}{p{0.19\textwidth} p{0.29\textwidth} p{0.34\textwidth} p{0.09\textwidth}}
+\toprule
+\textbf{Direction} & \textbf{Candidate limitation} & \textbf{Evidence required from the corpus} & \textbf{RQ} \\
+\midrule
+Stage attribution & Multiple metrics without diagnosed dependencies & Cross-stage links, interventions, attribution evidence & RQ3, RQ6 \\
+Evaluator reliability & Use of judges without direct validation & Judge usage and separate reliability-testing codes & RQ4 \\
+Process observability & Terminal success without intermediate analysis & Trace availability, trace scoring, failure diagnosis & RQ3, RQ6 \\
+Operational integration & Serving metrics disconnected from task quality & Joint operational and semantic/task evaluations & RQ5 \\
+Framework consistency & Incompatible scores for nominally similar constructs & Shared-example comparisons, construct definitions, calibration & RQ2, RQ4 \\
+Aggregation & Aggregated scores without justified dependencies & Aggregation rules, weights, sensitivity and trade-off analysis & RQ3, RQ6 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The requirements in Section~\ref{sec:assessment-requirements} are not an ordinal quality scale, a mandatory checklist for every specialized metric, or a new evaluation framework. They summarize considerations whose relevance depends on the intended claim. Further work may operationalize and experimentally validate these requirements in particular application settings, but that development is outside the scope of this survey.
+
+% Final synthesis gate: replace conditional prevalence statements only when the
+% academic denominators and study-level evidence are ratified. Link final RQ6
+% claims to specific extraction results; retain contrary evidence.
+
+
+\section{Reliability and Validity of Evaluation Instruments}
+\label{sec:evaluator-reliability}
+
+RQ4 concerns the quality of the measurement instrument, independently of the lifecycle property being measured. An evaluator can be inexpensive, repeatable and easy to deploy while systematically misrepresenting the intended construct. Conversely, a measurement that is appropriate for a particular task may become unstable under a different prompt, reference set or application domain. We distinguish evidence about the evaluated system from evidence about the evaluator itself.
+
+\subsection{Agreement, Consistency and Construct Validity}
+
+Agreement describes correspondence between judgments, but the interpretation depends on the scale, reference and comparison design. For two assessors assigning nominal categories to the same items, Cohen's chance-adjusted agreement coefficient can be written as
+\begin{equation}
+\kappa=\frac{p_o-p_e}{1-p_e},
+\end{equation}
+where $p_o$ denotes observed agreement and $p_e$ the expected agreement under the marginal-label model. The coefficient is undefined when $p_e=1$ and may be sensitive to class prevalence and marginal distributions. Raw agreement and the distribution of disagreements remain important alongside a chance-adjusted statistic.
+
+Agreement between a model and human preferences is not necessarily agreement with objective task correctness. Likewise, rank correlation measures correspondence in ordering rather than equality of numerical scores. A judge may preserve a ranking while systematically overestimating quality. The construct, scale, reference procedure and sampling design must therefore determine the choice of validation statistic.
+
+G-Eval illustrates the use of human annotations to evaluate an LLM-based scoring procedure \cite{liu2023geval}; MT-bench examines model judgments and their alignment with human preferences \cite{zheng2023mtbench}. These studies support the distinction between evaluator use and evaluator validation, but their findings remain conditional on the tasks, models and protocols examined. They do not establish the validity of every implementation derived from the same method.
+
+\subsection{Calibration, Bias and Robustness}
+
+Calibration concerns whether expressed confidence corresponds to observed correctness or another explicitly defined event. For confidence values interpreted as probabilities of correctness, one common binned estimator is
+\begin{equation}
+\mathrm{ECE}=\sum_{b=1}^{B}\frac{|S_b|}{N}
+\left|\operatorname{acc}(S_b)-\operatorname{conf}(S_b)\right|,
+\end{equation}
+where $S_b$ is the set of observations in bin $b$, $N$ is the total number of observations, and the accuracy and mean confidence are computed within each nonempty bin. The result depends on the binning scheme, sample size and reference labels. An arbitrary rubric score should not be interpreted as a probability of correctness without additional justification. Calibration assessment in HELM illustrates this distinction between performance and the interpretation of confidence \cite{liang2023helm}.
+
+For comparative judges, position, verbosity and self-enhancement biases can affect preferences \cite{zheng2023mtbench}. Repeated evaluation of the same items assesses stochastic consistency; reversing answer order tests sensitivity to presentation; and controlled rubric or prompt variations investigate stability under changes intended to preserve the evaluation criterion. Such experiments should preserve the identity of the evaluated item and distinguish changes to the intended construct from changes that are irrelevant to it.
+
+The trustworthy-verdict-rate study explicitly examines correctness, repeated judgments and answer-order instability \cite{kumar-etal-2026-verdicts}. It illustrates why a judge audit may require multiple measurements rather than a single agreement score. A high consistency rate alone cannot distinguish a reliably correct judge from one that repeatedly makes the same error.
+
+\subsection{Reference Quality and Dependence Between Evaluators}
+
+Human reference judgments are valuable when the intended property requires contextual or domain-specific assessment, but their validity depends on expertise, task instructions, annotation coverage and disagreement resolution. Where an executable or independently verifiable reference exists, it can provide complementary evidence. A reference itself may be incomplete or noisy; treating it as error-free requires justification.
+
+ARES illustrates a different use of human labels: a calibration sample supports prediction-powered estimates of RAG evaluation quantities \cite{saadfalcon2024ares}. This is distinct from reporting agreement on individual examples, and the statistical assumptions and target population delimit the resulting estimates. Comparative studies of RAG evaluators further illustrate that nominally similar instruments need not produce equivalent judgments \cite{cho2026graphene,neloy2026metarag}.
+
+Multi-judge protocols introduce additional dependence concerns. Voting or averaging cannot be assumed to reduce error when evaluators share systematic biases. If $J$ numerical measurements have common variance $\sigma^2$ and common pairwise correlation $\rho$, the variance of their arithmetic mean is
+\begin{equation}
+\operatorname{Var}(\bar{q})=
+\frac{\sigma^2}{J}\left[1+(J-1)\rho\right].
+\end{equation}
+This illustrative identity assumes equal variances and equicorrelation; it is not a model fitted to the surveyed judges. It explains why increasing the number of correlated measurements may yield much less variance reduction than independence would suggest. Moreover, variance reduction does not establish reduced systematic bias or improved construct validity.
+
+\subsection{Evidence in the Complementary Technical Catalogue}
+
+The frozen technical mapping contains 11 of 81 techniques classified as having empirical evaluator-reliability evidence; the remaining 70 carry the recorded classification \texttt{NOT\_ASSESSED} \cite{surveytechnicalcatalogue2026}. Among the 28 techniques assigned to the LLM-judge family, seven carry the empirical reliability classification. These counts describe evidence recorded for the bounded catalogue, not an experimentally measured rate of reliable or unreliable evaluators.
+
+\begin{table}[t]
+\caption{Empirical evaluator-reliability facets recorded in the frozen technical catalogue. The denominator is the 11 technique identifiers with empirical reliability evidence. Facets may overlap.}
+\label{tab:technical-reliability-facets}
+\small
+\begin{tabular}{@{}p{0.76\linewidth}r@{}}
+\toprule
+Recorded facet & Techniques \\
+\midrule
+Human agreement & 8 \\
+Bias & 2 \\
+Consistency & 1 \\
+Calibration & 0 \\
+Judge robustness & 0 \\
+Other: correctness discrimination & 1 \\
+Other: comparative faithfulness evaluation & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:technical-reliability-facets} reports the existing facet assignments without reclassifying the techniques. In particular, a zero in the calibration facet does not mean the catalogue contains no calibration metric: HELM confidence calibration (T066) is a documented measurement of model confidence and correctness, distinct from empirical validation of the measurement instrument itself. The ARES calibration sample (T047) is recorded under human agreement in the frozen classification. These examples illustrate the importance of preserving the object and scope of a reliability claim.
+
+The recorded evidence also varies in provenance. Original author experiments, comparisons against human judgments and related independent evaluator audits are not interchangeable. Evidence for one model, dataset or prompt configuration does not automatically transfer to a software implementation using a different scorer or release. The technical catalogue is not an independent performance benchmark of its constituent evaluators.
+
+\subsection{Implications for Reliable Quality Assessment}
+
+\begin{table}[t]
+\caption{Interpretive questions for evaluating the strength of measurement-instrument evidence. The examples describe validation designs rather than a new scoring scheme.}
+\label{tab:evaluator-validation-questions}
+\small
+\begin{tabular}{@{}p{0.24\linewidth}p{0.34\linewidth}p{0.35\linewidth}@{}}
+\toprule
+Concern & Evidence to examine & Limitation of the evidence \\
+\midrule
+Human agreement & Paired judgments on shared items & Agreement depends on reference quality and task scope \\
+Consistency & Repeated judgments under controlled conditions & Stable judgments may remain wrong \\
+Calibration & Confidence compared with observed outcomes & Depends on probability interpretation and reference \\
+Bias & Controlled variations of order or presentation & Tested biases do not exhaust possible biases \\
+Robustness & Perturbations preserving the intended criterion & Depends on whether the perturbation preserves that criterion \\
+Dependence & Joint errors and single-evaluator comparisons & Ensemble agreement does not establish independence \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:evaluator-validation-questions} connects the interpretation of reliability evidence to the measurement-transparency and evaluator-validation requirements discussed in Section~\ref{sec:assessment-requirements}. These questions apply to human, learned, reference-based and execution-based instruments as well as LLM judges. The required depth of validation depends on the claim, risk and intended use of the assessment. The final academic synthesis will characterize evaluator-reliability evidence at the study level, separately from the complementary technical counts and separately from agreement among reviewers conducting this survey.
+
+
+\section{Operational Quality and Evaluation Trade-offs}
+\label{sec:operational-tradeoffs}
+
+RQ5 examines whether the assessment of LLM-based systems accounts for the conditions under which their behavior is delivered. Section~\ref{sec:operational-quality} summarizes representative serving and resource-management studies. Here, we examine the measurement boundaries and experimental designs needed to interpret their results alongside semantic and task-level quality.
+
+\subsection{Measurement Boundaries and Service Objectives}
+
+Operational evaluation may concern a model invocation, an accelerator, a serving endpoint, an entire application request or a prolonged interaction. These boundaries determine which overheads and failures are observable. For example, model generation latency excludes retrieval and external tool execution unless these are included in the measurement interval. Token throughput does not measure completed user tasks, and the monetary cost of a model call need not include the cost of retries, retrieval services or evaluation.
+
+For a fixed observation interval of duration $T$, let $\mathcal{R}$ denote the set of requests submitted during a specified observation window, and let $I_i$ indicate whether request $i$ completes and satisfies the registered service objectives. A useful illustrative distinction is
+\begin{equation}
+A_{\mathrm{SLO}}=\frac{\sum_{i\in\mathcal{R}} I_i}{|\mathcal{R}|},
+\qquad
+G_{\mathrm{SLO}}=\frac{\sum_{i\in\mathcal{R}} I_i}{T}.
+\end{equation}
+The former measures attainment for the defined request cohort, whereas the latter measures its compliant completion rate. The cohort, completion cutoff, warm-up and treatment of failures and timeouts must be specified. Neither expression is identical to the maximum sustainable offered load satisfying a required attainment level, as studied in DistServe \cite{zhong2024distserve}. These definitions are explanatory examples, not a new assessment method.
+
+Service objectives can concern first-token latency, generation latency, deadline compliance or other application-specific properties. They should not be silently interpreted as semantic correctness criteria. Moreover, service-level attainment during a benchmark is not equivalent to service availability over a deployment interval.
+
+\subsection{Energy, Cost and Useful Work}
+
+Resource measurements require both a measurement boundary and a denominator. GPU energy, host energy and facility-level energy are different quantities. For power $P(t)$ measured at a specified boundary, energy over an interval is
+\begin{equation}
+E=\int_{t_0}^{t_1} P(t)\,dt.
+\end{equation}
+The corresponding estimate from discrete telemetry depends on the sampling procedure and treatment of idle power. Analytical estimates, such as the documented EcoLogits methodology, instead depend on fitted coefficients and infrastructure assumptions \cite{techEcoLogits2026}. A modeled estimate should not be presented as a directly metered observation.
+
+The denominator further determines the interpretation. Energy per generated token characterizes a different quantity from energy per completed request or correct answer. The frozen catalogue includes a benchmark-level energy-per-correct-answer measure (T071), documented in a preprint \cite{techEnergyCorrect2026}:
+\begin{equation}
+E_{\mathrm{correct}}=\frac{E_{\mathrm{benchmark}}}{N_{\mathrm{correct}}},
+\end{equation}
+where energy and correctness refer to the same benchmark run and configuration. This ratio includes energy spent on unsuccessful cases in the numerator and is undefined when no answer is correct. Its interpretation requires a correctness count rather than an arbitrary macro-averaged score. It does not independently establish which application stage consumed energy or produced an error.
+
+Cost accounting has analogous boundaries. Token-based API charges may be calculated from input and output token volumes and their respective prices, but application-level cost may also include tool calls, infrastructure, retries and evaluator calls. Prices, measurement periods and billing units must be retained when comparing configurations. Resource savings cannot be assumed to preserve task quality without appropriate evidence.
+
+\subsection{Joint Analysis Rather Than Co-reporting}
+
+The review distinguishes operational measurements reported independently from analyses that explicitly relate them to semantic or task quality. Three designs are useful for interpreting the evidence.
+
+\begin{description}
+\item[Operational-only analysis.] The study compares serving capacity, resource consumption or related service properties without establishing the behavior of a semantic or task-level quality measure.
+\item[Independent co-reporting.] The study reports both operational and task-level quality measures, but does not analyze their relationship.
+\item[Joint analysis.] The study evaluates a trade-off, constrained comparison or other explicit relationship between operational and task-level quality.
+\end{description}
+
+These are explanatory descriptions of the existing distinction in the review codebook, not additional coding categories. Joint operational analysis addresses RQ5, but does not automatically satisfy the lifecycle-integrated definition in RQ3, which also requires explicit relationships across application stages.
+
+For example, consider configurations evaluated on a common task distribution under a latency budget. The comparison may seek higher task quality among configurations that meet the budget, or examine the nondominated alternatives in a quality--cost plane. A configuration dominates another only when it is no worse on all selected objectives and strictly better on at least one, under comparable measurement conditions. This does not require converting all properties to a weighted scalar.
+
+Figure~\ref{fig:operational-tradeoff} illustrates this reasoning using synthetic points. It is deliberately not an empirical performance comparison of models or serving systems.
+
+\begin{figure}[t]
+\centering
+\resizebox{0.78\linewidth}{!}{\input{figures/operational_tradeoff.tex}}
+\caption{Illustrative quality--latency trade-off. Synthetic configurations show how a latency constraint can change the feasible alternatives. The dashed boundary denotes a hypothetical latency budget; the connected points identify nondominated configurations under the two displayed objectives. No measured model performance is represented.}
+\label{fig:operational-tradeoff}
+\Description{A scatter plot of hypothetical task quality versus latency. Four nondominated configurations form an increasing frontier. Two inferior configurations lie below it. A vertical latency budget separates feasible and infeasible alternatives.}
+\end{figure}
+
+A defensible comparison also needs to account for workload variation. Prompt lengths, output lengths, concurrency, model configuration, hardware, cache state and request scheduling can influence the operational measurements. The task-quality reference, evaluator configuration and task distribution must be comparable across the alternatives. Otherwise, a measured trade-off may reflect a change of workload or assessment procedure rather than a change of system configuration.
+
+\subsection{Operational Evidence in the Technical Catalogue}
+
+Of the 81 techniques in the frozen complementary catalogue, 12 carry the operational/system dimension. Table~\ref{tab:technical-operational} reports their predefined operational property assignments. All 12 belong to the deterministic/execution family in the registered classification. One also carries an output-correctness assignment (T071). The recorded regimes are offline for eight, production for one, and undetermined for three. These are documented applicability and evidence classifications, not observations from a comparative deployment experiment.
+
+\begin{table}[t]
+\caption{Operational property assignments in the frozen technical catalogue ($N=12$ operational techniques). The source catalogue is bounded; zero does not imply absence of a technique in the wider literature.}
+\label{tab:technical-operational}
+\small
+\begin{tabular}{@{}p{0.32\linewidth}rp{0.48\linewidth}@{}}
+\toprule
+Property & Count & Illustrative measurement \\
+\midrule
+Latency / throughput & 6 & First-token latency, token rate, constrained goodput \\
+Cost / tokens & 1 & Threshold assertion on reported cost \\
+Energy / resources & 5 & Modeled energy, hardware telemetry, energy per correct answer \\
+Availability / reliability & 0 & No assigned technique in this snapshot \\
+\midrule
+Total & 12 & Distinct operational technique identifiers \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The mapping documents substantial variation even within a single operational property. For instance, the request-level latency and token-rate definitions discussed in Section~\ref{sec:technical-methods} differ in instrumentation and aggregation. The energy entries include fitted models, telemetry-based measurements and correctness-conditioned summaries. Their values cannot be compared directly without harmonizing boundaries, workloads and denominators.
+
+\paragraph{Implications for RQ5.}
+Operational assessment is already a substantial area of systems research, as illustrated by the representative studies in Section~\ref{sec:operational-quality}. The technical catalogue complements that evidence by documenting concrete measurement procedures. Neither the small technique-level counts nor the selected serving studies establish the prevalence of joint semantic--operational assessment across the academic literature. The final study-level synthesis must report operational properties, regimes and the existing joint-quality indicator separately. These results will inform the operational-relevance and measurement-transparency requirements in Section~\ref{sec:assessment-requirements}.

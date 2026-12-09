@@ -1,26 +1,11 @@
 \section{Relationship to Existing Surveys}
 \label{sec:prior-surveys}
 
-The literature on LLM evaluation includes general surveys, reviews of particular system components, and studies of the measurement instruments themselves. These perspectives are complementary: a survey of model capabilities and benchmarks addresses a different organizing question from a review of the evidence connecting quality across components of an application. We position the present work relative to representative surveys from both general and specialized perspectives.
+General surveys already provide extensive accounts of LLM evaluation. Chang et al.~\cite{chang2024evaluation} organize the field around what, where and how to evaluate; Ibrahimo\u{g}lu et al.~\cite{ibrahimoglu2026systematic} systematically examine methods, benchmarks and taxonomic organization. Saleh et al.~\cite{saleh2025evaluating} emphasize efficiency and applications, while G\'{o}mez et al.~\cite{gomez2026benchmarks} examine benchmark capabilities, scientific quality and saturation.
 
-\subsection{General Evaluation and Benchmark Surveys}
+Specialized reviews complement these perspectives. Yehudai et al.~\cite{yehudai2026surveyagents} and Nageshwaran et al.~\cite{nageshwaran2026agent} address agent evaluation, including benchmarks, frameworks and validity. Knollmeyer et al.~\cite{knollmeyer2026rag} examine RAG evaluation dimensions and metrics; Nad\u{a}\c{s}~\cite{nadas2026judges} examines model-based judgment, critique and feedback. These works overlap substantially with individual aspects of our analysis.
 
-Chang et al.~\cite{chang2024evaluation} organize LLM evaluation around what, where and how to evaluate, providing a broad account of evaluation targets, application settings and methods. This distinction anticipates important elements of our analytical perspective. Ibrahimo\u{g}lu et al.~\cite{ibrahimoglu2026systematic} extend the systematic treatment of evaluation methods, benchmarks and taxonomic organization. Consequently, neither a taxonomy of evaluation methods nor a catalogue of benchmarks is, by itself, a sufficient differentiating contribution of the present survey.
-
-Other reviews investigate particular limitations of conventional evaluation. Saleh et al.~\cite{saleh2025evaluating} emphasize efficiency, applications and performance, complementing capability-oriented evaluation with resource and deployment considerations. G\'{o}mez et al.~\cite{gomez2026benchmarks} examine benchmark capability coverage, scientific quality and saturation. These perspectives are important because benchmark quality and system quality are distinct: limitations in a benchmark can affect the interpretation of system scores even when the evaluated system is unchanged.
-
-\subsection{Component- and Evaluator-Oriented Surveys}
-
-Agent-oriented reviews address evaluation in interactive environments, where actions, feedback and task completion extend the measurement boundary beyond a single response. Yehudai et al.~\cite{yehudai2026surveyagents} organize agent evaluation around capabilities, benchmarks and evaluation frameworks. Nageshwaran et al.~\cite{nageshwaran2026agent} examine benchmark validity and methodological challenges in agent evaluation, including execution-related considerations. Their scope overlaps with our treatment of process quality and evaluator reliability.
-
-Retrieval-augmented generation is another important area of overlap. Knollmeyer et al.~\cite{knollmeyer2026rag} examine evaluation dimensions, metrics and application settings for RAG. Such work is directly relevant to the relationship between retrieved context and generated responses. Our analytical perspective retains this relationship while asking whether comparable forms of assessment are reported for specification, agent execution, conversation and operational behavior.
-
-Evaluator-oriented surveys provide detailed accounts of the instruments used to produce judgments. Nad\u{a}\c{s}~\cite{nadas2026judges} examines LLM-based evaluation, critique, preference modeling and feedback. This perspective informs our distinction between using an evaluator and empirically assessing its measurement behavior. Our analysis applies this distinction beyond LLM judges, including human assessments, reference metrics and execution-based verification.
-
-\subsection{Positioning the Present Survey}
-
-Table~\ref{tab:survey-rq-coverage} summarizes the relationship between these representative reviews and the analytical questions of this survey. Rather than assigning binary marks for the presence or absence of broad topics, the comparison identifies the organizing focus of each work and the question through which we extend or complement that focus.
-
+Table~\ref{tab:survey-rq-coverage} identifies complementary questions rather than claiming that prior surveys omit these topics.
 \begin{table}[t]
 \caption{Representative related surveys and their relationship to the analytical scope of this survey. The comparison describes organizing emphasis, not exhaustive topic coverage or relative study quality.}
 \label{tab:survey-rq-coverage}
@@ -41,14 +26,4 @@ Nad\u{a}\c{s}~\cite{nadas2026judges} & LLM-based judgment and feedback & How is 
 \end{tabular}
 \end{table}
 
-The distinguishing analytical perspective of this survey is the combination of three questions: whether quality measurements are explicitly related across system stages (RQ3), whether the reliability of the measurement instrument is investigated (RQ4), and whether operational properties are analyzed jointly with semantic or task quality (RQ5). RQ1 and RQ2 establish the descriptive mapping needed for these analyses; RQ6 synthesizes the resulting evidence gaps.
-
-In particular, we distinguish multidimensional reporting from integrated evaluation. Reporting several component-level metrics does not establish how the measured properties interact. Similarly, measuring an overall task outcome in a multi-stage system does not necessarily reveal the contribution of individual stages. The integration categories defined in Section~\ref{sec:taxonomy} operationalize these distinctions without presuming that integrated evaluation is always preferable to a well-designed isolated measurement.
-
-A further complementary perspective is the mapping of publicly documented technical evaluation procedures to the same taxonomy, with a separate unit of analysis and denominator (Section~\ref{sec:technical-evidence}). This enables comparison of academic evidence and documented practice while distinguishing implementations, methodological origins and evidence of validation. It does not imply that a documented capability has been empirically validated.
-
-The comparison is intentionally limited to representative reviews already identified in the project. It is not a claim that prior surveys omit these topics, nor a claim of exhaustive novelty. The final positioning will be checked against the completed secondary-study synthesis and complementary academic search before submission.
-
-% Editorial note: the comparison is conceptual and provisional until the
-% secondary-study synthesis is frozen. Retain source-level evidence for
-% any stronger comparative claim; do not infer absence from silence.
+Our differentiating perspective is the joint examination of explicit cross-stage relationships (RQ3), evidence about measurement instruments (RQ4), and operational--task quality relationships (RQ5). RQ1 and RQ2 establish the descriptive mapping; RQ6 synthesizes the evidence into research directions and requirements. The separate technical mapping enables comparisons with documented practice without conflating implementations and validated methods. This positioning is limited to representative identified reviews and will be checked against the final secondary-study synthesis.

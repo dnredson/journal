@@ -20,22 +20,22 @@ Figure~\ref{fig:taxonomy} organizes system quality into six dimensions and 24 pr
 \end{figure}
 
 \paragraph{Input and specification.}
-Concerns the adequacy of the task specification and the effect of acceptable variations in its representation. Clarity and ambiguity concern whether the intended task is interpretable; input completeness concerns whether the necessary requirements are supplied. Prompt sensitivity characterizes changes in behavior under input variations, whereas format robustness concerns resilience to changes in input representation. A prompt perturbation experiment may provide indirect evidence about the input through changes in output quality; it does not necessarily measure intrinsic specification quality.
+Clarity/ambiguity and completeness concern the specification itself; prompt sensitivity and format robustness concern behavior under input variation.
 
 \paragraph{Context and retrieval.}
-Concerns the evidence supplied to a model, including retrieved documents and other externally selected information. Retrieval relevance measures the appropriateness of selected items; recall and coverage concern the recovery of required evidence; context sufficiency concerns whether the supplied information enables the intended task; ranking quality concerns the ordering of retrieved items. Faithfulness of an answer to supplied context remains an output property unless the retrieval or context itself is explicitly assessed.
+Relevance, recall/coverage, sufficiency and ranking concern selected evidence. Response faithfulness is distinct from retrieval quality.
 
 \paragraph{Process, agent and trajectory.}
-Concerns intermediate decisions and actions during task execution. Planning assesses the organization of intended actions; tool-use correctness concerns the appropriateness and validity of tool interactions; trajectory efficiency concerns the execution path and unnecessary work; coordination concerns interactions among participating agents or components. Final task success alone cannot establish that intermediate actions were correct or efficient.
+Planning, tool-use correctness, trajectory efficiency and coordination characterize intermediate behavior, which final task success need not reveal.
 
 \paragraph{Output and response.}
-Concerns the generated artifact or response. Correctness refers to satisfaction of an applicable reference or task criterion; factuality and faithfulness concern correspondence to facts or designated evidence, respectively. Relevance and helpfulness concern suitability for the request, while output completeness concerns coverage of the required response content. These properties can diverge: an answer may be factually accurate but incomplete, or helpful in appearance while unsupported by evidence.
+Correctness, factuality/faithfulness, relevance/helpfulness and completeness characterize the generated artifact.
 
 \paragraph{Conversation and interaction.}
-Concerns behavior across turns and interactions. Multi-turn consistency captures compatibility of responses over time; state and memory concern retention, retrieval and appropriate updating of relevant conversational information; user adaptation concerns responsiveness to user needs or feedback; goal completion concerns achievement of the interaction objective. Evaluating a response from a multi-turn dataset is not sufficient to establish state maintenance or consistency unless the measurement depends on the relevant interaction history.
+Multi-turn consistency, state/memory, user adaptation and goal completion concern behavior dependent on interaction history.
 
 \paragraph{Operational and system.}
-Concerns the resources and service conditions under which quality is delivered. The predefined properties cover latency and throughput, cost and token consumption, energy and computational resources, and availability and reliability. Measurement boundaries, workload, hardware and aggregation matter: client-observed latency and server processing time, for instance, need not describe the same quantity. Operational improvements do not imply preservation of semantic quality unless this relationship is investigated.
+Latency/throughput, cost/tokens, energy/resources and availability/reliability characterize the conditions under which quality is delivered.
 
 \subsection{Measurement Methods and Cross-Cutting Properties}
 

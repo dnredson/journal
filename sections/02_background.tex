@@ -1,51 +1,23 @@
 \section{Background and Problem Formulation}
 \label{sec:background}
 
-\subsection{From Models to LLM-Based Systems}
+Model evaluation characterizes capabilities under specified tasks and test conditions \cite{chang2024evaluation,liang2023helm}. System evaluation extends the boundary to components and interactions surrounding the model, including evidence retrieval and intermediate actions \cite{es2024ragas,ru2024ragchecker,liu2024agentbench,ma2024agentboard}. The behavior observed by a user is therefore not necessarily attributable to the model alone.
 
-An LLM generates responses conditioned on its inputs. In an application, however, those inputs may be constructed from user instructions, retrieved evidence, conversation history and intermediate observations. The application may also invoke external tools, maintain state, coordinate agents and enforce constraints on the generated artifacts. Consequently, the behavior observed by a user is not necessarily attributable to the language model alone.
-
-Model evaluation remains useful for characterizing capabilities under specified tasks and test conditions \cite{chang2024evaluation,liang2023helm}. System evaluation extends the measurement boundary to the surrounding components and their interactions. For example, a retrieval-augmented generation (RAG) system introduces a distinction between the evidence retrieved and the response generated from that evidence \cite{es2024ragas,ru2024ragchecker}. Interactive agent benchmarks introduce another distinction between the actions taken in an environment and the final task outcome \cite{liu2024agentbench,ma2024agentboard}. These distinctions motivate an assessment perspective that preserves the identity of the measured artifact and the conditions of its production.
-
-\subsection{Quality Attribution}
-
-Consider an illustrative execution at interaction turn $t$. Let $x_t$ denote the request, $s_t$ its constructed specification, $c_t$ the supplied context, $\tau_t$ the observed execution trajectory, $y_t$ the resulting artifact or outcome, and $h_t$ the interaction state before execution. A system configuration $\theta$ and external environment $z_t$ condition the execution. We represent the observed record abstractly as
+Consider an execution at interaction turn $t$:
 \begin{equation}
 (s_t,c_t,\tau_t,y_t,h_{t+1},o_t)
 \sim \mathcal{P}_{\theta}(\cdot\mid x_t,h_t,z_t),
 \label{eq:system-execution}
 \end{equation}
-where $o_t$ denotes operational observations, such as latency or resource consumption. This notation describes an observation boundary, not a required architecture or a causal ordering. Components may be absent, interleaved or revisited, and the execution may be stochastic.
+where $x_t$ is the request, $h_t$ the prior interaction state, $z_t$ the environment, and $\theta$ the system configuration. The observations are the constructed specification $s_t$, context $c_t$, trajectory $\tau_t$, outcome $y_t$, updated state $h_{t+1}$ and operational measurements $o_t$. This notation specifies an observation boundary rather than a mandatory architecture or causal ordering.
 
 An evaluation procedure $m$ produces a judgment
 \begin{equation}
-q_m = E_m(a_m,r_m;\phi_m),
+q_m=E_m(a_m,r_m;\phi_m),
 \label{eq:evaluation-observation}
 \end{equation}
-where $a_m$ denotes the selected assessment artifact or observations, $r_m$ denotes an optional reference, and $\phi_m$ specifies the evaluation configuration. The judgment may be numerical, categorical or qualitative. Depending on the procedure, the reference may be a correct answer, source evidence, an executable test, an environment state, a rubric or human judgments. Reference-free procedures omit an external reference but still depend on an evaluation criterion.
+where $a_m$ is the selected artifact or observations, $r_m$ an optional reference and $\phi_m$ the evaluation configuration. The judgment may be numerical, categorical or qualitative. A final score cannot uniquely identify the contributions of upstream components or measurement error without further evidence. Stage-level observations and controlled interventions can support diagnosis, but causal attribution depends on the experimental design.
 
-Equations~\ref{eq:system-execution} and~\ref{eq:evaluation-observation} distinguish the execution being observed from the measurement applied to it. A final-response score can reflect contributions from specification, retrieval, execution and generation, as well as measurement error. Without additional evidence, these contributions cannot be uniquely identified from the score. The same outcome may arise through different trajectories, and intermediate errors may be compensated by later actions. Conversely, an appropriate execution can receive an unfavorable score if the measurement instrument is unsuitable.
+A \emph{construct} is the property of interest; a \emph{metric} operationalizes it; a \emph{protocol} defines the observations, criteria and aggregation; and a \emph{benchmark} supplies tasks and evaluation conditions. The same rubric may be applied by humans or models, and a semantic similarity score need not establish factual correctness. We distinguish direct measurement, proxy evidence and downstream outcomes relative to the intended construct.
 
-This is the quality-attribution problem addressed by the survey. Stage-specific measurements, controlled interventions and explicit relationships between observations can provide diagnostic evidence beyond final-outcome evaluation. They do not automatically establish causality: causal interpretations depend on the design and controls of the underlying study.
-
-\subsection{Constructs, Metrics and Evaluation Protocols}
-
-A quality construct describes the attribute of interest, such as factuality, retrieval relevance or conversational consistency. A metric operationalizes an attribute through a specified measurement rule. An evaluation protocol determines how observations are obtained, which references and criteria are used, and how judgments are elicited and aggregated. A benchmark provides tasks or instances and associated evaluation conditions; it may implement several metrics and protocols.
-
-These concepts are related but not interchangeable. A reference-based answer score may capture lexical overlap without establishing factual correctness. A rubric may be applied by humans or by an LLM judge, whereas the same judge may produce absolute scores, pairwise preferences or binary decisions. The metric name alone does not establish equivalence across implementations: input requirements, references, score normalization, decision thresholds and aggregation can differ.
-
-The survey also distinguishes direct assessment, proxy evidence and downstream outcomes relative to the intended construct. A retrieval relevance judgment directly concerns selected context, whereas final-answer correctness may serve as indirect evidence about the consequences of retrieval. Performance on an external application task does not necessarily isolate the quality of an LLM component. The interpretation of evidence therefore depends on the target of the claim, not simply on the presence of a metric or an LLM in the experiment.
-
-\subsection{Quality Under Operational Constraints}
-
-System quality includes the conditions under which useful behavior is delivered. Latency, throughput, monetary cost, memory use and energy consumption describe different operational properties. Their measurement boundaries and denominators are essential to interpretation. For example, time to first token, per-token generation time and end-to-end request latency are not interchangeable. Serving capacity under latency constraints is likewise distinct from unconstrained throughput \cite{zhong2024distserve}.
-
-Operational and semantic quality can be related through constrained comparisons: a system may maximize task quality under a cost budget, or maximize serving capacity while maintaining a specified latency objective. A change in operational performance alone cannot demonstrate preservation of answer quality. Conversely, an improvement in answer quality does not establish feasibility under deployment constraints. The survey distinguishes joint analysis of these properties from their independent reporting.
-
-\subsection{The Measurement Instrument}
-
-Quality assessment depends on the behavior of the evaluator as well as the system under assessment. Human judgments, learned scorers, reference metrics, execution oracles and LLM judges each have assumptions and limitations. LLM-based evaluation illustrates this distinction particularly clearly: the judge configuration and scoring protocol can affect the resulting assessments \cite{liu2023geval,zheng2023mtbench}.
-
-Agreement concerns correspondence between judgments, consistency concerns stability under repeated or appropriately varied conditions, and calibration concerns correspondence between expressed confidence and observed correctness. Bias and robustness concern systematic influences and sensitivity to changes that should not alter the intended judgment. These properties address different aspects of measurement quality. Agreement alone is not proof of validity, and the use of multiple evaluators does not establish that their errors are independent.
-
-Accordingly, evaluator reliability is treated as a separate analytical axis rather than a system-execution stage. The subsequent taxonomy formalizes this distinction alongside integration and evaluation regime (Section~\ref{sec:taxonomy}). The eligibility and evidence-extraction rules are specified separately in Section~\ref{sec:methodology}.
+Quality claims must also account for the evaluator and the measurement boundary. Model-based judgments depend on the scoring protocol and configuration \cite{liu2023geval,zheng2023mtbench}; agreement does not establish validity. Operational measures such as serving capacity under latency constraints \cite{zhong2024distserve} likewise require explicit denominators and workload conditions. These distinctions motivate the independent analytical axes defined in Section~\ref{sec:taxonomy}.

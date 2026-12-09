@@ -47,15 +47,7 @@ These are explanatory descriptions of the existing distinction in the review cod
 
 For example, consider configurations evaluated on a common task distribution under a latency budget. The comparison may seek higher task quality among configurations that meet the budget, or examine the nondominated alternatives in a quality--cost plane. A configuration dominates another only when it is no worse on all selected objectives and strictly better on at least one, under comparable measurement conditions. This does not require converting all properties to a weighted scalar.
 
-Figure~\ref{fig:operational-tradeoff} illustrates this reasoning using synthetic points. It is deliberately not an empirical performance comparison of models or serving systems.
-
-\begin{figure}[t]
-\centering
-\resizebox{0.78\linewidth}{!}{\input{figures/operational_tradeoff.tex}}
-\caption{Illustrative quality--latency trade-off. Synthetic configurations show how a latency constraint can change the feasible alternatives. The dashed boundary denotes a hypothetical latency budget; the connected points identify nondominated configurations under the two displayed objectives. No measured model performance is represented.}
-\label{fig:operational-tradeoff}
-\Description{A scatter plot of hypothetical task quality versus latency. Four nondominated configurations form an increasing frontier. Two inferior configurations lie below it. A vertical latency budget separates feasible and infeasible alternatives.}
-\end{figure}
+A hypothetical quality--latency frontier illustrating this distinction is retained in the supplementary material.
 
 A defensible comparison also needs to account for workload variation. Prompt lengths, output lengths, concurrency, model configuration, hardware, cache state and request scheduling can influence the operational measurements. The task-quality reference, evaluator configuration and task distribution must be comparable across the alternatives. Otherwise, a measured trade-off may reflect a change of workload or assessment procedure rather than a change of system configuration.
 

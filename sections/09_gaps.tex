@@ -5,35 +5,16 @@ RQ6 synthesizes the preceding analyses into directions for research and requirem
 
 The complementary catalogue establishes bounded observations about documented techniques (Sections~\ref{sec:technical-methods}--\ref{sec:operational-tradeoffs}). Representative academic studies illustrate mechanisms and limitations. Neither source alone establishes the prevalence of a limitation in the eligible academic corpus. The research directions below therefore distinguish demonstrated methodological concerns from corpus-wide gap claims that require the completed academic synthesis.
 
-\subsection{Quality Attribution Across Stages}
+\subsection{Evidence Gaps and Research Directions}
 
-Many evaluation approaches quantify individual properties, while a system-level failure can involve interacting causes. Prompt-format variations affect downstream accuracy \cite{sclar2024formatting,chatterjee2024posix}; RAG evaluation frameworks distinguish retrieval and generation evidence \cite{es2024ragas,ru2024ragchecker}. These findings demonstrate meaningful cross-stage measurement, so it would be incorrect to claim that the literature ignores inter-stage relationships. A more specific question is whether measured relationships allow a failure to be attributed to one stage or interaction rather than simply displaying correlated scores.
+\paragraph{Attribution and integration.}
+Prompt perturbation and RAG diagnosis demonstrate explicit cross-stage evidence \cite{sclar2024formatting,chatterjee2024posix,es2024ragas,ru2024ragchecker}. Nevertheless, four of seven multidimensional techniques in the technical catalogue are classified as isolated. Future work should distinguish co-reporting, association, intervention and causal attribution. Trace-aware agent evaluation \cite{ma2024agentboard,zhuge2025agentjudge} supports diagnosis, but intermediate observations must be connected to outcomes before attributing failures.
 
-Future work could compare controlled interventions at multiple stages, preserve intermediate evidence, and report uncertainties in causal or diagnostic claims. For RQ3 and RQ6, the interpretation of the final mapping should distinguish co-reported scores, observational associations, intervention-based comparisons, and stronger attribution claims. The technical catalogue illustrates the distinction: four of its seven techniques with two assigned dimensions are classified as isolated (Section~\ref{sec:integration}). This supports the need to distinguish co-reporting from explicit relationships, not a population-level estimate of missing attribution.
+\paragraph{Measurement validity and comparability.}
+Judge validation is an established research topic \cite{liu2023geval,zheng2023mtbench}, yet only 11 of the 81 documented techniques carry empirical evaluator-reliability evidence in the bounded technical mapping. This does not establish that the others are unreliable. Comparisons between RAG evaluators illustrate the need to harmonize constructs before interpreting disagreement \cite{cho2026graphene,neloy2026metarag}. Research should examine calibration, reference quality, repeated judgments and transfer across domains.
 
-\subsection{Reliability of Automated Evaluators}
-
-LLM-based judgments enable scalable assessment, but their own behavior can change with the scoring rubric, model, or presentation protocol. G-Eval reports model-based scoring against human annotations \cite{liu2023geval}, while MT-bench examines judgment biases and agreement \cite{zheng2023mtbench}. Thus evaluator reliability is already an active research topic; the unresolved issue is how often validation accompanies the use of such instruments in other evaluation studies.
-
-Future protocols should identify the intended construct, report judge specifications, test repeatability and relevant perturbations, and compare with independently adjudicated examples when feasible. For RQ4, the corpus audit will distinguish studies that merely employ judges from those that systematically validate them. This distinction also applies to specialized learned evaluators and human annotation protocols. In the complementary catalogue, 11 of 81 technique entries carry empirical evaluator-reliability evidence (Section~\ref{sec:evaluator-reliability}); this is a documentary coverage observation rather than evidence that the remaining instruments are unreliable.
-
-\subsection{Trace and Process Visibility}
-
-Final-outcome evaluation is useful for verifying task completion, as shown by interactive benchmarks and executable software tasks \cite{jimenez2024swebench,zhou2024webarena}. Yet the terminal state alone may conceal poor plans, invalid intermediate actions, or excessive tool usage. AgentBoard and AgentJudge illustrate efforts to move beyond a single final success indicator \cite{ma2024agentboard,zhuge2025agentjudge}. The open question is not whether trace-aware evaluation exists, but how diagnostic evidence is connected to final outcomes and whether intermediate attribution claims are experimentally supported.
-
-A useful agenda includes standardized trace schemas, explicit intermediate success criteria, and controlled tests of proposed failure causes. Such protocols would make agent evaluations more actionable without presuming that every observable event is equally informative.
-
-\subsection{Operational Quality as Part of Overall Quality}
-
-LLM-serving research already measures important deployment properties: PagedAttention/vLLM studies serving efficiency \cite{kwon2023vllm}, and DistServe investigates serving performance under latency-related objectives \cite{zhong2024distserve}. These metrics are necessary for usable systems. However, low latency or high throughput does not establish factuality, task completion, or interaction quality, just as high answer accuracy does not establish acceptable cost or availability.
-
-The research challenge is to evaluate quality under explicit operational constraints and characterize trade-offs rather than merely co-report independent numbers. RQ5 will examine which studies jointly test operational and semantic/task-level outcomes, and whether resource changes affect the measured quality of delivered results. No general claim about the rarity of such work is made until the corpus is coded.
-
-\subsection{Agreement Between Evaluation Frameworks}
-
-Different evaluation frameworks may assign materially different scores to identical artifacts. Comparative RAG studies illustrate this problem \cite{cho2026graphene,neloy2026metarag}. Disagreement is not necessarily evidence that one evaluator is defective: distinct methods may assess relevance, faithfulness, correctness, or stylistic preference under different assumptions. Future evaluations should first harmonize constructs and protocols, then examine calibration, ranking stability, and agreement on common examples.
-
-This direction links RQ2 and RQ4: a measurement should be reproducible and construct-valid before it can be meaningfully aggregated into a system-wide quality claim. Meta-evaluation should also test robustness under domain and model shifts.
+\paragraph{Deployment constraints.}
+Serving studies already analyze resource and performance trade-offs \cite{kwon2023vllm,zhong2024distserve}. The remaining question is how explicitly these are related to semantic or task-level quality. Joint operational assessment and lifecycle integration must remain distinct, as discussed in Section~\ref{sec:operational-tradeoffs}.
 
 \subsection{Requirements for Quality-Assessment Methods}
 \label{sec:assessment-requirements}
@@ -60,28 +41,9 @@ The preceding discussion motivates a set of design requirements for quality-asse
 
 These requirements build on distinctions illustrated by multidimensional evaluation \cite{liang2023helm}, retrieval and generation assessment \cite{es2024ragas,ru2024ragchecker}, judge validation \cite{liu2023geval,zheng2023mtbench}, process assessment \cite{ma2024agentboard}, and constrained serving evaluation \cite{zhong2024distserve}. They are intended to guide the selection, interpretation and future development of evaluation methods. Their corpus-wide evidentiary support and relative emphasis will be established through the final synthesis of RQ1--RQ6. No composite score, universal weighting scheme or empirically validated new assessment procedure is claimed.
 
-\subsection{Research Agenda and Evidence Requirements}
+\subsection{Research Agenda}
 
-Table~\ref{tab:gaps-agenda} connects the research directions to the evidence needed to substantiate broader gap claims. The evidence required differs by question; a count of techniques cannot establish evaluator validity or the effectiveness of an integrated experimental design.
-
-\begin{table*}[t]
-\centering
-\footnotesize
-\caption{Candidate gaps and planned tests against the completed systematic mapping. These are hypotheses, not established corpus-wide frequencies.}
-\label{tab:gaps-agenda}
-\begin{tabular}{p{0.19\textwidth} p{0.29\textwidth} p{0.34\textwidth} p{0.09\textwidth}}
-\toprule
-\textbf{Direction} & \textbf{Candidate limitation} & \textbf{Evidence required from the corpus} & \textbf{RQ} \\
-\midrule
-Stage attribution & Multiple metrics without diagnosed dependencies & Cross-stage links, interventions, attribution evidence & RQ3, RQ6 \\
-Evaluator reliability & Use of judges without direct validation & Judge usage and separate reliability-testing codes & RQ4 \\
-Process observability & Terminal success without intermediate analysis & Trace availability, trace scoring, failure diagnosis & RQ3, RQ6 \\
-Operational integration & Serving metrics disconnected from task quality & Joint operational and semantic/task evaluations & RQ5 \\
-Framework consistency & Incompatible scores for nominally similar constructs & Shared-example comparisons, construct definitions, calibration & RQ2, RQ4 \\
-Aggregation & Aggregated scores without justified dependencies & Aggregation rules, weights, sensitivity and trade-off analysis & RQ3, RQ6 \\
-\bottomrule
-\end{tabular}
-\end{table*}
+The final study-level synthesis will connect each proposed direction to the relevant RQ evidence, retaining contrary findings and distinguishing documentary limitations from scientific gaps. The detailed candidate-gap mapping is preserved in the supplementary material.
 
 The requirements in Section~\ref{sec:assessment-requirements} are not an ordinal quality scale, a mandatory checklist for every specialized metric, or a new evaluation framework. They summarize considerations whose relevance depends on the intended claim. Further work may operationalize and experimentally validate these requirements in particular application settings, but that development is outside the scope of this survey.
 
