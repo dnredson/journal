@@ -1,55 +1,51 @@
-\section{Problem Formulation and Scope}
+\section{Background and Problem Formulation}
 \label{sec:background}
 
-\subsection{The Quality-Attribution Problem}
+\subsection{From Models to LLM-Based Systems}
 
-Conventional LLM evaluation often treats the system as a function that maps an input to an output. This abstraction is useful for benchmarking isolated capabilities, but it becomes insufficient when an application contains multiple stages whose contributions to the final result are not directly observable. A generalized LLM-based workflow can be represented as
+An LLM generates responses conditioned on its inputs. In an application, however, those inputs may be constructed from user instructions, retrieved evidence, conversation history and intermediate observations. The application may also invoke external tools, maintain state, coordinate agents and enforce constraints on the generated artifacts. Consequently, the behavior observed by a user is not necessarily attributable to the language model alone.
 
+Model evaluation remains useful for characterizing capabilities under specified tasks and test conditions \cite{chang2024evaluation,liang2023helm}. System evaluation extends the measurement boundary to the surrounding components and their interactions. For example, a retrieval-augmented generation (RAG) system introduces a distinction between the evidence retrieved and the response generated from that evidence \cite{es2024ragas,ru2024ragchecker}. Interactive agent benchmarks introduce another distinction between the actions taken in an environment and the final task outcome \cite{liu2024agentbench,ma2024agentboard}. These distinctions motivate an assessment perspective that preserves the identity of the measured artifact and the conditions of its production.
+
+\subsection{Quality Attribution}
+
+Consider an illustrative execution at interaction turn $t$. Let $x_t$ denote the request, $s_t$ its constructed specification, $c_t$ the supplied context, $\tau_t$ the observed execution trajectory, $y_t$ the resulting artifact or outcome, and $h_t$ the interaction state before execution. A system configuration $\theta$ and external environment $z_t$ condition the execution. We represent the observed record abstractly as
 \begin{equation}
-x \rightarrow S \rightarrow C \rightarrow P \rightarrow y \rightarrow E,
+(s_t,c_t,\tau_t,y_t,h_{t+1},o_t)
+\sim \mathcal{P}_{\theta}(\cdot\mid x_t,h_t,z_t),
+\label{eq:system-execution}
 \end{equation}
+where $o_t$ denotes operational observations, such as latency or resource consumption. This notation describes an observation boundary, not a required architecture or a causal ordering. Components may be absent, interleaved or revisited, and the execution may be stochastic.
 
-where $x$ denotes the original user request, $S$ its specification or prompt construction, $C$ externally supplied or retrieved context, $P$ the execution process that may include reasoning, tool use, memory, or agent trajectories, $y$ the final response or task outcome, and $E$ the evaluation mechanism.
+An evaluation procedure $m$ produces a judgment
+\begin{equation}
+q_m = E_m(a_m,r_m;\phi_m),
+\label{eq:evaluation-observation}
+\end{equation}
+where $a_m$ denotes the selected assessment artifact or observations, $r_m$ denotes an optional reference, and $\phi_m$ specifies the evaluation configuration. The judgment may be numerical, categorical or qualitative. Depending on the procedure, the reference may be a correct answer, source evidence, an executable test, an environment state, a rubric or human judgments. Reference-free procedures omit an external reference but still depend on an evaluation criterion.
 
-This representation does not imply that every system contains all stages or that they are strictly sequential. Its purpose is to expose a quality-attribution problem: a score observed at $y$ may reflect the combined influence of several upstream components, while the score itself depends on the properties of $E$. A single output-level metric therefore cannot, by itself, establish where quality was gained or lost. This becomes particularly important in RAG and agentic systems, where retrieval, planning, tool use, and execution may each contribute to a final outcome.
+Equations~\ref{eq:system-execution} and~\ref{eq:evaluation-observation} distinguish the execution being observed from the measurement applied to it. A final-response score can reflect contributions from specification, retrieval, execution and generation, as well as measurement error. Without additional evidence, these contributions cannot be uniquely identified from the score. The same outcome may arise through different trajectories, and intermediate errors may be compensated by later actions. Conversely, an appropriate execution can receive an unfavorable score if the measurement instrument is unsuitable.
 
-The same issue appears when a system is evaluated only through task success. A successful final outcome does not necessarily imply that the intermediate process was robust, efficient, safe, or reproducible. Conversely, an intermediate failure may be compensated by a later stage. The survey therefore distinguishes between evaluating a final outcome and explicitly attributing quality across stages.
+This is the quality-attribution problem addressed by the survey. Stage-specific measurements, controlled interventions and explicit relationships between observations can provide diagnostic evidence beyond final-outcome evaluation. They do not automatically establish causality: causal interpretations depend on the design and controls of the underlying study.
 
-\subsection{Separating Object, Dimension, Method, and Protocol}
+\subsection{Constructs, Metrics and Evaluation Protocols}
 
-To reduce ambiguity, four concepts are kept separate throughout the review.
+A quality construct describes the attribute of interest, such as factuality, retrieval relevance or conversational consistency. A metric operationalizes an attribute through a specified measurement rule. An evaluation protocol determines how observations are obtained, which references and criteria are used, and how judgments are elicited and aggregated. A benchmark provides tasks or instances and associated evaluation conditions; it may implement several metrics and protocols.
 
-The \emph{evaluation object} identifies what is primarily under assessment. The object may be an LLM or LLM-based system, an evaluator or judge, or an external-domain object for which an LLM is merely used as a tool. This distinction prevents application-domain studies from being classified as LLM-quality studies solely because an LLM appears in their architecture.
+These concepts are related but not interchangeable. A reference-based answer score may capture lexical overlap without establishing factual correctness. A rubric may be applied by humans or by an LLM judge, whereas the same judge may produce absolute scores, pairwise preferences or binary decisions. The metric name alone does not establish equivalence across implementations: input requirements, references, score normalization, decision thresholds and aggregation can differ.
 
-The \emph{quality dimension} identifies the property or lifecycle stage whose quality is being investigated. The taxonomy used in this survey covers input/specification, context/retrieval, output, conversation/interaction, agent/process/trajectory, and operational/system quality. Evaluator reliability is represented separately as a meta-evaluation target.
+The survey also distinguishes direct assessment, proxy evidence and downstream outcomes relative to the intended construct. A retrieval relevance judgment directly concerns selected context, whereas final-answer correctness may serve as indirect evidence about the consequences of retrieval. Performance on an external application task does not necessarily isolate the quality of an LLM component. The interpretation of evidence therefore depends on the target of the claim, not simply on the presence of a metric or an LLM in the experiment.
 
-The \emph{evaluation method} identifies the mechanism that produces a judgment or score. Examples include deterministic rules, lexical or semantic metrics, learned evaluators, human assessment, LLM-as-a-Judge, multi-judge schemes, execution-based verification, adversarial testing, perturbation-based evaluation, trace-aware methods, and statistical reliability analysis.
+\subsection{Quality Under Operational Constraints}
 
-The \emph{evaluation protocol} describes how the method is applied, for example through absolute scoring, pairwise comparison, ranking, rubric-based scoring, binary classification, critique, preference judgment, or task-success verification. Keeping method and protocol separate allows two studies that use the same evaluator family to be distinguished when they operationalize evaluation differently.
+System quality includes the conditions under which useful behavior is delivered. Latency, throughput, monetary cost, memory use and energy consumption describe different operational properties. Their measurement boundaries and denominators are essential to interpretation. For example, time to first token, per-token generation time and end-to-end request latency are not interchangeable. Serving capacity under latency constraints is likewise distinct from unconstrained throughput \cite{zhong2024distserve}.
 
-\subsection{Evaluator Reliability as Meta-Evaluation}
+Operational and semantic quality can be related through constrained comparisons: a system may maximize task quality under a cost budget, or maximize serving capacity while maintaining a specified latency objective. A change in operational performance alone cannot demonstrate preservation of answer quality. Conversely, an improvement in answer quality does not establish feasibility under deployment constraints. The survey distinguishes joint analysis of these properties from their independent reporting.
 
-Evaluator quality is not treated as a normal lifecycle stage. Instead, it is modeled as a meta-evaluation problem that concerns the trustworthiness of the measurement process itself. This distinction is necessary because an LLM judge may be used to evaluate an output without the judge being evaluated in any way. Judge reliability is coded only when the study investigates properties such as consistency, agreement, bias, calibration, robustness, or sensitivity to prompts or presentation effects.
+\subsection{The Measurement Instrument}
 
-This also applies to multi-judge schemes. The use of several evaluators does not by itself establish reliability. A multi-judge approach becomes evidence about evaluator quality only when the study analyzes agreement, dependence, error diversity, calibration, or another property that supports a claim about the resulting measurement.
+Quality assessment depends on the behavior of the evaluator as well as the system under assessment. Human judgments, learned scorers, reference metrics, execution oracles and LLM judges each have assumptions and limitations. LLM-based evaluation illustrates this distinction particularly clearly: the judge configuration and scoring protocol can affect the resulting assessments \cite{liu2023geval,zheng2023mtbench}.
 
-\subsection{What Counts as End-to-End Evaluation}
+Agreement concerns correspondence between judgments, consistency concerns stability under repeated or appropriately varied conditions, and calibration concerns correspondence between expressed confidence and observed correctness. Bias and robustness concern systematic influences and sensitivity to changes that should not alter the intended judgment. These properties address different aspects of measurement quality. Agreement alone is not proof of validity, and the use of multiple evaluators does not establish that their errors are independent.
 
-The term end-to-end is used inconsistently in the literature and is therefore not accepted as a category based on terminology alone. This survey distinguishes four levels of integration.
-
-\begin{description}
-\item[None:] Quality is assessed at an isolated dimension or component, without an explicit relation to other lifecycle stages.
-\item[Cross-stage:] At least two stages or dimensions are explicitly related, compared, or analyzed, such as prompt quality to output quality or retrieval quality to answer quality.
-\item[Black-box end-to-end:] A multi-stage workflow is evaluated from input to final outcome, but the contribution of internal stages is not decomposed.
-\item[Lifecycle-integrated:] At least three lifecycle dimensions or stages are jointly evaluated, including either operational/system quality or evaluator reliability, with explicit relationships, attribution, or joint aggregation across stages.
-\end{description}
-
-This distinction is central to the survey because it separates overall task evaluation from diagnostic evaluation. Both are useful, but they answer different questions.
-
-\subsection{Scope of the Survey}
-
-The primary academic synthesis is restricted to peer-reviewed studies whose contribution is directly relevant to quality assessment of LLMs or LLM-based systems. A study is considered \textbf{Core} when it directly evaluates one or more quality dimensions of an LLM-based system or explicitly investigates relations among them. A study is considered \textbf{Adjacent} when the LLM is mainly a tool or component used to evaluate an external-domain object, or when the evaluation method is transferable but LLM-system quality is not the principal target. Studies without substantive relevance to the evaluation problem are excluded.
-
-The presence of an external application domain does not automatically make a study Adjacent. A healthcare, IoT, energy, or software-engineering paper may be Core when it explicitly measures the quality of the LLM-based subsystem. Conversely, a study in which an LLM merely predicts, diagnoses, or classifies an external object remains Adjacent unless the contribution of the LLM itself is separately evaluated.
-
-Cross-cutting properties such as robustness, safety, security, fairness, multimodality, and efficiency are not treated as independent lifecycle stages. They are analyzed as properties that may apply to one or more dimensions. This prevents the taxonomy from mixing system stages with orthogonal quality concerns.
+Accordingly, evaluator reliability is treated as a separate analytical axis rather than a system-execution stage. The subsequent taxonomy formalizes this distinction alongside integration and evaluation regime (Section~\ref{sec:taxonomy}). The eligibility and evidence-extraction rules are specified separately in Section~\ref{sec:methodology}.
