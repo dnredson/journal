@@ -1,0 +1,35 @@
+\begin{tikzpicture}[font=\sffamily,>=latex]
+\tikzset{stage/.style={draw=black!50,rounded corners=2pt,minimum width=1.95cm,minimum height=.63cm,align=center,font=\small},measure/.style={draw=blue!65!black,fill=blue!7,rounded corners=2pt,minimum width=1.95cm,minimum height=.55cm,font=\scriptsize,align=center},panel/.style={draw=black!25,rounded corners=3pt}}
+\foreach \x/\y/\heading in {0/0/{(a) Isolated},6.5/0/{(b) Black-box end-to-end},0/-3.6/{(c) Cross-stage},6.5/-3.6/{(d) Lifecycle-integrated}}{
+  \draw[panel] (\x,\y) rectangle ++(6.2,3.35);
+  \node[anchor=west,font=\small\bfseries] at (\x+.2,\y+3.05) {\heading};
+  \node[stage,fill=teal!12] at (\x+1.55,\y+2.2) {Retrieval};
+  \node[stage,fill=orange!14] at (\x+4.65,\y+2.2) {Response};
+  \draw[->,black!55] (\x+2.53,\y+2.2)--(\x+3.67,\y+2.2);
+}
+% Independent measurements
+\node[measure] at (1.55,1.13) {Recall};
+\node[measure] at (4.65,1.13) {Correctness};
+\draw[dashed] (1.55,1.88)--(1.55,1.42);
+\draw[dashed] (4.65,1.88)--(4.65,1.42);
+\node[font=\scriptsize] at (3.1,.42) {No analyzed relationship};
+% Terminal measurement
+\node[measure] at (11.15,1.13) {Task success};
+\draw[dashed] (11.15,1.88)--(11.15,1.42);
+\node[font=\scriptsize] at (9.6,.42) {Outcome only};
+% Cross-stage relationship
+\node[measure] at (1.55,-2.47) {Recall};
+\node[measure] at (4.65,-2.47) {Correctness};
+\draw[dashed] (1.55,-1.72)--(1.55,-2.18);
+\draw[dashed] (4.65,-1.72)--(4.65,-2.18);
+\draw[<->,thick,blue!65!black] (2.53,-2.47)--(3.67,-2.47);
+\node[font=\scriptsize] at (3.1,-3.18) {Analyzed relationship};
+% Integrated relationship
+\node[measure] at (8.05,-2.37) {Recall};
+\node[measure] at (11.15,-2.37) {Correctness};
+\draw[dashed] (8.05,-1.72)--(8.05,-2.08);
+\draw[dashed] (11.15,-1.72)--(11.15,-2.08);
+\draw[<->,thick,blue!65!black] (9.03,-2.37)--(10.17,-2.37);
+\node[measure,draw=violet!70!black,fill=violet!9,minimum width=5.45cm] at (9.6,-3.18) {Joint operational or evaluator analysis};
+\draw[<->,violet!70!black] (9.6,-2.38)--(9.6,-2.89);
+\end{tikzpicture}

@@ -1,28 +1,74 @@
 \section{From Component Metrics to End-to-End Assessment}
 \label{sec:integration}
 
-A high final-answer score does not identify whether quality originated in the prompt, retrieval, model, tool execution, or infrastructure. Likewise, reporting several metrics is not equivalent to establishing relationships among their targets. This section distinguishes four levels of integration as analytical categories rather than claiming their prevalence in the final corpus.
+The distinction between component quality and system quality is central to RQ3. A measurement can be valid for a particular artifact without explaining the behavior of the complete application. Conversely, an end-to-end benchmark can establish whether the application achieves its objective without identifying the causes of success or failure. This section examines the evidence required for different scopes of assessment, applying the integration categories defined in Section~\ref{sec:taxonomy}.
 
-\subsection{Isolated Component Evaluation}
+\subsection{Scope of Integration and Strength of Evidence}
 
-An isolated evaluation measures a quality construct without explicitly analyzing its relationship to another stage. BERTScore captures semantic similarity \cite{zhang2020bertscore}, whereas FActScore estimates support for atomic factual claims \cite{min2023factscore}. These signals are useful within their intended scope but cannot independently attribute final application success or failure to upstream components. Isolated evaluation is not a weakness when the research question is deliberately component-specific.
+Isolated evaluation characterizes a component or quality property, or reports multiple properties without analyzing their relationships. BERTScore and FActScore illustrate distinct output-level constructs \cite{zhang2020bertscore,min2023factscore}. Such measurements are useful when the research question concerns a specific property. Their limitations arise when the resulting score is interpreted as evidence about a broader system without additional measurements.
 
-\subsection{Cross-Stage Evaluation}
+Black-box end-to-end evaluation measures the terminal outcome of a multi-stage workflow. SWE-bench, WebArena and $\tau$-bench illustrate the value of executable or environment-defined outcomes \cite{jimenez2024swebench,zhou2024webarena,yao2025taubench}. These outcomes do not necessarily reveal whether intermediate actions were appropriate, whether the system recovered from failures, or whether a successful trajectory was efficient.
 
-Cross-stage assessment explicitly investigates a relationship between at least two stages. Prompt variations measured against downstream task performance provide input-to-output evidence \cite{sclar2024formatting,chatterjee2024posix}. Retrieval and generation metrics can support analogous analyses in RAG \cite{es2024ragas,ru2024ragchecker}, and progress signals can connect an agent's actions with eventual outcomes \cite{ma2024agentboard}. Merely displaying two scores does not establish a relationship, however. These forms of evidence should be distinguished when interpreting the reported relationships; co-reporting alone remains isolated evaluation.
+Cross-stage assessment explicitly investigates a relationship between quality at different stages. Controlled prompt-format variation and measurement of downstream accuracy illustrate an input--output relationship \cite{sclar2024formatting,chatterjee2024posix}. Claim-level diagnosis in RAGChecker illustrates a retrieval--generation relationship \cite{ru2024ragchecker}. The availability of component scores or execution traces is insufficient by itself: the analysis must relate those observations to one another.
 
-\subsection{Black-Box End-to-End Evaluation}
+Lifecycle-integrated assessment, in the survey's operational definition, combines an explicit cross-stage relationship with joint analysis of operational quality or evaluator reliability. This is not a universal maturity scale. An isolated measurement may provide stronger evidence for its intended claim than a broad but inadequately validated integrated procedure.
 
-Black-box end-to-end assessment measures completion of a multistage task without decomposing intermediate quality. SWE-bench checks repository-level issue resolution \cite{jimenez2024swebench}; WebArena and $\tau$-bench test interactive goal completion \cite{zhou2024webarena,yao2025taubench}. These protocols provide meaningful evidence of operational task success, but success may conceal inefficient or fragile trajectories. Failure likewise does not identify which internal stage was responsible. This is a valid and important category distinct from stage-attributed assessment.
+Figure~\ref{fig:integration-patterns} illustrates these four patterns using the same hypothetical retrieval-and-generation workflow. The illustration is conceptual, not a representation of the distribution of studies or an architecture that all applications must implement.
 
-\subsection{Lifecycle-Integrated Evaluation}
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{\input{figures/integration_patterns.tex}}
+\caption{Illustrative assessment scopes in a retrieval-and-generation workflow. Separate observations do not imply an analyzed relationship; terminal evaluation differs from stage attribution; lifecycle-integrated assessment adds joint operational or evaluator-reliability analysis to an explicit cross-stage relationship.}
+\label{fig:integration-patterns}
+\Description{Four panels depict isolated observations of retrieval and response, black-box measurement of the final response, an analyzed relationship between retrieval and response, and joint analysis of that relationship with operational quality or evaluator reliability.}
+\end{figure}
 
-For this mapping we operationalize lifecycle-integrated assessment as explicitly relating the quality of at least two stages and jointly analyzing operational quality or evaluator reliability with the stage-level results. This is a survey coding definition, not a purported universal standard. HELM demonstrates breadth across standardized metrics and scenarios \cite{liang2023helm}, but multidimensionality does not automatically prove quality attribution among application stages. We separately classify whether an integration is empirically evaluated, conceptually proposed, or discussed by a secondary study.
+The scope of integration must also be distinguished from the strength of the supporting evidence. A proposed relationship identifies what could be investigated; an observational association establishes a relationship under observed conditions; and a controlled intervention may support attribution when alternative explanations are adequately addressed. These are interpretive distinctions, not additional integration codes. The review retains the registered evidence-status categories (proposed, discussed and empirically evaluated) and restricts empirical RQ3 claims to the latter.
 
-\subsection{Integration Without Attribution}
+\subsection{What the Technical Catalogue Establishes}
 
-A quality dashboard or composite index may aggregate accuracy, faithfulness, latency, cost, and robustness without explaining dependencies. Aggregation requires decisions about scaling, weighting, missing values, and compensability. An average score can conceal severe failure in one critical dimension, while correlated measures may be counted twice. A composite score thus requires application-specific justification and sensitivity analysis before interpretation as overall system quality.
+The frozen complementary catalogue provides a concrete illustration of the difference between multidimensional coverage and integration \cite{surveytechnicalcatalogue2026}. Table~\ref{tab:technical-integration} summarizes the recorded integration classifications of its 81 technique identifiers. These are technique-level documentary results, not study-level frequencies for the academic corpus.
 
-\subsection{Interpreting End-to-End Quality Claims}
+\begin{table}[t]
+\caption{Integration classifications in the frozen technical catalogue. Evidence status is shown separately for the cross-stage entries.}
+\label{tab:technical-integration}
+\small
+\begin{tabular}{@{}p{0.76\linewidth}r@{}}
+\toprule
+Recorded classification & Techniques \\
+\midrule
+Isolated & 74 \\
+Cross-stage & 3 \\
+\quad Proposed & 1 \\
+\quad Empirically evaluated & 2 \\
+Black-box end-to-end & 2 \\
+Lifecycle-integrated & 0 \\
+Undetermined & 2 \\
+\midrule
+Total (excluding nested breakdown) & 81 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-A black-box end-to-end evaluation can legitimately measure an application outcome without decomposing its internal stages. Stronger claims about integrated quality or failure attribution require additional evidence linking relevant upstream stages, process observations, evaluator behavior or operational constraints to the outcome. The appropriate scope depends on the evaluation objective and the system under assessment. The final screened mapping will test the distribution of integration levels, supported relationships, and remaining gaps. No frequencies are reported before human-adjudicated classification.
+Seven techniques have two assigned lifecycle dimensions. Four of these are classified as isolated and three as cross-stage. The latter comprise the documented RAG Triad (T015), classified as proposed, claim-level RAG diagnosis in RAGChecker (T035), and prompt-format sensitivity (T044), both classified as empirically evaluated. The RAG Triad documents query--context, context--response and query--response judgments \cite{techTruLensTriad2026}; the documentation alone does not establish empirical quality attribution. RAGChecker and the prompt-format study provide more direct examples of empirical cross-stage analysis within their respective scopes \cite{ru2024ragchecker,sclar2024formatting}.
+
+ARES (T047), in contrast, combines retrieval and response assessment with human-calibrated population estimates \cite{saadfalcon2024ares}, but its recorded integration classification is isolated. Evaluator validation and coverage of multiple dimensions are not sufficient to establish that the relationship between the stages is itself analyzed jointly with the evaluator evidence. Similarly, energy per correct answer (T071) jointly summarizes operational expenditure and correctness but does not establish a cross-stage relationship within the application. This distinction preserves the separate analytical objectives of RQ3 and RQ5.
+
+The two black-box entries concern terminal evaluation of interactive tasks, including repeated end-state verification in $\tau$-bench (T040) and final-response rubric assessment after multiple turns (T075). They illustrate that an interaction can contain extensive intermediate behavior while the assessment remains focused on the outcome.
+
+No technique in the frozen catalogue carries a lifecycle-integrated classification. This observation is bounded by the registered technical search and the technique-level coding rules; it does not establish that integrated studies or systems do not exist. In particular, a study can combine several individually isolated techniques in an integrated experimental design. The academic study-level synthesis is therefore necessary to answer RQ3.
+
+\subsection{Interpreting Quality Relationships}
+
+Three issues constrain interpretation when moving from component metrics to system-level claims.
+
+First, a change in an upstream component does not uniquely identify the mechanism of a downstream change. For example, changing a retrieval configuration can simultaneously alter evidence relevance, context length and generation conditions. A comparison of final scores can establish an intervention effect under controlled conditions, but attribution to a specific intermediate property requires measurements or controls that distinguish those mechanisms.
+
+Second, an apparent relationship may depend on the evaluation instrument. If the same judge rates retrieval relevance and response quality, shared judgment biases may induce associations between scores. Conversely, different evaluators may disagree because they operationalize different constructs. Evaluator selection and validation must therefore be considered when interpreting cross-stage evidence.
+
+Third, operational constraints may change the feasible set of configurations rather than merely add another score. A configuration with higher answer correctness may be unsuitable under a latency or cost requirement. Serving studies such as DistServe illustrate explicit operational feasibility constraints \cite{zhong2024distserve}, while multidimensional evaluations such as HELM illustrate the value of retaining distinct measurement outcomes \cite{liang2023helm}. Neither type of evidence automatically establishes an application-wide quality relationship.
+
+Combining measures into an aggregate score does not resolve these issues. Such aggregation requires justified normalization, weighting, missing-data treatment and compensability assumptions. Preserving a multidimensional profile can be more informative when properties have different measurement scales or when a critical failure cannot be offset by another property.
+
+\paragraph{Implications for the synthesis.}
+The technical mapping establishes examples of different assessment scopes, but cannot substitute for study-level analysis. The academic synthesis must distinguish the measured dimensions, explicit relationships, evidence status and joint operational or evaluator analysis. These distinctions motivate the requirements for quality-assessment methods discussed in Section~\ref{sec:assessment-requirements}, without introducing a new metric or executable assessment procedure.
