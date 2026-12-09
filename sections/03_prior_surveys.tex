@@ -1,39 +1,54 @@
 \section{Relationship to Existing Surveys}
 \label{sec:prior-surveys}
 
-The secondary literature on LLM evaluation is already substantial, and a broad novelty claim such as \emph{no comprehensive survey of LLM evaluation exists} would be indefensible. A verification search in Google Scholar revealed two especially important general evaluation surveys that must be considered explicitly in addition to the RAG-, agent-, and judge-centered reviews already identified in our corpus. Chang et al. provide an early comprehensive account organized around \emph{what}, \emph{where}, and \emph{how} to evaluate LLMs \cite{chang2024evaluation}. More recently, Ibrahimo\u{g}lu et al. conduct a PRISMA-guided systematic survey of evaluation methods, benchmarks, frameworks, and deployed evaluation practice \cite{ibrahimoglu2026systematic}. Saleh et al. review LLM efficiency, applications, hardware, and performance metrics \cite{saleh2025evaluating}, while G\'{o}mez et al. focus specifically on benchmark capability coverage, scientific benchmark quality, and saturation \cite{gomez2026benchmarks}. These works are substantially closer to our scope than domain-specific surveys and therefore form an essential novelty baseline.
+The literature on LLM evaluation includes general surveys, reviews of particular system components, and studies of the measurement instruments themselves. These perspectives are complementary: a survey of model capabilities and benchmarks addresses a different organizing question from a review of the evidence connecting quality across components of an application. We position the present work relative to representative surveys from both general and specialized perspectives.
 
-The present survey differs from these general reviews in the unit of analysis. Existing general surveys predominantly organize evaluation around model capabilities, tasks, datasets, benchmarks, evaluator types, or evaluation frameworks. Our organizing object is instead the \emph{LLM-based system lifecycle}. We ask whether quality is assessed at input/specification, context/retrieval, output, interaction, agent/process, or operational stages; whether these stages are explicitly related; and whether the measurement mechanism itself has been validated. Thus, the distinction between \emph{what is evaluated}, \emph{how it is evaluated}, and \emph{whether the evaluator can be trusted} is combined with a separate analysis of \emph{integration across stages}.
+\subsection{General Evaluation and Benchmark Surveys}
 
-Specialized surveys remain important because they provide deeper coverage of individual parts of this lifecycle. Yehudai et al. survey LLM-agent evaluation across capabilities, benchmarks, and developer frameworks \cite{yehudai2026surveyagents}. Nageshwaran et al. provide a validity-centered systematic survey of agent benchmarks, including scoring paradigms, environment topology, non-determinism, contamination, and execution cost \cite{nageshwaran2026agent}. Knollmeyer et al. synthesize RAG evaluation dimensions, metrics, evaluator families, datasets, and retrieval--generation relationships \cite{knollmeyer2026rag}. Nad\u{a}\c{s} surveys LLM-as-a-Judge techniques, prompting protocols, multi-judge pipelines, bias, calibration, and robustness \cite{nadas2026judges}. These surveys overlap strongly with individual dimensions or method families in our taxonomy, but none uses the full lifecycle and cross-stage quality-attribution problem as its primary organizing question.
+Chang et al.~\cite{chang2024evaluation} organize LLM evaluation around what, where and how to evaluate, providing a broad account of evaluation targets, application settings and methods. This distinction anticipates important elements of our framework. Ibrahimo\u{g}lu et al.~\cite{ibrahimoglu2026systematic} extend the systematic treatment of evaluation methods, benchmarks and taxonomic organization. Consequently, neither a taxonomy of evaluation methods nor a catalogue of benchmarks is, by itself, a sufficient differentiating contribution of the present survey.
 
-To make this distinction testable rather than rhetorical, Table~\ref{tab:survey-rq-coverage} compares the closest prior surveys against the six research questions introduced in Section~\ref{sec:research-questions}. A full mark indicates that the corresponding question is a substantive organizing objective of the survey; a partial mark indicates that the topic is discussed or analyzed within a narrower scope but is not addressed as a general LLM-system question; and a dash indicates that the question is outside the survey's substantive scope. The classification is deliberately conservative: a paper is not credited with an RQ merely because it mentions a related concept.
+Other reviews investigate particular limitations of conventional evaluation. Saleh et al.~\cite{saleh2025evaluating} emphasize efficiency, applications and performance, complementing capability-oriented evaluation with resource and deployment considerations. G\'{o}mez et al.~\cite{gomez2026benchmarks} examine benchmark capability coverage, scientific quality and saturation. These perspectives are important because benchmark quality and system quality are distinct: limitations in a benchmark can affect the interpretation of system scores even when the evaluated system is unchanged.
 
-\begin{table*}[t]
-\centering
-\small
-\caption{Coverage of the research questions by the closest prior surveys. \textbf{Y}: substantive coverage; \textit{P}: partial or subsystem-specific coverage; --: not substantively addressed.}
+\subsection{Component- and Evaluator-Oriented Surveys}
+
+Agent-oriented reviews address evaluation in interactive environments, where actions, feedback and task completion extend the measurement boundary beyond a single response. Yehudai et al.~\cite{yehudai2026surveyagents} organize agent evaluation around capabilities, benchmarks and evaluation frameworks. Nageshwaran et al.~\cite{nageshwaran2026agent} examine benchmark validity and methodological challenges in agent evaluation, including execution-related considerations. Their scope overlaps with our treatment of process quality and evaluator reliability.
+
+Retrieval-augmented generation is another important area of overlap. Knollmeyer et al.~\cite{knollmeyer2026rag} examine evaluation dimensions, metrics and application settings for RAG. Such work is directly relevant to the relationship between retrieved context and generated responses. Our framework retains this relationship while asking whether comparable forms of assessment are reported for specification, agent execution, conversation and operational behavior.
+
+Evaluator-oriented surveys provide detailed accounts of the instruments used to produce judgments. Nad\u{a}\c{s}~\cite{nadas2026judges} examines LLM-based evaluation, critique, preference modeling and feedback. This perspective informs our distinction between using an evaluator and empirically assessing its measurement behavior. The PQI framework applies this distinction beyond LLM judges, including human assessments, reference metrics and execution-based verification.
+
+\subsection{Positioning the Present Survey}
+
+Table~\ref{tab:survey-rq-coverage} summarizes the relationship between these representative reviews and the analytical questions of this survey. Rather than assigning binary marks for the presence or absence of broad topics, the comparison identifies the organizing focus of each work and the question through which we extend or complement that focus.
+
+\begin{table}[t]
+\caption{Representative related surveys and their relationship to the PQI analytical scope. The comparison describes organizing emphasis, not exhaustive topic coverage or relative study quality.}
 \label{tab:survey-rq-coverage}
-\begin{tabular}{p{0.27\textwidth}cccccc}
+\small
+\begin{tabular}{@{}p{0.25\linewidth}p{0.31\linewidth}p{0.37\linewidth}@{}}
 \toprule
-\textbf{Survey} & \textbf{RQ1} & \textbf{RQ2} & \textbf{RQ3} & \textbf{RQ4} & \textbf{RQ5} & \textbf{RQ6} \\
+Review & Organizing focus & Complementary PQI question \\
 \midrule
-Chang et al. \cite{chang2024evaluation} & \textbf{Y} & \textbf{Y} & \textit{P} & \textit{P} & \textit{P} & \textit{P} \\
-Saleh et al. \cite{saleh2025evaluating} & \textit{P} & \textbf{Y} & -- & -- & \textbf{Y} & \textit{P} \\
-Ibrahimo\u{g}lu et al. \cite{ibrahimoglu2026systematic} & \textbf{Y} & \textbf{Y} & \textit{P} & \textit{P} & \textbf{Y} & \textit{P} \\
-G\'{o}mez et al. \cite{gomez2026benchmarks} & \textbf{Y} & \textbf{Y} & -- & \textbf{Y} & \textit{P} & \textit{P} \\
-Yehudai et al. \cite{yehudai2026surveyagents} & \textit{P} & \textbf{Y} & \textit{P} & \textit{P} & \textit{P} & \textit{P} \\
-Nageshwaran et al. \cite{nageshwaran2026agent} & \textit{P} & \textbf{Y} & \textit{P} & \textbf{Y} & \textbf{Y} & \textbf{Y} \\
-Knollmeyer et al. \cite{knollmeyer2026rag} & \textit{P} & \textbf{Y} & \textbf{Y} & \textit{P} & \textit{P} & \textit{P} \\
-Nad\u{a}\c{s} \cite{nadas2026judges} & \textit{P} & \textbf{Y} & -- & \textbf{Y} & -- & \textit{P} \\
-\midrule
-\textbf{This survey} & \textbf{Y} & \textbf{Y} & \textbf{Y} & \textbf{Y} & \textbf{Y} & \textbf{Y} \\
+Chang et al.~\cite{chang2024evaluation} & General evaluation targets, settings and methods & How are assessment targets related across system stages? \\
+Ibrahimo\u{g}lu et al.~\cite{ibrahimoglu2026systematic} & Evaluation methods, benchmarks and taxonomy & Which reported measurements establish explicit cross-stage relationships? \\
+Saleh et al.~\cite{saleh2025evaluating} & Efficiency, applications and performance & How is operational performance related to semantic or task quality? \\
+G\'{o}mez et al.~\cite{gomez2026benchmarks} & Benchmark capabilities, quality and saturation & What evidence supports the measurement instrument at each assessment target? \\
+Yehudai et al.~\cite{yehudai2026surveyagents} & Agent capabilities and evaluation frameworks & How does process assessment relate to specification, context and interaction? \\
+Nageshwaran et al.~\cite{nageshwaran2026agent} & Agent benchmark validity and methodology & How can validity-related evidence be mapped across agentic and non-agentic systems? \\
+Knollmeyer et al.~\cite{knollmeyer2026rag} & RAG evaluation dimensions and metrics & How do retrieval--generation relationships compare with other lifecycle relationships? \\
+Nad\u{a}\c{s}~\cite{nadas2026judges} & LLM-based judgment and feedback & How is evaluator reliability assessed across measurement families and system stages? \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
 
-The table should not be read as a ranking of survey quality. For example, Nageshwaran et al. provide substantially deeper validity analysis for agent evaluation than a lifecycle-wide survey can reasonably provide, and Knollmeyer et al. provide finer-grained coverage of RAG evaluation. The comparison instead identifies the difference in \emph{question coverage}. RQ1 and RQ2 are already addressed strongly by general LLM-evaluation surveys, so they are not, by themselves, sufficient novelty claims for the present work. The differentiating contribution lies primarily in the joint treatment of RQ3--RQ5: explicit cross-stage integration, measurement-instrument reliability, and operational quality within the same lifecycle model. RQ6 then synthesizes these three views into an evidence-based gap analysis.
+The distinguishing analytical perspective of this survey is the combination of three questions: whether quality measurements are explicitly related across system stages (RQ3), whether the reliability of the measurement instrument is investigated (RQ4), and whether operational properties are analyzed jointly with semantic or task quality (RQ5). RQ1 and RQ2 establish the descriptive mapping needed for these analyses; RQ6 synthesizes the resulting evidence gaps.
 
-This distinction also changes how we formulate the paper's novelty. We do not claim to be the first survey to catalog LLM evaluation methods, benchmarks, capabilities, RAG metrics, agent benchmarks, or LLM judges. Instead, we ask whether these mature but specialized evaluation literatures can be reconciled into a common system-quality model, and how much empirical evidence actually exists for relationships among lifecycle stages. In particular, we distinguish \emph{multidimensional evaluation} from \emph{integrated evaluation}: reporting prompt robustness, answer correctness, latency, and judge scores in the same study does not establish how those quantities interact. Our integration taxonomy---isolated, cross-stage, black-box end-to-end, and lifecycle-integrated---is designed to expose that distinction.
+In particular, we distinguish multidimensional reporting from integrated evaluation. Reporting several component-level metrics does not establish how the measured properties interact. Similarly, measuring an overall task outcome in a multi-stage system does not necessarily reveal the contribution of individual stages. The integration categories defined in Section~\ref{sec:taxonomy} operationalize these distinctions without presuming that integrated evaluation is always preferable to a well-designed isolated measurement.
 
-The Google Scholar verification also identified several additional reviews that are relevant but less direct novelty competitors, including broad LLM surveys with evaluation sections, benchmark-quality reviews, safety-centered taxonomies, inference-serving surveys, and domain-oriented reviews. These will be retained as supporting related work or dimension-specific evidence, while the comparison table prioritizes surveys that most directly overlap with the six research questions.
+A further complementary perspective is the mapping of publicly documented technical evaluation procedures to the same taxonomy, with a separate unit of analysis and denominator (Section~\ref{sec:technical-evidence}). This enables comparison of academic evidence and documented practice while distinguishing implementations, methodological origins and evidence of validation. It does not imply that a documented capability has been empirically validated.
+
+The comparison is intentionally limited to representative reviews already identified in the project. It is not a claim that prior surveys omit these topics, nor a claim of exhaustive novelty. The final positioning will be checked against the completed secondary-study synthesis and complementary academic search before submission.
+
+% Editorial note: the comparison is conceptual and provisional until the
+% secondary-study synthesis is frozen. Retain source-level evidence for
+% any stronger comparative claim; do not infer absence from silence.
