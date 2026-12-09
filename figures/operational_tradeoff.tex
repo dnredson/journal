@@ -1,0 +1,21 @@
+\begin{tikzpicture}[font=\sffamily,>=latex,x=0.95cm,y=0.95cm]
+\fill[teal!8] (0,0) rectangle (4.3,4.6);
+\foreach \y in {1,2,3,4}{\draw[black!12] (0,\y)--(7.5,\y);}
+\draw[->,thick] (0,0)--(7.7,0) node[below left,font=\small] {Latency (lower is better)};
+\draw[->,thick] (0,0)--(0,4.8) node[above,rotate=90,anchor=south west,font=\small] {Task quality};
+\draw[dashed,violet!80!black,thick] (4.3,0)--(4.3,4.6);
+\node[font=\scriptsize,text=violet!80!black,anchor=south] at (4.3,4.6) {Latency budget};
+\draw[teal!70!black,thick] (1,1.55)--(2.5,2.65)--(4,3.45)--(6.6,4.15);
+\foreach \x/\y/\n in {1/1.55/A,2.5/2.65/B,4/3.45/C,6.6/4.15/D}{
+\fill[teal!70!black] (\x,\y) circle (2.7pt);
+\node[above left,font=\small] at (\x,\y) {\n};
+}
+\foreach \x/\y/\n in {3.2/1.65/E,5.6/2.7/F}{
+\fill[black!45] (\x,\y) circle (2.7pt);
+\node[below right,font=\small] at (\x,\y) {\n};
+}
+\node[font=\scriptsize,text=teal!70!black] at (2.15,.48) {Within budget};
+\node[font=\scriptsize,text=black!60] at (5.9,.48) {Outside budget};
+\node[font=\scriptsize,anchor=west,text=teal!70!black] at (0,-.85) {Connected points: nondominated alternatives};
+\node[font=\scriptsize,anchor=west,text=black!60] at (0,-1.12) {Gray points: dominated alternatives};
+\end{tikzpicture}
