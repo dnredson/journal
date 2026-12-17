@@ -1,41 +1,62 @@
-\section{Evaluation Methods and Protocols}
+\section{RQ2: Evaluation Methods}
 \label{sec:evaluation-methods}
-This section examines the mechanisms that produce quality judgments, complementing the dimension-oriented synthesis. The same method may assess different lifecycle stages, while a single quality construct can be measured with incompatible protocols. The cases below illustrate peer-reviewed evidence and do not represent prevalence in the final screened corpus.
 
-\subsection{Deterministic and Execution-Based Evaluation}
-Exact-match tests, schema checks, executable unit tests, and environment-state checks support reproducible judgments when the task is explicitly specified. SWE-bench uses executable verification for repository-level repair \cite{jimenez2024swebench}; WebArena and $\tau$-bench examine task completion in interactive environments \cite{zhou2024webarena,yao2025taubench}. A successful outcome, however, does not demonstrate that all intermediate actions were correct, safe, or efficient; likewise, incomplete tests may miss important defects. We distinguish constraint satisfaction, terminal task success, and process quality.
+RQ2 concerns the mechanisms that produce quality judgments. Method families were coded for all 859 CORE studies; Table~\ref{tab:rq2} reports their distribution. A study can use several families, and a family can serve several dimensions.
 
-\subsection{Lexical, Reference-Based, and Semantic Metrics}
-Text overlap is easy to reproduce but can reject accurate paraphrases and accept misleading similarities. BERTScore addresses some lexical limitations with contextual representations \cite{zhang2020bertscore}. FActScore instead decomposes long responses into atomic claims and tests support from evidence \cite{min2023factscore}; AlignScore assesses textual support and alignment \cite{zha2023alignscore}. These metrics measure different constructs: semantic similarity is not correctness, and support from a context is not necessarily truth. RAG assessment must independently represent context relevance and generated-answer faithfulness \cite{es2024ragas}.
+\begin{table}[t]
+\caption{RQ2: studies using each method family. Paired: the same 82 studies read blindly by GPT and Claude. ``Rare'' marks families below 10\% in every population and reader.}
+\label{tab:rq2}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrl@{}}
+\toprule
+& \multicolumn{3}{c}{Studies (\%)} & \multicolumn{2}{c}{Paired (\%)} & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Family & 859 & 312 & 285 & GPT & Claude & Stability \\
+\midrule
+Statistical reliability & 456 (53.1) & 141 (45.2) & 136 (47.7) & 70.7 & 53.7 & Composition and reader \\
+Deterministic / execution & 396 (46.1) & 153 (49.0) & 132 (46.3) & 30.5 & 13.4 & Reader \\
+Human evaluation & 372 (43.3) & 146 (46.8) & 133 (46.7) & 56.1 & 59.8 & Robust \\
+Hybrid / multi-metric & 195 (22.7) & 42 (13.5) & 42 (14.7) & 29.3 & 7.3 & Composition and reader \\
+LLM-as-a-Judge & 178 (20.7) & 94 (30.1) & 89 (31.2) & 15.9 & 39.0 & Composition and reader \\
+Trace-aware & 60 (7.0) & 17 (5.4) & 17 (6.0) & 3.7 & 3.7 & Rare \\
+Semantic metric & 51 (5.9) & 23 (7.4) & 21 (7.4) & 7.3 & 8.5 & Rare \\
+Lexical / reference & 48 (5.6) & 21 (6.7) & 18 (6.3) & 2.4 & 13.4 & Reader \\
+Adversarial / perturbation & 32 (3.7) & 21 (6.7) & 21 (7.4) & 2.4 & 3.7 & Rare \\
+Learned evaluator & 18 (2.1) & 8 (2.6) & 8 (2.8) & 0.0 & 8.5 & Rare \\
+Multi-judge / ensemble & 9 (1.0) & 2 (0.6) & 2 (0.7) & 1.2 & 3.7 & Rare \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\subsection{Learned Evaluators}
-Trained classifiers and specialized evaluation models make large-scale scoring feasible but depend on the provenance and validity of their labels. ARES trains judges using synthetic material and calibrates aggregate estimates with a human-labeled sample \cite{saadfalcon2024ares}. The calibration step distinguishes a validated estimate from simply treating synthetic labels as ground truth. Training evidence, external validation, distribution shift and uncertainty are relevant to interpreting learned scores.
+\paragraph{Supported results.} Human evaluation is used in 43.3--46.8\% of studies, a stable proportion across populations and readers. Trace-aware, semantic, adversarial, learned and multi-judge methods are rare in every analysis. Within the full corpus, trace-aware methods are concentrated in process and agent studies (37 of 60), and deterministic or execution-based checks are used in 357 output studies and 121 operational studies.
 
-\subsection{Human Evaluation}
-Human assessment supports contextual judgments, expert correctness, and subjective preferences, but remains sensitive to rater expertise, sampling, instructions, and rubrics. Chatbot Arena collects comparative preferences, and MT-bench provides structured multi-turn evaluation \cite{zheng2023mtbench}. Preference agreement cannot automatically stand in for factual accuracy. Domain-specific RAG comparisons also show that human experts and automatic evaluators may respond differently to the same examples \cite{cho2026graphene}. The annotation protocol and inter-rater reliability are therefore part of the evidence.
+\paragraph{Human evaluation and LLM judges.} Of the 186 studies in the full corpus that use an LLM judge or a multi-judge ensemble, 77 also use human evaluation and 109 do not; 295 studies use human evaluation without an LLM judge, and 378 use neither (Table~\ref{tab:human-judge}). Without C1, 52 of 95 judge-using studies also involve humans. LLM judges therefore frequently complement rather than replace human assessment, although the proportion differs between populations.
 
-\subsection{LLM-as-a-Judge}
-Model judges can produce absolute scores, pairwise preferences, rankings, or rubric-based critiques. G-Eval compares structured language-model ratings with human judgments \cite{liu2023geval}; MT-bench analyzes agreement and position, verbosity, and self-enhancement biases \cite{zheng2023mtbench}. The mere use of an LLM judge is not evidence that the judge was validated. Reliability requires direct tests of agreement, calibration, consistency, or robustness. Judge identity, prompting, references, protocol and independent validation delimit the interpretation of the resulting judgments.
+\begin{table}[t]
+\caption{Human evaluation and LLM judges (including multi-judge ensembles) in the same study. Rows partition each population.}
+\label{tab:human-judge}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Combination & 859 & 312 & 285 \\
+\midrule
+Human evaluation only & 295 (34.3) & 94 (30.1) & 85 (29.8) \\
+LLM judge only & 109 (12.7) & 43 (13.8) & 42 (14.7) \\
+Both & 77 (9.0) & 52 (16.7) & 48 (16.8) \\
+Neither & 378 (44.0) & 123 (39.4) & 110 (38.6) \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\subsection{Multi-Judge and Ensemble Evaluation}
-Voting, weighted scores, debate, and adjudication may combine multiple judges. However, models sharing training data, prompts, or biases can agree on the same errors. More judges are not necessarily better judges. Empirical comparisons should include single-judge baselines, aggregation rules, external validation, cost, and dependence between judges. We do not infer an optimal ensemble size before auditing the relevant studies.
+\paragraph{Reader-dependent results.} The share of studies using LLM judges ranges from 20.7\% to 31.2\% across populations and from 15.9\% to 39.0\% between paired readers. Deterministic, statistical and hybrid families show similar reader differences. The family ``statistical reliability'' combines statistical analysis of results with analysis of the measurement instrument and does not by itself answer RQ4. These distributions are therefore reported as ranges, and the relative order of LLM judges and deterministic methods is not interpreted.
 
-\subsection{Adversarial and Perturbation-Based Evaluation}
-Red-teaming explores failures, whereas controlled perturbations assess stability under specified invariants. Sclar et al. demonstrate sensitivity to prompt formatting \cite{sclar2024formatting}, and POSIX quantifies sensitivity to different substitutions \cite{chatterjee2024posix}. These results describe input-to-output sensitivity, not the intrinsic quality of a single prompt. Perturbations may also target retrieval, agent traces, or judges. Interpretation depends on which properties are intended to remain constant and whether interventions genuinely preserve the task.
+\paragraph{How the families differ.} The method families measure heterogeneous signals and are not interchangeable proxies for an unspecified overall quality. Executable tests and environment checks yield reproducible judgments when the task is specified, but terminal success does not certify intermediate actions \cite{jimenez2024swebench,zhou2024webarena,yao2025taubench}. Lexical and semantic metrics compare surface form or meaning with references \cite{zhang2020bertscore}; claim-level methods test support from evidence \cite{min2023factscore,zha2023alignscore}. Semantic similarity is not correctness, and support from a context is not truth. Learned evaluators depend on the provenance of their labels; ARES calibrates aggregate estimates with a human-labeled sample \cite{saadfalcon2024ares}. Human evaluation depends on expertise, instructions and inter-rater agreement \cite{zheng2023mtbench}. LLM judges produce scores, preferences or critiques whose validity requires separate evidence \cite{liu2023geval,zheng2023mtbench}, and combining judges that share training data or prompts does not ensure independent errors. Corpus studies illustrate how the choice of method changes conclusions: the same generated task flows obtain different scores and rankings under different comparison metrics \cite{sarim2025generating}, and metamorphic perturbations combined with LLM judges expose biased behavior whose detection varies by judge \cite{romeroarjona2026metafair}. Trace-aware methods support diagnosis, but observing an intermediate state does not establish causal attribution \cite{ma2024agentboard,ru2024ragchecker}.
 
-\subsection{Trace-Aware Evaluation}
-AgentBoard evaluates intermediate progress \cite{ma2024agentboard}; AgentJudge examines agent behaviors \cite{zhuge2025agentjudge}; RAGChecker provides diagnostic retrieval and generation metrics \cite{ru2024ragchecker}. Intermediate measurements are useful for localizing failures, but observation is not causal attribution. Proving that one stage caused a downstream error generally requires a controlled comparison or intervention. We distinguish trace capture, diagnostic evaluation, and verified attribution.
-
-\subsection{Statistical Reliability and Meta-Evaluation}
-Reliability describes reproducibility and agreement; validity concerns whether the score measures the intended construct. RAG evaluation frameworks can disagree substantially on the same examples \cite{neloy2026metarag}, potentially because they embody different constructs and assumptions. Agreement coefficients, calibration, correlations, and perturbation stability answer different questions. Model-to-model agreement in the review process is distinct from human inter-rater agreement or accuracy against a human reference standard (Section~\ref{sec:methodology}).
-
-\subsection{Hybrid and Multi-Metric Protocols}
-HELM illustrates consistent evaluation across scenarios and properties, uncovering trade-offs absent from single-metric comparisons \cite{liang2023helm}. Yet a multidimensional scorecard does not necessarily measure dependencies between lifecycle stages. Hybrid evaluations may increase coverage without explaining which upstream factor caused a downstream outcome. We therefore distinguish method applicability, independently validated measurement, combined scoring, and demonstrated cross-stage relationships.
-
-\subsection{Documented Evaluation Techniques in Research and Practice}
+\subsection{Documented Evaluation Techniques}
 \label{sec:technical-methods}
 
-The complementary mapping described in Section~\ref{sec:technical-evidence} provides a frozen catalogue of 81 documented techniques \cite{surveytechnicalcatalogue2026}. The unit is a distinct technique, metric or protocol, not a paper, software product or installation. Table~\ref{tab:technical-family-dimension} cross-tabulates its method-family and dimension assignments. A cell counts distinct technique identifiers with both labels; it does not count papers, executions or validated implementations. The classification permits multiple labels on either axis, and some techniques assess evaluators or are configuration-dependent rather than having a fixed lifecycle dimension.
+The complementary catalogue contains 81 documented techniques \cite{surveytechnicalcatalogue2026}. Its unit is a technique, metric or protocol, not a study; its counts describe documented capability and are not comparable with the study-level proportions above. Table~\ref{tab:technical-family-dimension} cross-tabulates families and dimensions.
 
 \begin{table}[t]
 \centering
@@ -64,7 +85,7 @@ Distinct techniques & 6 & 7 & 17 & 30 & 9 & 12 & 7 & 81 \\
 \end{tabular}
 \end{table}
 
-The catalogue contains 74 techniques with at least one assigned lifecycle dimension and seven without such an assignment. Across the six dimensions there are 81 distinct technique--dimension pairs; across the eleven families there are 88 technique--family pairs. Deterministic/execution methods and LLM judges account for 30 and 28 distinct entries, respectively, with potential overlap between families. Output quality has 30 assigned techniques, compared with six for input and seven for context. These descriptive differences characterize the bounded technical mapping and must not be interpreted as the distribution of the academic literature, market adoption or comparative effectiveness. A zero cell denotes no assigned technique in this snapshot, not evidence that a method is impossible or absent elsewhere. Eleven entries carry an empirical evaluator-reliability classification and 70 carry \texttt{NOT\_ASSESSED}; this is not a count of independently validated versus invalid methods.
+The catalogue contains 74 techniques with at least one assigned lifecycle dimension and seven without such an assignment. Across the six dimensions there are 81 distinct technique--dimension pairs; across the eleven families there are 88 technique--family pairs. Deterministic/execution methods and LLM judges account for 30 and 28 distinct entries, respectively, with potential overlap between families. Output quality has 30 assigned techniques, compared with six for input and seven for context. These differences describe the bounded technical mapping, not the literature, market adoption or effectiveness. A zero cell denotes no assigned technique in this snapshot, not evidence that a method is impossible or absent elsewhere. Eleven entries carry an empirical evaluator-reliability classification and 70 carry \texttt{NOT\_ASSESSED}; this is not a count of independently validated versus invalid methods.
 
 \paragraph{Reference and scoring boundaries.}
 The catalogue illustrates why similarly named measures require operational definitions. Ragas faithfulness (T003) checks extracted response claims against the retrieved context; its supported-claim fraction is evidence of contextual support rather than independent world factuality \cite{techRagasFaithfulness2026}. The RAG Triad (T015) covers query--context, context--answer and query--answer relationships through separate judgments \cite{techTruLensTriad2026}. This design exposes complementary assessment targets, but documented coverage of those relationships does not itself demonstrate empirical attribution. FLASK (T080) instead selects relevant alignment skills per instruction before scoring the response, so the rubric's applicability varies across instances \cite{ye2024flask}.
@@ -73,15 +94,10 @@ The catalogue illustrates why similarly named measures require operational defin
 Reference trajectory matching (T018) compares observed tool calls with a prescribed trace under different order or subset constraints \cite{techAgentEvals2026}. ToolSandbox (T073) evaluates state milestones over allowable trajectories rather than requiring a unique call sequence \cite{techToolSandbox2025}. The prefix-executability proposal (T079) examines the first invalid prefix and distinguishes full-horizon validity from depth-specific survival and conditional recovery \cite{prefix-executability-2610-40444}. Beyond Success Rate (T081) defines recovery over injected fault events, with the number of injected faults as its denominator \cite{lewandowska-beyond-success}. Consequently, recovery conditioned on observed invalid prefixes and recovery under controlled fault injection must not be treated as the same statistic. The latter two examples are retained as technical evidence; peer-review status or independent replication is not established by their catalogue inclusion.
 
 \paragraph{Operational measurement and aggregation.}
-The documented AIPerf definitions distinguish streaming time to first token (T053) from request-mean inter-token latency (T054) \cite{techAIPerf2026}. For a request emitting $n>1$ tokens, the latter is defined as
-\begin{equation}
-\mathrm{ITL}_{\mathrm{req}} =
-\frac{L_{\mathrm{req}}-\mathrm{TTFT}}{n-1}.
-\end{equation}
-This is a request-level mean, not a distribution of individual token intervals. In contrast, the documented Bedrock output-token-rate recipe (T069) uses five-minute marginal medians of output token count, invocation latency and time to first token \cite{techBedrockOTPS2026}. A ratio of marginal medians is not the median of request-level ratios. DistServe (T055) evaluates feasible serving load under joint latency objectives \cite{zhong2024distserve}, providing a different denominator and decision criterion from a single-request rate. Similarly, model-based energy estimates (T056) depend on fitted hardware and infrastructure assumptions \cite{techEcoLogits2026}; they should not be conflated with energy measured at a device or system boundary.
+Documented operational definitions differ in boundary and aggregation. Streaming time to first token (T053) and request-mean inter-token latency (T054) are request-level quantities \cite{techAIPerf2026}, whereas the documented output-token-rate recipe (T069) is a ratio of five-minute marginal medians, which is not the median of request-level ratios \cite{techBedrockOTPS2026}. Model-based energy estimates (T056) depend on fitted infrastructure assumptions and should not be conflated with energy metered at a device boundary \cite{techEcoLogits2026}.
 
 \paragraph{Measurement-instrument evidence.}
 The technical mapping distinguishes the existence of a scoring procedure from evidence about its reliability. For example, the trustworthy-verdict-rate proposal (T078) combines consistency, correctness and answer-order instability in a specified judge audit \cite{kumar-etal-2026-verdicts}. Its interpretation depends on gold preferences and repeated judgments under the reported protocol. Such a metric assesses the judge, not an additional system-execution dimension. Documentation of a judge API or a multi-judge aggregation rule does not provide equivalent validation evidence. Proprietary scorer internals, unpinned releases and unavailable sources limit comparisons between implementations; no comparative execution or performance ranking of the mapped tools was undertaken.
 
-\paragraph{Synthesis.}
-For RQ2, evaluation methods measure heterogeneous signals and are not interchangeable proxies for an unspecified overall quality. For RQ4, the validity of the evaluator must be assessed independently. For RQ3, combining metrics is weaker evidence than explicitly testing how quality propagates across stages. Section~\ref{sec:integration} develops this distinction.
+\paragraph{Study-level and technique-level evidence.}
+LLM judges account for 28 of the 81 techniques but for 20.7--31.2\% of studies, and human evaluation for 3 techniques but 43.3--46.8\% of studies. Documented tooling thus emphasizes automated judgment more than study-level practice does, which still relies heavily on human assessment. This contrast compares two differently bounded mappings and is descriptive.

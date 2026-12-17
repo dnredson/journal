@@ -1,19 +1,7 @@
-\section{From Component Metrics to End-to-End Assessment}
+\section{RQ3: Integration Across Stages}
 \label{sec:integration}
 
-The distinction between component quality and system quality is central to RQ3. A measurement can be valid for a particular artifact without explaining the behavior of the complete application. Conversely, an end-to-end benchmark can establish whether the application achieves its objective without identifying the causes of success or failure. This section examines the evidence required for different scopes of assessment, applying the integration categories defined in Section~\ref{sec:taxonomy}.
-
-\subsection{Scope of Integration and Strength of Evidence}
-
-Isolated evaluation characterizes a component or quality property, or reports multiple properties without analyzing their relationships. BERTScore and FActScore illustrate distinct output-level constructs \cite{zhang2020bertscore,min2023factscore}. Such measurements are useful when the research question concerns a specific property. Their limitations arise when the resulting score is interpreted as evidence about a broader system without additional measurements.
-
-Black-box end-to-end evaluation measures the terminal outcome of a multi-stage workflow. SWE-bench, WebArena and $\tau$-bench illustrate the value of executable or environment-defined outcomes \cite{jimenez2024swebench,zhou2024webarena,yao2025taubench}. These outcomes do not necessarily reveal whether intermediate actions were appropriate, whether the system recovered from failures, or whether a successful trajectory was efficient.
-
-Cross-stage assessment explicitly investigates a relationship between quality at different stages. Controlled prompt-format variation and measurement of downstream accuracy illustrate an input--output relationship \cite{sclar2024formatting,chatterjee2024posix}. Claim-level diagnosis in RAGChecker illustrates a retrieval--generation relationship \cite{ru2024ragchecker}. The availability of component scores or execution traces is insufficient by itself: the analysis must relate those observations to one another.
-
-Lifecycle-integrated assessment, in the survey's operational definition, combines an explicit cross-stage relationship with joint analysis of operational quality or evaluator reliability. This is not a universal maturity scale. An isolated measurement may provide stronger evidence for its intended claim than a broad but inadequately validated integrated procedure.
-
-Figure~\ref{fig:integration-patterns} illustrates these four patterns using the same hypothetical retrieval-and-generation workflow. The illustration is conceptual, not a representation of the distribution of studies or an architecture that all applications must implement.
+A measurement can be valid for one artifact without explaining the behavior of the complete application, and an end-to-end benchmark can establish whether an application achieves its objective without identifying why. RQ3 asks how often studies explicitly relate quality at different stages. Figure~\ref{fig:integration-patterns} illustrates the four categories of Section~\ref{sec:taxonomy} on a single retrieval-and-generation workflow.
 
 \begin{figure}[t]
 \centering
@@ -23,52 +11,50 @@ Figure~\ref{fig:integration-patterns} illustrates these four patterns using the 
 \Description{Four panels depict isolated observations of retrieval and response, black-box measurement of the final response, an analyzed relationship between retrieval and response, and joint analysis of that relationship with operational quality or evaluator reliability.}
 \end{figure}
 
-The scope of integration must also be distinguished from the strength of the supporting evidence. A proposed relationship identifies what could be investigated; an observational association establishes a relationship under observed conditions; and a controlled intervention may support attribution when alternative explanations are adequately addressed. These are interpretive distinctions, not additional integration codes. The review retains the registered evidence-status categories (proposed, discussed and empirically evaluated) and restricts empirical RQ3 claims to the latter.
+\subsection{Distribution in the Three Populations}
 
-\subsection{What the Technical Catalogue Establishes}
-
-The frozen complementary catalogue provides a concrete illustration of the difference between multidimensional coverage and integration \cite{surveytechnicalcatalogue2026}. Table~\ref{tab:technical-integration} summarizes the recorded integration classifications of its 81 technique identifiers. These are technique-level documentary results, not study-level frequencies for the academic corpus.
+Integration was coded for all 859 studies, with no undetermined case. Table~\ref{tab:rq3} reports the distribution together with the evidence status of the relationships. Only empirically evaluated relationships support RQ3 claims under the codebook. In the first extraction pass, the evidence status of 172 relational studies was recorded in free text rather than with the controlled vocabulary; these are reported separately and not reclassified.
 
 \begin{table}[t]
-\caption{Integration classifications in the frozen technical catalogue. Evidence status is shown separately for the cross-stage entries.}
-\label{tab:technical-integration}
+\caption{RQ3: integration scope. ``Relational'' combines cross-stage and lifecycle-integrated studies. Its evidence status is shown below it; the three status rows partition the relational studies. Paired: the same 120 studies read blindly by GPT and Claude before adjudication.}
+\label{tab:rq3}
 \small
-\begin{tabular}{@{}p{0.76\linewidth}r@{}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Recorded classification & Techniques \\
+& \multicolumn{3}{c}{Studies (\%)} & \multicolumn{2}{c}{Paired (\%)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Integration & 859 & 312 & 285 & GPT & Claude \\
 \midrule
-Isolated & 74 \\
-Cross-stage & 3 \\
-\quad Proposed & 1 \\
-\quad Empirically evaluated & 2 \\
-Black-box end-to-end & 2 \\
-Lifecycle-integrated & 0 \\
-Undetermined & 2 \\
+Isolated & 353 (41.1) & 190 (60.9) & 171 (60.0) & 11.7 & 63.3 \\
+Cross-stage & 435 (50.6) & 105 (33.7) & 97 (34.0) & 82.5 & 30.8 \\
+Black-box end-to-end & 10 (1.2) & 6 (1.9) & 6 (2.1) & 0.0 & 3.3 \\
+Lifecycle-integrated & 61 (7.1) & 11 (3.5) & 11 (3.9) & 5.8 & 2.5 \\
 \midrule
-Total (excluding nested breakdown) & 81 \\
+Relational & 496 (57.7) & 116 (37.2) & 108 (37.9) & 88.3 & 33.3 \\
+\quad empirically evaluated & 322 (37.5) & 106 (34.0) & 99 (34.7) & & \\
+\quad proposed or discussed only & 2 (0.2) & 1 (0.3) & 0 (0.0) & & \\
+\quad status not coded in vocabulary & 172 (20.0) & 9 (2.9) & 9 (3.2) & & \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Seven techniques have two assigned lifecycle dimensions. Four of these are classified as isolated and three as cross-stage. The latter comprise the documented RAG Triad (T015), classified as proposed, claim-level RAG diagnosis in RAGChecker (T035), and prompt-format sensitivity (T044), both classified as empirically evaluated. The RAG Triad documents query--context, context--response and query--response judgments \cite{techTruLensTriad2026}; the documentation alone does not establish empirical quality attribution. RAGChecker and the prompt-format study provide more direct examples of empirical cross-stage analysis within their respective scopes \cite{ru2024ragchecker,sclar2024formatting}.
+\paragraph{Why three populations.} The proportion of relational studies is 57.7\% in the full corpus and 37.2\% and 37.9\% in the two subsets. The difference reflects reading provenance as well as composition. All 547 studies of block C1 were read once, by GPT, and 380 of them (69.5\%) are relational. In the 120 studies read blindly by both models, GPT classified 88.3\% as relational and Claude 33.3\%, with both agreeing on 32.5\%. The final extraction round examined integration in the documents for 308 of the 312 studies outside C1: 188 were coded by Claude with page-level evidence, 47 had concordant readings and 73 divergent readings were adjudicated; only 4 retain a single GPT reading. Among the 120 studies with paired readings, the relational count fell from 106 in the first GPT pass to 47 after adjudication.
 
-ARES (T047), in contrast, combines retrieval and response assessment with human-calibrated population estimates \cite{saadfalcon2024ares}, but its recorded integration classification is isolated. Evaluator validation and coverage of multiple dimensions are not sufficient to establish that the relationship between the stages is itself analyzed jointly with the evaluator evidence. Similarly, energy per correct answer (T071) jointly summarizes operational expenditure and correctness but does not establish a cross-stage relationship within the application. This distinction preserves the separate analytical objectives of RQ3 and RQ5.
+The subsets of 312 and 285 studies are therefore complementary analytical references for RQ3, not corrected estimates of the full corpus. They are nested subsets of the same corpus, not independent samples; their composition differs from C1; and their codes still depend on model readers. In particular, 188 of the 312 studies were coded by a single evaluator (Claude), who was also one of the two original readers in the 73 adjudicated divergences. The two reader groups within the subset nevertheless converge: 49 of 124 GPT-read studies (39.5\%) and 67 of 188 Claude-read studies (35.6\%) are relational. Within C1, the proportion is likely to be overestimated, because the ratified rule that excludes mere prompt variation was applied to C1 only where an earlier code was demonstrably incompatible.
 
-The two black-box entries concern terminal evaluation of interactive tasks, including repeated end-state verification in $\tau$-bench (T040) and final-response rubric assessment after multiple turns (T075). They illustrate that an interaction can contain extensive intermediate behavior while the assessment remains focused on the outcome.
+\paragraph{Supported results.} Across all three populations, lifecycle-integrated assessment is rare (3.5--7.1\%), and black-box end-to-end assessment of multi-stage systems is rarer still (1.2--2.1\%). In the subsets, isolated assessment is the majority category (60.0--60.9\%), and about one study in three relates stages with empirically evaluated evidence (34.0--34.7\%). In the full corpus, empirically evaluated relationships are found in 37.5\% of studies; the 172 relational studies with uncoded evidence status make 57.7\% an upper limit rather than an estimate.
 
-No technique in the frozen catalogue carries a lifecycle-integrated classification. This observation is bounded by the registered technical search and the technique-level coding rules; it does not establish that integrated studies or systems do not exist. In particular, a study can combine several individually isolated techniques in an integrated experimental design. The academic study-level synthesis is therefore necessary to answer RQ3.
+\paragraph{Which stages are related.} In the subset without C1, relationships involve retrieval more often than other stages: 36 of the 48 context studies are relational, compared with 28 of 74 process studies and 20 of 46 conversation studies. Among the 116 relational studies, 38 relate only input and output, 64 involve context, process or conversation, and 14 have at most one non-operational dimension, relating a stage to operational behavior or factors within a single stage. Corpus examples include validating retrieval evaluation by its correlation with downstream performance \cite{salemi2024evaluating}, relating comprehension failures at intermediate steps to final code-review errors \cite{lin2025codereview}, measuring error propagation between turns by contrasting reference and self-generated dialogue history \cite{kwan2024mteval}, and ablating retrieval components while measuring both retrieval and answer quality \cite{nguyen2026towards}. Lifecycle-integrated examples relate memory mechanisms to accuracy and time per operation \cite{tan2025membench}, or hardware faults propagated through inference to output quality and execution cost \cite{sun2025demystifying}.
+
+\paragraph{Effect of the ratified rule.} The final round reclassified 117 of 309 studies that had been coded as cross-stage on the basis of prompt variation alone; 192 retained a relational code because they analyzed how input variation propagated to the output or related another stage. In the 671 studies of the first pass, cross-stage codes fell from 528 to 373 and isolated codes rose from 80 to 236. Codes were changed only where a study's own record or text contradicted the earlier code.
+
+\paragraph{Limitation.} In 32 studies of the full corpus, a cross-stage relationship and a joint operational analysis are both coded without a lifecycle-integrated classification, because the joint analysis was not tied to the stage-level results. Counting them would raise the upper limit for lifecycle integration to 93 studies (10.8\%); three of them are outside C1.
+
+\subsection{Technique-Level Integration}
+
+The 81 techniques of the catalogue are classified as isolated (74), cross-stage (3), black-box end-to-end (2) and undetermined (2); none is lifecycle-integrated \cite{surveytechnicalcatalogue2026}. Of the three cross-stage techniques, the RAG Triad is documented but only proposed \cite{techTruLensTriad2026}, whereas claim-level RAG diagnosis and prompt-format sensitivity are empirically evaluated \cite{ru2024ragchecker,sclar2024formatting}. ARES combines retrieval and response assessment with human-calibrated estimates but does not analyze the relationship between them \cite{saadfalcon2024ares}. A study can nevertheless combine individually isolated techniques in an integrated experimental design, so technique-level counts do not bound study-level integration.
 
 \subsection{Interpreting Quality Relationships}
 
-Three issues constrain interpretation when moving from component metrics to system-level claims.
-
-First, a change in an upstream component does not uniquely identify the mechanism of a downstream change. For example, changing a retrieval configuration can simultaneously alter evidence relevance, context length and generation conditions. A comparison of final scores can establish an intervention effect under controlled conditions, but attribution to a specific intermediate property requires measurements or controls that distinguish those mechanisms.
-
-Second, an apparent relationship may depend on the evaluation instrument. If the same judge rates retrieval relevance and response quality, shared judgment biases may induce associations between scores. Conversely, different evaluators may disagree because they operationalize different constructs. Evaluator selection and validation must therefore be considered when interpreting cross-stage evidence.
-
-Third, operational constraints may change the feasible set of configurations rather than merely add another score. A configuration with higher answer correctness may be unsuitable under a latency or cost requirement. Serving studies such as DistServe illustrate explicit operational feasibility constraints \cite{zhong2024distserve}, while multidimensional evaluations such as HELM illustrate the value of retaining distinct measurement outcomes \cite{liang2023helm}. Neither type of evidence automatically establishes an application-wide quality relationship.
-
-Combining measures into an aggregate score does not resolve these issues. Such aggregation requires justified normalization, weighting, missing-data treatment and compensability assumptions. Preserving a multidimensional profile can be more informative when properties have different measurement scales or when a critical failure cannot be offset by another property.
-
-\paragraph{Implications for the synthesis.}
-The technical mapping establishes examples of different assessment scopes, but cannot substitute for study-level analysis. The academic synthesis must distinguish the measured dimensions, explicit relationships, evidence status and joint operational or evaluator analysis. These distinctions motivate the requirements for quality-assessment methods discussed in Section~\ref{sec:assessment-requirements}, without introducing a new metric or executable assessment procedure.
+Three issues constrain interpretation. First, changing an upstream component does not identify the mechanism of a downstream change: a new retrieval configuration can alter relevance, context length and generation conditions together. Attribution to an intermediate property requires measurements or controls that separate these mechanisms. Second, an apparent relationship may depend on the instrument: if the same judge rates retrieval and response, shared biases can induce associations. Third, operational constraints may change the feasible set of configurations rather than add another score \cite{zhong2024distserve}. Aggregating measures into one score does not resolve these issues and requires justified normalization, weighting and compensability.

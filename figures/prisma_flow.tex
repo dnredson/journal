@@ -1,0 +1,32 @@
+\begin{tikzpicture}[font=\sffamily\small,>=stealth,
+  box/.style={draw,rounded corners=2pt,align=center,text width=4.1cm,inner sep=3pt},
+  ex/.style={draw=black!55,fill=black!4,rounded corners=2pt,align=left,text width=4.7cm,inner sep=3pt,font=\sffamily\footnotesize},
+  hold/.style={draw=orange!70!black,fill=orange!6,dashed,rounded corners=2pt,align=left,text width=4.7cm,inner sep=3pt,font=\sffamily\footnotesize},
+  lab/.style={font=\sffamily\bfseries}]
+\node[lab] at (0,0.75) {Historical track};
+\node[box] (h1) at (0,0) {Catalogue records \textbf{2,662}};
+\node[box] (h2) at (0,-1.6) {Records screened \textbf{2,518}};
+\node[box] (h3) at (0,-4.0) {Records with full-text reading \textbf{1,457}};
+\node[box] (h4) at (0,-6.5) {Retained \textbf{882}\\711 CORE, 154 ADJ., 17 SEC.};
+\node[ex,anchor=west] (he1) at (2.4,-0.8) {Duplicates or versions: 144};
+\node[ex,anchor=west] (he2) at (2.4,-2.3) {Excluded at screening or audit: 506 (79 attributed; 287 without documented authorship; 140 model consensus)\\Bibliographic or documentary: 218};
+\node[hold,anchor=west] (he3) at (2.4,-3.3) {No full-text reading: 337};
+\node[ex,anchor=west] (he4) at (2.4,-4.8) {Excluded at full text: 97};
+\node[hold,anchor=west] (he5) at (2.4,-5.55) {Not ratified (single model): 445\\Pending: 33};
+\draw[->] (h1)--(h2); \draw[->] (h2)--(h3); \draw[->] (h3)--(h4);
+\foreach \n in {he1,he2,he3,he4,he5}{\draw[->] (0,0|-\n.west)--(\n.west);}
+\begin{scope}[xshift=10cm]
+\node[lab] at (0,0.75) {Incremental track};
+\node[box] (i1) at (0,0) {OpenAlex occurrences \textbf{495}};
+\node[box] (i2) at (0,-1.6) {Records screened \textbf{316}};
+\node[box] (i3) at (0,-4.0) {Reports assessed at full text \textbf{237}};
+\node[box] (i4) at (0,-6.5) {Retained \textbf{225}\\148 CORE, 46 ADJ., 31 SEC.};
+\node[ex,anchor=west] (ie1) at (2.4,-0.8) {Repeated occurrences: 149; linked to historical records or alternative reports: 30};
+\node[ex,anchor=west] (ie2) at (2.4,-2.8) {Excluded at screening: 21\\Closed on bibliographic grounds: 57\\Report not retrieved: 1 (of 238 sought)};
+\node[ex,anchor=west] (ie4) at (2.4,-4.8) {Excluded at full text: 12};
+\draw[->] (i1)--(i2); \draw[->] (i2)--(i3); \draw[->] (i3)--(i4);
+\foreach \n in {ie1,ie2,ie4}{\draw[->] (0,0|-\n.west)--(\n.west);}
+\end{scope}
+\node[box,text width=10cm,fill=teal!6] (tot) at (5,-8.1) {Retained studies \textbf{1,107}: \textbf{859 CORE} (primary denominator), 200 ADJACENT, 48 SECONDARY};
+\draw[->] (h4.south)--(h4.south|-tot.north); \draw[->] (i4.south)--(i4.south|-tot.north);
+\end{tikzpicture}

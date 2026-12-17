@@ -1,0 +1,16 @@
+\begin{tikzpicture}
+\begin{axis}[
+  xbar, width=0.92\linewidth, height=6.2cm, bar width=4pt, reverse legend=false,
+  xmin=0, xmax=100, xlabel={Studies with the dimension (\%)},
+  symbolic y coords={Operational,Conversation,Output,Process,Context,Input},
+  ytick=data, y dir=normal, enlarge y limits=0.12,
+  legend style={at={(0.5,-0.22)},anchor=north,legend columns=3,font=\scriptsize,draw=none},
+  tick label style={font=\scriptsize}, label style={font=\scriptsize},
+  nodes near coords, nodes near coords style={font=\tiny}, every node near coord/.append style={anchor=west},
+  point meta=explicit symbolic]
+\addplot[fill=teal!70,draw=teal!70!black] coordinates {(58.7,Input)[58.7] (14.9,Context)[14.9] (26.0,Process)[26.0] (93.4,Output)[93.4] (10.1,Conversation)[10.1] (20.0,Operational)[20.0]};
+\addplot[fill=orange!60,draw=orange!70!black] coordinates {(44.9,Input)[44.9] (15.4,Context)[15.4] (23.7,Process)[23.7] (86.5,Output)[86.5] (14.7,Conversation)[14.7] (17.0,Operational)[17.0]};
+\addplot[fill=violet!45,draw=violet!70!black] coordinates {(44.9,Input)[44.9] (14.4,Context)[14.4] (23.2,Process)[23.2] (85.6,Output)[85.6] (15.8,Conversation)[15.8] (15.4,Operational)[15.4]};
+\legend{Full ($n=859$),Without C1 ($n=312$),Multi-reader ($n=285$)}
+\end{axis}
+\end{tikzpicture}

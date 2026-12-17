@@ -39,11 +39,11 @@ Latency/throughput, cost/tokens, energy/resources and availability/reliability c
 
 \subsection{Measurement Methods and Cross-Cutting Properties}
 
-Table~\ref{tab:pqi-families} summarizes the eleven method families. A family describes the mechanism used to produce evidence, not the lifecycle dimension or the scoring format. Binary decisions, rankings, pairwise preferences and rubric scores are examples of protocols or output representations that can occur in different families. Multiple family labels are retained where the reported procedure warrants them.
+Table~\ref{tab:method-families} summarizes the eleven method families. A family describes the mechanism used to produce evidence, not the lifecycle dimension or the scoring format. Binary decisions, rankings, pairwise preferences and rubric scores are examples of protocols or output representations that can occur in different families. Multiple family labels are retained where the reported procedure warrants them.
 
 \begin{table}[t]
 \caption{Evaluation-method families in the review codebook.}
-\label{tab:pqi-families}
+\label{tab:method-families}
 \small
 \begin{tabular}{@{}p{0.35\linewidth}p{0.59\linewidth}@{}}
 \toprule
@@ -68,13 +68,13 @@ Robustness, safety and security, fairness and bias, efficiency, and multimodalit
 
 \subsection{Independent Assessment Axes}
 
-Three further axes characterize integration, evaluation regime and evaluator reliability independently of the dimensions and method families. Figure~\ref{fig:pqi-lifecycle} illustrates their relationship to system execution.
+Three further axes characterize integration, evaluation regime and evaluator reliability independently of the dimensions and method families. Figure~\ref{fig:lifecycle} illustrates their relationship to system execution.
 
 \begin{figure}[t]
 \centering
 \resizebox{0.98\linewidth}{!}{\input{figures/pqi_lifecycle.tex}}
 \caption{Illustrative lifecycle and assessment axes. Retrieval, execution and interaction may recur or be absent. Operational quality spans the system, while evaluator reliability concerns the measurement instrument.}
-\label{fig:pqi-lifecycle}
+\label{fig:lifecycle}
 \Description{Five connected quality targets with a feedback loop from interaction to input. An operational-quality band spans the targets. Integration and evaluation regime are separate axes, and evaluator reliability concerns the assessment instrument.}
 \end{figure}
 
@@ -91,8 +91,5 @@ The use of a measurement instrument is distinguished from evidence concerning it
 
 The taxonomy preserves the distinction between direct measurement, proxy evidence and downstream outcomes. Consider a hypothetical RAG study that reports answer correctness and request latency. These measurements support output and operational assessments, but do not establish retrieval quality. If the study also measures retrieval recall and explicitly investigates its relationship with answer correctness, it supports cross-stage assessment. If that relationship is jointly analyzed with latency under a specified workload, it may additionally satisfy the survey's lifecycle-integrated criterion. Reporting the same three metrics in unrelated tables would not establish that integration.
 
-This example illustrates why counting dimensions, metrics or tools alone is insufficient. The synthesis retains the evaluated object, measurement procedure, reference, evidence status and scope of each claim. Study-level distributions and method-level comparisons are therefore reported separately, and the complementary technical catalogue is mapped to the same taxonomy without adding its entries to the academic study denominator.
+This example illustrates why counting dimensions, metrics or tools alone is insufficient. The synthesis retains the evaluated object, measurement procedure, reference, evidence status and scope of each claim. Study-level and technique-level results are therefore reported separately: the technical catalogue is mapped to the same taxonomy, but its entries never enter study denominators.
 
-% Source: promptsurvey@af40497c0abe7b8f664df413852125bd85040608,
-% protocol/codebook_v2.1.md sections 5--7 and frozen technical protocol.
-% Conceptual section; empirical distributions belong in subsequent sections.

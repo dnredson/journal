@@ -2,6 +2,10 @@
 
 \citestyle{acmauthoryear}
 \usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{multirow}
+\usepackage{array}
 
 \title{From Input to Output: A Survey of Quality Assessment in LLM-Based Systems}
 
@@ -9,16 +13,12 @@
 \author{Dener Silva}
 
 \begin{abstract}
-Large Language Models (LLMs) increasingly operate as components of software systems that combine prompts, retrieval, tools, memory, multi-turn interaction, agents, and production infrastructure. Their evaluation, however, remains fragmented across benchmarks and metrics that often isolate a single artifact, stage, or operational property. As a result, a high score at the final response does not necessarily reveal whether quality originated from the model, the specification, the retrieved context, the execution trajectory, or the evaluator itself.
-
-This survey develops a lifecycle-oriented view of quality assessment for LLM-based systems. We separate three concepts that are frequently conflated in the literature: the object being evaluated, the quality dimension under investigation, and the method used to produce an evaluation judgment. The resulting taxonomy covers input and specification quality, context and retrieval quality, output quality, conversation and interaction quality, agent/process/trajectory quality, and operational/system quality. Evaluator reliability is treated as a meta-evaluation layer rather than as an ordinary lifecycle stage. In parallel, we organize evaluation methods ranging from deterministic and reference-based metrics to semantic and learned evaluators, human evaluation, LLM-as-a-Judge, multi-judge approaches, task- and environment-based verification, adversarial testing, perturbation-based evaluation, trace-aware methods, and statistical reliability analysis.
-
-Beyond cataloguing evaluation techniques, the survey examines how the literature combines them across system stages. We distinguish isolated evaluation, cross-stage assessment, black-box end-to-end evaluation, and lifecycle-integrated evaluation. We further separate the use of an LLM judge from evidence that the judge itself is reliable, and we examine how operational factors such as latency, cost, availability, resource consumption, observability, privacy, and safety enter quality assessment. The objective is to identify the evidence supporting current evaluation practices, characterize their limitations, and derive requirements for reliable quality assessment of LLM-based systems.
+Large Language Models (LLMs) increasingly operate within systems that combine prompts, retrieval, tools, memory, multi-turn interaction and serving infrastructure. A score obtained on the final response does not show whether quality originated in the specification, the context, the intermediate process, the model or the evaluator. This survey maps how quality assessment of LLM-based systems is performed. We propose a lifecycle-oriented taxonomy that separates the evaluated object, six quality dimensions, eleven method families and three further axes: integration across stages, evaluation regime and evaluator reliability. We apply it to 859 primary (CORE) studies selected from a historical catalogue and a complementary search, with 200 adjacent and 48 secondary studies reported separately, and to a frozen catalogue of 81 documented evaluation techniques. Because most extraction was performed by language models under human deliberation on criteria and blocks, all study-level results are reported for the full corpus and for two subsets with stronger reading provenance (312 and 285 studies), together with paired comparisons between model readers. Three findings are robust across these analyses. Output quality is assessed in 85.6--93.4\% of studies. Evaluation is almost exclusively offline: only 1.0--2.3\% of studies include online, monitoring or production assessment. Few studies consider stage relationships, evaluator reliability and operational properties together (1.0--3.4\%). Explicit relationships between stages appear in about 37\% of the better-supported subsets, and lifecycle-integrated assessment in 3.5--7.1\% of studies. Evaluator reliability is examined empirically in 37.5--47.6\% of studies, mostly through agreement with humans, and operational measures appear in 15.1--19.9\%. Among the 81 techniques, 74 are classified as isolated and none as lifecycle-integrated. We derive requirements and a research agenda for attributing quality across stages, validating evaluators and relating task quality to deployment constraints.
 \end{abstract}
 
 \keywords{Large Language Models, LLM Evaluation, Quality Assessment,
 LLM-as-a-Judge, Retrieval-Augmented Generation, AI Agents,
-End-to-End Evaluation, Reliability}
+End-to-End Evaluation, Evaluator Reliability, Systematic Mapping}
 
 \begin{document}
 

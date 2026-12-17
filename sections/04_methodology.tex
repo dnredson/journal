@@ -3,46 +3,23 @@
 
 \subsection{Review Design}
 
-This survey adopts a systematic mapping approach complemented by a narrative evidence synthesis to investigate quality assessment in large language model (LLM)-based systems \cite{petersen2015mapping}. Rather than focusing exclusively on the performance of individual models or the correctness of generated responses, the review considers quality assessment across different stages, components, and operational conditions of an LLM-based system.
-
-The methodological approach identifies the quality properties investigated in the literature, characterizes the methods and protocols employed to assess them, and examines the extent to which existing studies establish relationships between different stages of the system lifecycle.
-
-The review process comprises literature identification, title and abstract screening, bibliographic eligibility assessment, full-text assessment, structured evidence extraction, independent validation, adjudication, and scientific synthesis. PRISMA 2020 \cite{page2021prisma} and PRISMA-S \cite{rethlefsen2021prismas} guide the reporting of study selection and search provenance; these reporting guidelines do not themselves establish methodological validity.
-
-A versioned classification protocol distinguishes scientific relevance from bibliographic eligibility and separates the evaluated object, quality dimension, assessment method, nature of evidence, and scope of integration. It supports consistency and traceability in the review process.
-
-The review also incorporates AI-assisted assessment involving ChatGPT and Claude. Independent model assessments, agreement analysis, targeted evidence verification, and human adjudication are distinct methodological activities. Agreement between AI evaluators is not interpreted as evidence of correctness against a human gold standard.
+The survey combines a systematic mapping with a narrative evidence synthesis \cite{petersen2015mapping}. PRISMA 2020 \cite{page2021prisma} and PRISMA-S \cite{rethlefsen2021prismas} guide the reporting of selection and search provenance; they do not by themselves establish methodological validity. A versioned codebook separates scientific relevance from bibliographic eligibility, and the evaluated object, quality dimension, method, evidence status and scope of integration from one another. Screening, eligibility assessment and extraction were performed largely by language models (Section~\ref{sec:ai-assistance}). The design therefore reports how much each result depends on the reading provenance of the underlying records.
 
 \input{sections/03_research_questions}
 
 \subsection{Search Strategy}
 \label{sec:search-strategy}
 
-The historical search archive contains 2,662 bibliographic records distributed across 12 search blocks. Search terms were organized around different aspects of LLM quality assessment rather than a single general-purpose query. The surviving documentation confirms execution of block B1 in Google Scholar on 19 May 2026 and preserves the following expression in the historical planning and execution record:
+\paragraph{Historical catalogue.} The historical archive contains 2,662 bibliographic records from 12 search blocks organized around different aspects of LLM quality assessment. The surviving documentation confirms execution of block B1 in Google Scholar on 19 May 2026 with the expression
+\begin{quote}\small\texttt{("large language model" OR LLM) AND ("prompt evaluation" OR\\ "prompt quality" OR "prompt optimization") AND\\ (metric OR benchmark OR framework)}\end{quote} Other platforms (IEEE Xplore, ScienceDirect, ACM, Springer and MDPI) appear in the planning records, but the queries executed on each platform, raw retrieval counts and effective filters are not preserved. The block counts are therefore reported as catalogue provenance, not as database-level retrieval totals.
 
-\begin{quote}
-\small
-\texttt{("large language model" OR LLM) AND}\\
-\texttt{("prompt evaluation" OR "prompt quality" OR}\\
-\texttt{"prompt optimization") AND}\\
-\texttt{(metric OR benchmark OR framework)}
-\end{quote}
+\paragraph{Complementary search.} A complementary OpenAlex search used eight title-and-abstract queries, one per quality dimension plus one for evaluator reliability and one for relationships between stages, restricted to publications from 1 January 2020 to 14 December 2026. The bounded execution examined a pilot page and the first two result pages of each query (25 records per page) and returned 495 occurrences: 149 repeated occurrences, 346 distinct records, 26 records already linked to the historical catalogue or awaiting version confirmation, and four alternative reports of a new candidate. The remaining 316 records formed the incremental screening track.
 
-Other platforms, including IEEE Xplore, ScienceDirect, ACM, Springer, and MDPI, appear in the planning records, but the surviving documentation does not establish which queries were executed on each platform. Accordingly, the imported block counts are reported as catalogue provenance, not as database-level retrieval totals. The 50 sanitized screening batches were reconciled against the master catalogue by record identifier and original block position.
-
-The eligibility protocol specifies English-language publications from 1 January 2020 to the recorded execution date of the applicable review run, subject to publication-status and scope checks. These criteria must be distinguished from search-engine filters: the latter cannot be fully reconstructed from the surviving historical exports.
-
-An exploratory supplementary search was documented on 23 November 2026 using seven web queries and one OpenAlex query. It identified 17 candidate leads that remain separate from the historical corpus. The search expressions, recorded filters, and access limitations are retained in the research archive. This supplementary activity does not establish exhaustive coverage of publications appearing after the original campaign.
-
-The absence of complete historical query logs and database-specific raw counts limits exact search reproducibility. We therefore distinguish verified catalogue provenance from incomplete search provenance and do not reconstruct missing retrieval counts from subsequent screening or deduplication results.
-
-% Evidence: promptsurvey@834c2b2, final_reconciliation/BUSCAS_DOCUMENTACAO.md.
-% TODO: include recoverable block counts and supplementary search log in
-% supplemental materials; retain unverified fields as explicitly unknown.
+\paragraph{Exhaustive retrieval, not screened.} A revised version of the eight queries was then executed with complete cursor pagination, yielding 230,109 distinct OpenAlex works. They included 1,188 of the 1,595 historical records with a DOI or arXiv identifier (74.5\%) and 304 of the 316 incremental records. Screening the remaining 228,711 records with two independent screeners and full-text verification, as the protocol requires, was infeasible within the review, and the bibliographic expansion was closed. These records were not screened and are not part of the selection flow. Section~\ref{sec:threats} discusses the consequences for coverage.
 
 \subsection{Eligibility Criteria}
 \label{sec:eligibility}
-Eligibility was assessed independently of topical relevance. Title and abstract screening identified potentially relevant records using a high-sensitivity criterion: insufficient information warranted further assessment rather than exclusion. Full-text eligibility required a retrievable report, reconciliation of publication versions, compliance with the temporal and language criteria, substantive relevance to the research questions, and verified publication status (Table~\ref{tab:eligibility}).
+Eligibility was assessed independently of topical relevance. Screening used a high-sensitivity criterion: insufficient information warranted further assessment rather than exclusion. Full-text eligibility required a retrievable report, reconciliation of publication versions, the temporal and language criteria, substantive relevance to the research questions and verified publication status (Table~\ref{tab:eligibility}).
 
 \begin{table}[t]
 \caption{Eligibility criteria for the academic evidence base.}
@@ -52,89 +29,72 @@ Eligibility was assessed independently of topical relevance. Title and abstract 
 \toprule
 Criterion & Requirement \\
 \midrule
-Period & Version of record from 1 January 2020 to the documented search execution date. Earlier foundational work is contextual unless a justified protocol exception applies. \\
+Period & Version of record from 1 January 2020 to the search execution date. Earlier foundational work is contextual. \\
 Language & English full text; metadata or abstract language alone does not justify exclusion. \\
-Publication & Scientific research articles in journals or conference/workshop proceedings with verifiable peer review; eligible original short research articles are not excluded solely by length or nomenclature. \\
+Publication & Research articles in journals or conference/workshop proceedings with verifiable peer review. Preprints count only when linked to a verified published version. \\
 Identity & One canonical study, with duplicate reports and publication versions linked. \\
-Scientific scope & Substantive assessment of an LLM, LLM-based system, or its evaluation mechanism; relevant transferable methods and secondary studies are tracked separately. \\
+Scientific scope & Substantive assessment of an LLM, an LLM-based system or its evaluation mechanism. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The scope criterion admits both methodological contributions and explicit applications of existing evaluation methods. Assessment of a single quality property is sufficient when the measured object, property, method, and supporting evidence can be identified. Quality assessment need not be the study's principal contribution. Conversely, the presence of an LLM or a quantitative metric alone does not establish relevance. When an LLM is used as an auxiliary component, downstream application performance alone is insufficient to establish assessment of LLM quality.
+Assessment of a single quality property suffices when the measured object, property, method and evidence can be identified, and quality assessment need not be the principal contribution. The presence of an LLM or a quantitative metric alone does not establish relevance; when an LLM is an auxiliary component, downstream application performance alone is insufficient. Three evidence categories are distinguished: \emph{CORE}, substantive assessment of LLM-system quality or of its evaluation mechanism; \emph{ADJACENT}, transferable evaluation methods or quality relationships that do not meet the CORE criterion; and \emph{SECONDARY}, reviews and mappings. Only CORE studies enter the denominators of the synthesis. Theses, editorial correspondence and preprint-only reports are excluded. Scope and publication rules were clarified by dated amendments and applied without overwriting historical decisions.
 
-The synthesis distinguishes three eligible evidence categories: \emph{CORE}, substantive assessment of LLM-system quality or its evaluation mechanism; \emph{ADJACENT}, relevant transferable evaluation methods or quality relationships that do not meet the CORE criterion; and \emph{SECONDARY}, reviews and mappings relevant to LLM quality assessment. Only CORE studies enter the primary synthesis denominator. Adjacent and secondary evidence is analyzed separately, and experiments cited by secondary studies are not counted as independent observations.
-
-Publication eligibility requires evidence linking the study to an eligible published version and an applicable peer-review process. A DOI, repository deposit, or venue name alone is insufficient. Preprints with verified published counterparts are linked to the same study. Preprint-only reports, abstracts, editorial correspondence, theses, and dissertations are excluded from the peer-reviewed article synthesis. Under a complementary-use amendment approved on 7 December 2026, defended and approved master's dissertations and doctoral theses may inform the discussion when their institutional provenance and scientific relevance are verified. They are tracked separately from the peer-reviewed evidence categories, and results duplicated in derived articles are not counted as independent evidence. Original peer-reviewed short articles are distinguished from letters to the editor. Unresolved publication evidence is recorded as pending rather than interpreted as proof that peer review did not occur.
-
-The scope and publication rules were clarified through amendments dated 23--24 November 2026 and applied retrospectively without overwriting historical decisions. Exclusions retain a primary reason and the stage at which it was established; unresolved cases remain identifiable in the audit trail.
-
-% Sources: promptsurvey@834c2b2, protocol/codebook_v2.1.md sections 2--4,
-% PQI_ADENDO_ESCOPO_TECNICAS_2026-11-23.md,
-% PQI_ADENDO_PEER_REVIEW_2026-11-23.md,
-% PQI_ADENDO_TIPOS_EDITORIAIS_2026-11-24.md.
-
-
-\subsection{Study Selection and Flow Accounting}
+\subsection{Study Selection}
 \label{sec:selection}
-The selection procedure distinguishes bibliographic records, publication reports, and underlying studies. The historical catalogue contains 2,662 records; identity reconciliation links duplicate files and publication versions using file hashes, DOI, title, authorship, and venue evidence. Identical files support document identity, whereas study-level equivalence requires bibliographic and version evidence. The reduction in catalogue entities cannot be attributed entirely to duplicate removal before screening.
 
-Selection proceeds through title and abstract screening, retrieval and bibliographic verification, full-text scientific assessment, and adjudication. Screening retains potentially relevant or uncertain records for further assessment. At full text, publication eligibility and scientific scope are checked separately. Decisions retain their supporting evidence and primary exclusion reason, with secondary reasons recorded when applicable.
-
-The review includes 1,309 scaled first-pass scientific assessments, including 147 residual representatives; these are assessment counts rather than final inclusions. Earlier pilot and adjudication records are retained separately and reconciled at study level. Independent bibliographic checks and sampled scientific assessments are validation subsets, not additional studies. Figure~\ref{fig:selection-working} distinguishes verified working counts from unresolved selection-flow quantities. The final PRISMA diagram will use stage-specific counts of records screened, reports sought and retrieved, full-text exclusions by reason, and eligible studies after reconciliation and human ratification.
+Selection distinguishes records, reports and studies. Stage~1 screened titles and abstracts; Stage~2 verified publication status, version, period, language and scope on the full text. Each exclusion retains one primary reason and the stage at which it was established. Figure~\ref{fig:prisma} reports the two tracks separately, because their starting points differ: the historical database-level totals cannot be certified, whereas the incremental track is documented from its first occurrence.
 
 \begin{figure}[t]
 \centering
-\input{figures/selection_working}
-\caption{Working selection-accounting diagram. Counts describe documented review operations, not a finalized PRISMA flow; validation subsets are not additive.}
-\label{fig:selection-working}
-\Description{The historical catalogue contains 2662 records. Identity reconciliation yields 2529 proposed entities. There are 1309 scaled first-pass scientific assessments. Final selection counts remain pending.}
+\resizebox{\linewidth}{!}{\input{figures/prisma_flow.tex}}
+\caption{Selection flow for the historical and incremental tracks. Records without a full-text reading, unratified single-model readings and pending records are shown separately and are not exclusions. The 228,711 unscreened records of the exhaustive retrieval are outside the flow.}
+\label{fig:prisma}
+\Description{Two parallel flows. Historical: 2662 records, 144 duplicates or versions, 506 excluded at screening or audit, 218 excluded on bibliographic or documentary grounds, 337 without full-text reading, 1457 assessed at full text, 97 excluded, 445 not ratified, 33 pending, 882 retained. Incremental: 495 occurrences, 316 records screened, 21 excluded at screening, 57 closed on bibliographic grounds, 238 reports sought, 1 not retrieved, 237 assessed, 12 excluded, 225 retained. Total retained 1107: 859 CORE, 200 ADJACENT and 48 SECONDARY.}
 \end{figure}
 
-% Replace working diagram with final PRISMA 2020 flow after ratification.
-% Counts source: promptsurvey@834c2b2, PROJECT_STATE.md and
-% final_reconciliation/PRISMA_provisorio.md.
+\paragraph{Historical track.} Of the 2,662 records, 144 were duplicates or versions. At screening or audit, 506 were excluded: 79 with a recorded reviewer or validation, 287 without documented authorship and 140 by agreement between two model screeners. A further 218 were excluded on bibliographic or documentary grounds. Of the 1,457 records assessed at full text, 97 were excluded and 882 retained. Three groups remain without a final scientific disposition and outside all denominators: 337 records without a full-text reading, 445 single-model readings that were not ratified, and 33 pending records.
 
+\paragraph{Incremental track.} Of the 316 screened records, 21 were excluded at screening and 57 were closed on bibliographic grounds before retrieval. Of the 238 reports sought, one could not be retrieved; of the 237 assessed, 12 were excluded (five for insufficient publication evidence, four without substantive assessment, two with an object other than LLM quality and one out-of-scope review), and 225 were retained.
+
+\paragraph{Retained evidence.} The two tracks retain 1,107 studies: 859 CORE (711 historical, 148 incremental), 200 ADJACENT and 48 SECONDARY.
+
+\subsection{Role of Language Models and Human Deliberation}
+\label{sec:ai-assistance}
+
+Language models from two providers took part in the review: GPT-family models (OpenAI), including the Codex agent for the blind incremental assessment, and Claude (Anthropic). Model identifiers and prompts are recorded in the research archive \cite{surveyarchive2026}. The human authors defined the protocol, deliberated on criteria and on blocks of decisions, and ratified the corpus. No human read each article independently, and the human calibration of Stage~1 required by the protocol was not executed, so no sensitivity or specificity of the screening is estimated.
+
+Retained historical studies differ in reading provenance. In 113 CORE studies two model readings agreed on the class; 21 had human inclusion decisions with the class recovered or assigned by rule; 11 had concordant inclusion but a class from one model; 11 were divergences resolved by a codebook rule applied by Claude; and 8 came from earlier human-assisted adjudication. The remaining 547 historical CORE studies (block C1) were classified by a single model (GPT) and ratified as such. In the incremental track, Claude and Codex assessed the same full texts, the latter from blind packages without prior labels; their agreement was 86.9\% on scientific scope ($\kappa=0.668$) and 86.4\% on final disposition ($\kappa=0.717$) before ratification. Agreement between models describes concordance, not correctness.
 
 \subsection{Classification and Data Extraction}
 \label{sec:extraction}
-The classification scheme separates the object under assessment from the property measured and the method used to produce evidence. The evaluation object identifies an LLM or LLM-based system, an evaluator, or an external application object. Study and contribution types distinguish methodological proposals, empirical analyses, benchmarks, and applications of existing measures. These distinctions prevent the use of an LLM as an evaluation tool from being conflated with validation of the LLM itself.
 
-The six lifecycle dimensions are input and specification, context and retrieval, process, agent and trajectory, output and response, conversation and interaction, and operational and system quality. Dimensions and their properties are coded as multiple labels when supported by the reported evidence. Architectural presence alone does not justify a dimension label: for example, a retrieval-augmented generation pipeline assessed only through its answers provides output evidence, not necessarily retrieval-quality evidence. Robustness, safety and security, fairness and bias, efficiency, and multimodality are recorded as cross-cutting properties.
+Extraction applied the codebook to each CORE study: evaluated object (LLM or system, evaluator, or external object), contribution type, six dimensions with 24 predefined properties, eleven method families, integration, evidence status of integration, evaluation regime, evaluator reliability and its facets, operational measures and whether they were analyzed jointly with task quality. Architectural presence alone does not justify a dimension: a RAG pipeline assessed only through its answers provides output evidence, not retrieval evidence. Supporting passages and page locations were recorded.
 
-Assessment methods are classified independently of lifecycle dimensions, with the measurement protocol, reference, experimental conditions, and limitations recorded where available. Extraction distinguishes direct assessment of the target property, proxy evidence, and downstream outcomes. Operational measures and their joint analysis with quality are retained separately. A study may contribute multiple method or protocol groups, but repeated measurements do not constitute independent studies.
+Dimensions were coded for all 859 studies. A first extraction pass by GPT coded the remaining axes for 671 historical studies. A final extraction round, performed by Claude as a single evaluator, coded these axes for the other 188 studies and revisited 384 studies already coded: 73 with divergent integration readings, 18 without method families, 60 with an operational dimension but no recorded measure, and 309 coded as cross-stage on the basis of prompt variation. It applied a ratified rule: varying the prompt and measuring the response is not sufficient for a cross-stage classification, which requires an explicit investigation of how quality or variation at one stage relates to quality at another. A demonstrably incompatible code was corrected and the earlier code preserved; insufficient evidence did not lead to a forced classification. Codes changed in 189 studies.
 
-Three further axes distinguish the scope of assessment (integration), the conditions of assessment (regime), and the empirical evaluation of the measurement instrument (evaluator reliability). Integration is not inferred from the number of dimensions reported; the use of an evaluator does not establish its reliability, and production deployment alone does not establish integrated assessment. The taxonomy section defines these axes and their categories in detail.
+\subsection{Synthesis and Sensitivity Analyses}
+\label{sec:synthesis}
 
-Extraction records supporting passages and page locations, relevant models and system components, reported results, and limitations. Missing or ambiguous evidence is marked explicitly rather than inferred. Five appraisal items address the description of evaluation data, availability of comparison conditions or references, statistical reporting, availability of research artifacts, and discussion of limitations. These items characterize evidence quality and do not constitute automatic exclusion criteria.
+Results are study-level counts of multi-label codes. Each proportion is reported with its denominator; undetermined codes are excluded from the denominator and reported, and the absence of a code is not interpreted as absence of the property. The corpus is a census of the retained studies rather than a probability sample, so no inferential intervals are reported.
 
-% Sources: promptsurvey@3395b16, protocol/codebook_v2.1.md sections 4--9;
-% scope amendment of 23 November 2026. The taxonomy section will expand
-% the controlled vocabulary without redefining the extraction rules.
+Every proportion is reported for three populations (Table~\ref{tab:populations}). The full set of 859 is the primary corpus. The 312 studies outside block C1 exclude the single-model classifications that account for 64\% of the corpus. The 285 studies further exclude every CORE class assigned by a single model. The subsets are nested and are not independent samples: they test whether a conclusion depends on the least supported records, not whether it generalizes. Because block C1 was read only by GPT, and 188 of the 312 studies only by Claude in extraction, the comparison between populations combines composition and reader. A separate estimate of the reader effect uses blind paired readings of the same studies by GPT and Claude, obtained before adjudication (82 to 120 studies per axis). A conclusion is called \emph{robust} when its proportion varies by at most 5 percentage points across the three populations and differs by at most 10 points between paired readers.
 
-
+\begin{table}[t]
+\caption{Populations used in the synthesis and reading provenance of the extraction axes (integration, methods, reliability, operation). The populations are nested.}
+\label{tab:populations}
+\small
+\begin{tabular}{@{}p{0.12\linewidth}rp{0.38\linewidth}p{0.3\linewidth}@{}}
+\toprule
+Population & CORE & Definition & Extraction reader \\
+\midrule
+Full & 859 & All CORE studies & 671 GPT, 188 Claude \\
+Without C1 & 312 & Excludes 547 single-model classifications & 124 GPT, 188 Claude \\
+Multi-reader & 285 & Excludes every class assigned by one model & 124 GPT, 161 Claude \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Complementary Technical Evidence}
 \label{sec:technical-evidence}
-A separate systematic mapping examined publicly documented evaluation techniques in software libraries, managed evaluation services, manufacturer reports, benchmark harnesses, and methodological and validation studies. Discovery covered 1 January 2020 through 7 December 2026, with earlier foundational sources retained for provenance. The unit of analysis was the documented technique, metric, or protocol, rather than the software product or publication. Implementations and materially distinct variants were linked to their methodological origins where identifiable.
-
-Technical evidence was coded using the lifecycle-oriented taxonomy, distinguishing documented capabilities from empirical validation and recording scoring procedures, references, measurement boundaries, implementation versions, and limitations where verifiable. The mapping retained a separate denominator from the academic study selection and did not alter its PRISMA accounting.
-
-The catalogue was frozen on 8 December 2026 with 81 entries after source-level disposition, relevant reference follow-up, and two consecutive supplementary passes with no additional eligible techniques (property-based and reference-based, respectively). This stopping criterion applies to the registered search scope and retrieved results, not to the universe of existing evaluation methods. Proprietary scoring details, inaccessible sources, and unverified implementation versions remain explicit limitations. No comparative execution of the tools was undertaken. The supplementary catalogue preserves the search log, individual decisions, classification matrices, implementation relationships, and academic crosswalk.
-
-% Frozen technical evidence: promptsurvey@af40497c0abe7b8f664df413852125bd85040608,
-% technical_evidence_v1/frozen/README.md; protocol in technical_evidence_v1/PROTOCOL.md.
-
-\subsection{Independent Validation}
-\label{sec:validation}
-% TODO: describe the frozen stratified sample and directed audit separately,
-% including exposure declarations and limitations.
-
-\subsection{Agreement and Adjudication}
-\label{sec:adjudication}
-% TODO: report the preserved pre-adjudication statistics and human decisions.
-
-\subsection{Data Synthesis}
-\label{sec:synthesis}
-% TODO: specify study-level denominators, multilabel coding and compatible
-% method-level comparisons. Keep CORE, ADJACENT and SECONDARY distinct.
+A separate mapping examined documented evaluation techniques in software libraries, managed evaluation services, manufacturer reports, benchmark harnesses and methodological studies from 1 January 2020 to 7 December 2026. The unit of analysis is the technique, metric or protocol, not the product or publication. The catalogue was frozen on 8 December 2026 with 81 entries after two consecutive supplementary passes yielded no additional eligible techniques; this stopping rule applies to the registered search scope, not to all existing methods \cite{surveytechnicalcatalogue2026}. Techniques were coded with the same taxonomy, distinguishing documented capability from empirical validation. No tool was executed. Technique counts have their own denominator and are never added to study counts.

@@ -2,7 +2,7 @@
 
 Working repository for:
 
-**Towards End-to-End Quality Assessment of LLM-Based Systems: A Survey of Quality Dimensions, Evaluation Methods, and Integration**
+**From Input to Output: A Survey of Quality Assessment in LLM-Based Systems**
 
 ## Structure
 
@@ -30,6 +30,4 @@ These are working targets, not hard per-section limits. Space should move toward
 
 ## Current status
 
-A first substantive draft now exists for the Introduction, problem formulation and scope, Research Questions, Review Methodology, and the conceptual taxonomy. Skeleton sections are also in place for the six quality dimensions, evaluation methods, integration analysis, research gaps, and conclusion.
-
-Quantitative claims about the final academic corpus remain intentionally open until the peer-review audit and human calibration are complete. The historical retrieval numbers are kept separate from the final inclusion counts.
+Full manuscript for pre-submission review (branch `csur-full-manuscript-2026-12-17`). Results use the frozen corpus of 859 CORE, 200 ADJACENT and 48 SECONDARY studies and the catalogue of 81 techniques, from `dnredson/promptsurvey@1b75eb6`. See `notes/manuscript_full_revision_2026-12-17.md`. The compiled PDF is `build/main.pdf`.

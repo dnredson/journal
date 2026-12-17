@@ -1,25 +1,78 @@
-\section{Research Gaps and Directions}
+\section{RQ6: Evidence Gaps and Research Directions}
 \label{sec:gaps}
 
-RQ6 synthesizes the preceding analyses into directions for research and requirements for quality assessment. A gap may concern construct coverage, measurement validity, diagnostic attribution, reproducibility or the conditions under which evidence transfers to a deployment setting. These are different problems: an available technique can be poorly validated, a well-validated metric can have a narrow scope, and a technically feasible integration can lack empirical evidence.
+RQ6 synthesizes the preceding results. A gap may concern construct coverage, measurement validity, attribution across stages, operational relevance or reporting. Table~\ref{tab:robust} separates conclusions that hold in every sensitivity analysis from those that depend on composition or reader, and Table~\ref{tab:rq6} reports how often the three analytical concerns of this survey meet in the same study.
 
-The complementary catalogue establishes bounded observations about documented techniques (Sections~\ref{sec:technical-methods}--\ref{sec:operational-tradeoffs}). Representative academic studies illustrate mechanisms and limitations. Neither source alone establishes the prevalence of a limitation in the eligible academic corpus. The research directions below therefore distinguish demonstrated methodological concerns from corpus-wide gap claims that require the completed academic synthesis.
+\begin{table}[t]
+\caption{Conclusions and their stability across the three populations and the paired model readers (Section~\ref{sec:synthesis}). Ranges span the populations of 859, 312 and 285 CORE studies.}
+\label{tab:robust}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.5\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}@{}}
+\toprule
+RQ & Conclusion & Range (\%) & Stability \\
+\midrule
+RQ1 & Output quality is the dominant assessment target & 85.6--93.4 & Robust \\
+RQ1 & Context and operational quality are minority targets & 14.4--15.4\newline 15.4--20.0 & Robust \\
+RQ2 & Human evaluation is used in nearly half of the studies & 43.3--46.8 & Robust \\
+RQ2 & Trace-aware, learned, adversarial and multi-judge methods are rare & $\leq$7.4 & Robust \\
+RQ3 & Lifecycle-integrated assessment is rare & 3.5--7.1 & Robust \\
+RQ3 & About one third relate stages with empirical evidence & 34.0--37.5 & Composition and reader \\
+RQ4 & Empirical reliability evidence relies mostly on human agreement & 76.9--77.8 & Robust \\
+RQ4 & Calibration and judge robustness are rarely examined & 0.8--5.8 & Robust \\
+RQ5 & Operational measures are a minority & 15.1--19.9 & Robust \\
+RQ5 & Assessment beyond the offline regime is rare & 1.0--2.3 & Robust \\
+RQ6 & Stage relations, evaluator reliability and operation rarely meet & 1.0--3.4 & Robust \\
+\midrule
+RQ1 & Share of input-specification assessment & 44.9--58.7 & Composition and reader \\
+RQ2 & Share of LLM judges and of deterministic methods & 20.7--31.2\newline 46.1--49.0 & Reader \\
+RQ4 & Share of studies with empirical reliability evidence & 37.5--47.6 & Composition \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\subsection{Evidence Gaps and Research Directions}
+\begin{table}[t]
+\caption{RQ6: concerns that meet in the same study. Denominators exclude studies with undetermined evaluator reliability (841, 294 and 271).}
+\label{tab:rq6}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Combination & 859 & 312 & 285 \\
+\midrule
+Relational assessment and empirical evaluator reliability & 162 (19.3) & 44 (15.0) & 43 (15.9) \\
+Relational assessment and operational measure & 97 (11.5) & 18 (6.1) & 17 (6.3) \\
+All three & 29 (3.4) & 3 (1.0) & 3 (1.1) \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\paragraph{Attribution and integration.}
-Prompt perturbation and RAG diagnosis demonstrate explicit cross-stage evidence \cite{sclar2024formatting,chatterjee2024posix,es2024ragas,ru2024ragchecker}. Nevertheless, four of seven multidimensional techniques in the technical catalogue are classified as isolated. Future work should distinguish co-reporting, association, intervention and causal attribution. Trace-aware agent evaluation \cite{ma2024agentboard,zhuge2025agentjudge} supports diagnosis, but intermediate observations must be connected to outcomes before attributing failures.
+\subsection{Gaps Supported by the Evidence}
 
-\paragraph{Measurement validity and comparability.}
-Judge validation is an established research topic \cite{liu2023geval,zheng2023mtbench}, yet only 11 of the 81 documented techniques carry empirical evaluator-reliability evidence in the bounded technical mapping. This does not establish that the others are unreliable. Comparisons between RAG evaluators illustrate the need to harmonize constructs before interpreting disagreement \cite{cho2026graphene,neloy2026metarag}. Research should examine calibration, reference quality, repeated judgments and transfer across domains.
+\paragraph{Joint consideration of stages, instruments and operation.} Studies relating stages, examining evaluator reliability and measuring operational properties are rare in every population (1.0--3.4\%). Each concern appears separately in a substantial share of studies, but they seldom meet. A claim about end-to-end quality typically relies on a relationship between stages measured by an instrument of unexamined reliability, or on an instrument examined for a single stage without operational conditions.
 
-\paragraph{Deployment constraints.}
-Serving studies already analyze resource and performance trade-offs \cite{kwon2023vllm,zhong2024distserve}. The remaining question is how explicitly these are related to semantic or task-level quality. Joint operational assessment and lifecycle integration must remain distinct, as discussed in Section~\ref{sec:operational-tradeoffs}.
+\paragraph{Assessment beyond the offline regime.} Almost all studies assess systems on previously assembled tasks or data. Online, continuous-monitoring and production assessment is reported by 1.0--2.3\% of studies, so evidence on how quality behaves under real workloads, user populations and drift is scarce.
+
+\paragraph{Evaluator validation beyond agreement.} Where evaluator reliability is examined, it rests mostly on agreement with human judgments. Calibration, bias, robustness and stability over time are examined in few studies, and agreement does not establish validity when evaluators share errors.
+
+\paragraph{Coverage of stages.} Context, conversation and operational quality receive far less attention than the output. Relationships that involve retrieval are comparatively frequent among relational studies, whereas process and conversation relationships are less so.
+
+\paragraph{Reporting.} A subset of 119--123 studies appraised by one model reader indicates that statistical reporting is complete in 29.4\% and absent in another 29.4\%, and that code, prompts or data are fully available in 28.5\%. Because this appraisal covers a subset and a single reader, it indicates rather than establishes a reporting gap.
+
+\paragraph{Not supported as findings.} The data do not support stating that studies rarely relate stages, because about one third of the better-supported subsets do so empirically; that LLM judges are rarely validated, because the estimate depends strongly on the reader; or that operational quality is generally evaluated separately from task quality, because most studies with operational measures analyze them jointly.
+
+\subsection{Research Directions}
+
+\begin{description}
+\item[Attribution across stages.] Design experiments that measure stage-level quality and test how errors propagate, distinguishing co-reporting, association, intervention and causal attribution. Retrieval--generation studies provide templates \cite{salemi2024evaluating,ru2024ragchecker}; process and conversation stages need comparable designs \cite{lin2025codereview,kwan2024mteval}.
+\item[Validated instruments.] Report inter-annotator agreement, judge--human agreement, calibration, consistency and robustness separately, and quantify the effect of evaluator error on study conclusions \cite{lee2026report,wiese2026humanancho}.
+\item[Operational quality in deployment.] Measure quality, latency, cost, energy and availability in the same experiment under declared workloads, and extend assessment to online and production regimes \cite{ma2025systemawar,sun2025demystifying}.
+\item[Uncertainty of evaluation.] Treat prompt sampling, judge stochasticity and repetition as sources of variance with explicit tolerance \cite{lior2025reliableev}.
+\end{description}
 
 \subsection{Requirements for Quality-Assessment Methods}
 \label{sec:assessment-requirements}
 
-The preceding discussion motivates a set of design requirements for quality-assessment methods. These requirements synthesize lessons from the representative literature rather than specify a new metric, algorithm or executable framework. Their relevance depends on the intended evaluation claim: a component-specific measurement need not cover an entire application lifecycle, whereas a claim about system-wide quality requires a correspondingly broader justification.
+The gaps motivate a set of design requirements for quality-assessment methods. These requirements synthesize the evidence rather than specify a new metric, algorithm or executable framework. Their relevance depends on the intended evaluation claim: a component-specific measurement need not cover an entire application lifecycle, whereas a claim about system-wide quality requires a correspondingly broader justification.
 
 \begin{description}
 \item[Construct validity.] Define the evaluation object, the intended quality property and the measurement boundary. Demonstrate that the measurement captures the intended construct rather than an unrelated proxy, and state any limits on interpretation.
@@ -39,14 +92,8 @@ The preceding discussion motivates a set of design requirements for quality-asse
 \item[Uncertainty and generalizability.] Report relevant variability, limitations and conditions under which the conclusions may not transfer. Evaluate sensitivity to changes in tasks, models, evaluators or environments when making broader claims.
 \end{description}
 
-These requirements build on distinctions illustrated by multidimensional evaluation \cite{liang2023helm}, retrieval and generation assessment \cite{es2024ragas,ru2024ragchecker}, judge validation \cite{liu2023geval,zheng2023mtbench}, process assessment \cite{ma2024agentboard}, and constrained serving evaluation \cite{zhong2024distserve}. They are intended to guide the selection, interpretation and future development of evaluation methods. Their corpus-wide evidentiary support and relative emphasis will be established through the final synthesis of RQ1--RQ6. No composite score, universal weighting scheme or empirically validated new assessment procedure is claimed.
+These requirements build on distinctions illustrated by multidimensional evaluation \cite{liang2023helm}, retrieval and generation assessment \cite{es2024ragas,ru2024ragchecker}, judge validation \cite{liu2023geval,zheng2023mtbench}, process assessment \cite{ma2024agentboard}, and constrained serving evaluation \cite{zhong2024distserve}. They are intended to guide the selection, interpretation and future development of evaluation methods. Each is motivated by a gap documented in this section. No composite score, universal weighting scheme or empirically validated new assessment procedure is claimed.
 
 \subsection{Research Agenda}
 
-The final study-level synthesis will connect each proposed direction to the relevant RQ evidence, retaining contrary findings and distinguishing documentary limitations from scientific gaps. The detailed candidate-gap mapping is preserved in the supplementary material.
-
-The requirements in Section~\ref{sec:assessment-requirements} are not an ordinal quality scale, a mandatory checklist for every specialized metric, or a new evaluation framework. They summarize considerations whose relevance depends on the intended claim. Further work may operationalize and experimentally validate these requirements in particular application settings, but that development is outside the scope of this survey.
-
-% Final synthesis gate: replace conditional prevalence statements only when the
-% academic denominators and study-level evidence are ratified. Link final RQ6
-% claims to specific extraction results; retain contrary evidence.
+The requirements are not an ordinal scale, a mandatory checklist or a new framework; their relevance depends on the intended claim. A research agenda follows from the gaps: integrated designs that combine stage attribution with validated instruments and operational constraints; benchmarks that expose intermediate observations for retrieval, process and conversation; longitudinal and production studies; and reporting standards that make denominators, measurement boundaries and evaluator configuration explicit. Operationalizing and experimentally validating these requirements in specific application settings is outside the scope of this survey.

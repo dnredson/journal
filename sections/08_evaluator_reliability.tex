@@ -1,7 +1,46 @@
-\section{Reliability and Validity of Evaluation Instruments}
+\section{RQ4: Reliability of Evaluation Instruments}
 \label{sec:evaluator-reliability}
 
-RQ4 concerns the quality of the measurement instrument, independently of the lifecycle property being measured. An evaluator can be inexpensive, repeatable and easy to deploy while systematically misrepresenting the intended construct. Conversely, a measurement that is appropriate for a particular task may become unstable under a different prompt, reference set or application domain. We distinguish evidence about the evaluated system from evidence about the evaluator itself.
+RQ4 concerns the measurement instrument rather than the evaluated system. An evaluator can be inexpensive and repeatable while systematically misrepresenting the intended construct, and evidence for one prompt, reference set or domain need not transfer to another. The codebook records whether a study leaves the reliability of its evaluator unassessed, discusses it, or evaluates it empirically, and which facets it examines.
+
+\subsection{Study-Level Evidence}
+
+Table~\ref{tab:rq4} reports the results. Reliability could not be determined for 18 studies in the full corpus (14 in the multi-reader subset), which are excluded from the denominators.
+
+\begin{table}[t]
+\caption{RQ4: evaluator reliability. Upper block: share of studies with determinate codes (denominators 841, 294 and 271). Middle block: facets among empirically evaluated studies with a recorded facet (270, 126, 121); facets overlap. Lower block: empirical evaluation within groups.}
+\label{tab:rq4}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+& 859 & 312 & 285 \\
+\midrule
+Not assessed & 508 (60.4) & 154 (52.4) & 137 (50.6) \\
+Discussed only & 18 (2.1) & 6 (2.0) & 5 (1.8) \\
+Empirically evaluated & 315 (37.5) & 134 (45.6) & 129 (47.6) \\
+\midrule
+Human agreement & 209 (77.4) & 98 (77.8) & 93 (76.9) \\
+Consistency & 31 (11.5) & 16 (12.7) & 16 (13.2) \\
+Bias & 23 (8.5) & 14 (11.1) & 14 (11.6) \\
+Judge robustness & 13 (4.8) & 7 (5.6) & 7 (5.8) \\
+Calibration & 9 (3.3) & 1 (0.8) & 1 (0.8) \\
+Other & 13 (4.8) & 13 (10.3) & 13 (10.7) \\
+\midrule
+Studies using an LLM judge & 125/177 (70.6) & 76/86 (88.4) & 75/84 (89.3) \\
+Studies not using an LLM judge & 190/664 (28.6) & 58/208 (27.9) & 54/187 (28.9) \\
+Studies whose object is an evaluator & 140/159 (88.1) & 33/37 (89.2) & 33/37 (89.2) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Supported results.} When reliability is examined empirically, agreement with human judgments is the dominant facet, at 76.9--77.8\% in every population; calibration (0.8--3.3\%), judge robustness (4.8--5.8\%) and bias (8.5--11.6\%) are examined far less often. Studies whose object is the evaluator itself almost always evaluate it empirically (88.1--89.2\%), whereas studies that do not use an LLM judge rarely examine the reliability of their instruments (27.9--28.9\%).
+
+\paragraph{Composition- and reader-dependent results.} The overall share of empirical evaluation varies from 37.5\% to 47.6\% across populations, although paired readers of the same 85 studies differ by only 2.3 points (35.3\% versus 37.6\%). Among studies that use an LLM judge to assess an LLM or system, the share with empirical reliability evidence is 58.8\% in the full corpus and 86.9\% without C1, and it differs sharply between extraction readers: 9 of 46 such studies in the GPT first pass and 51 of 56 in the Claude round. How often LLM judges are validated when used as instruments therefore cannot be determined reliably from this corpus.
+
+\paragraph{How reliability is examined.} Corpus studies illustrate the facets. LLMBar measures evaluator accuracy against expert-curated preferences and compares prompting strategies for the evaluator \cite{zeng2024evaluating}. Other studies test position, verbosity and self-enhancement biases \cite{zheng2023mtbench}, hedging and style bias between equally correct answers \cite{datta2026confidence}, universal adversarial phrases transferred to judges \cite{raina2024is}, self-inconsistency across runs \cite{haldar2025rating} and non-transitivity in pairwise comparison \cite{xu2025investigat}. Design choices such as criteria, references, decoding and chain-of-thought change correlation with humans and inter-run agreement \cite{yamauchi2026an}. Few studies go beyond agreement: one corrects aggregate estimates for the judge's sensitivity and specificity \cite{lee2026report}, and another follows a judge's calibration and drift over several weeks against human anchors \cite{wiese2026humanancho}.
+
+\paragraph{Limitation.} The human-agreement facet includes agreement among human annotators as well as agreement between a model judge and humans, so it does not always indicate validation of the automated instrument. Facets were recorded for 270 of the 315 empirically evaluated studies.
 
 \subsection{Agreement, Consistency and Construct Validity}
 
@@ -15,61 +54,6 @@ Agreement between a model and human preferences is not necessarily agreement wit
 
 G-Eval illustrates the use of human annotations to evaluate an LLM-based scoring procedure \cite{liu2023geval}; MT-bench examines model judgments and their alignment with human preferences \cite{zheng2023mtbench}. These studies support the distinction between evaluator use and evaluator validation, but their findings remain conditional on the tasks, models and protocols examined. They do not establish the validity of every implementation derived from the same method.
 
-\subsection{Calibration, Bias and Robustness}
+\subsection{Technique-Level Evidence}
 
-Calibration concerns whether expressed confidence corresponds to observed correctness or another explicitly defined event. For confidence values interpreted as probabilities of correctness, one common binned estimator is
-\begin{equation}
-\mathrm{ECE}=\sum_{b=1}^{B}\frac{|S_b|}{N}
-\left|\operatorname{acc}(S_b)-\operatorname{conf}(S_b)\right|,
-\end{equation}
-where $S_b$ is the set of observations in bin $b$, $N$ is the total number of observations, and the accuracy and mean confidence are computed within each nonempty bin. The result depends on the binning scheme, sample size and reference labels. An arbitrary rubric score should not be interpreted as a probability of correctness without additional justification. Calibration assessment in HELM illustrates this distinction between performance and the interpretation of confidence \cite{liang2023helm}.
-
-For comparative judges, position, verbosity and self-enhancement biases can affect preferences \cite{zheng2023mtbench}. Repeated evaluation of the same items assesses stochastic consistency; reversing answer order tests sensitivity to presentation; and controlled rubric or prompt variations investigate stability under changes intended to preserve the evaluation criterion. Such experiments should preserve the identity of the evaluated item and distinguish changes to the intended construct from changes that are irrelevant to it.
-
-The trustworthy-verdict-rate study explicitly examines correctness, repeated judgments and answer-order instability \cite{kumar-etal-2026-verdicts}. It illustrates why a judge audit may require multiple measurements rather than a single agreement score. A high consistency rate alone cannot distinguish a reliably correct judge from one that repeatedly makes the same error.
-
-\subsection{Reference Quality and Dependence Between Evaluators}
-
-Human reference judgments are valuable when the intended property requires contextual or domain-specific assessment, but their validity depends on expertise, task instructions, annotation coverage and disagreement resolution. Where an executable or independently verifiable reference exists, it can provide complementary evidence. A reference itself may be incomplete or noisy; treating it as error-free requires justification.
-
-ARES illustrates a different use of human labels: a calibration sample supports prediction-powered estimates of RAG evaluation quantities \cite{saadfalcon2024ares}. This is distinct from reporting agreement on individual examples, and the statistical assumptions and target population delimit the resulting estimates. Comparative studies of RAG evaluators further illustrate that nominally similar instruments need not produce equivalent judgments \cite{cho2026graphene,neloy2026metarag}.
-
-Multi-judge protocols introduce additional dependence concerns. Voting or averaging cannot be assumed to reduce error when evaluators share systematic biases. If $J$ numerical measurements have common variance $\sigma^2$ and common pairwise correlation $\rho$, the variance of their arithmetic mean is
-\begin{equation}
-\operatorname{Var}(\bar{q})=
-\frac{\sigma^2}{J}\left[1+(J-1)\rho\right].
-\end{equation}
-This illustrative identity assumes equal variances and equicorrelation; it is not a model fitted to the surveyed judges. It explains why increasing the number of correlated measurements may yield much less variance reduction than independence would suggest. Moreover, variance reduction does not establish reduced systematic bias or improved construct validity.
-
-\subsection{Evidence in the Complementary Technical Catalogue}
-
-The frozen technical mapping contains 11 of 81 techniques classified as having empirical evaluator-reliability evidence; the remaining 70 carry the recorded classification \texttt{NOT\_ASSESSED} \cite{surveytechnicalcatalogue2026}. Among the 28 techniques assigned to the LLM-judge family, seven carry the empirical reliability classification. These counts describe evidence recorded for the bounded catalogue, not an experimentally measured rate of reliable or unreliable evaluators.
-
-\begin{table}[t]
-\caption{Empirical evaluator-reliability facets recorded in the frozen technical catalogue. The denominator is the 11 technique identifiers with empirical reliability evidence. Facets may overlap.}
-\label{tab:technical-reliability-facets}
-\small
-\begin{tabular}{@{}p{0.76\linewidth}r@{}}
-\toprule
-Recorded facet & Techniques \\
-\midrule
-Human agreement & 8 \\
-Bias & 2 \\
-Consistency & 1 \\
-Calibration & 0 \\
-Judge robustness & 0 \\
-Other: correctness discrimination & 1 \\
-Other: comparative faithfulness evaluation & 1 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Table~\ref{tab:technical-reliability-facets} reports the existing facet assignments without reclassifying the techniques. In particular, a zero in the calibration facet does not mean the catalogue contains no calibration metric: HELM confidence calibration (T066) is a documented measurement of model confidence and correctness, distinct from empirical validation of the measurement instrument itself. The ARES calibration sample (T047) is recorded under human agreement in the frozen classification. These examples illustrate the importance of preserving the object and scope of a reliability claim.
-
-The recorded evidence also varies in provenance. Original author experiments, comparisons against human judgments and related independent evaluator audits are not interchangeable. Evidence for one model, dataset or prompt configuration does not automatically transfer to a software implementation using a different scorer or release. The technical catalogue is not an independent performance benchmark of its constituent evaluators.
-
-\subsection{Implications for Reliable Quality Assessment}
-
-
-
-These validation considerations support the measurement-transparency and evaluator-validation requirements discussed in Section~\ref{sec:assessment-requirements}. These questions apply to human, learned, reference-based and execution-based instruments as well as LLM judges. The required depth of validation depends on the claim, risk and intended use of the assessment. The final academic synthesis will characterize evaluator-reliability evidence at the study level, separately from the complementary technical counts and separately from agreement among reviewers conducting this survey.
+In the technical catalogue, 11 of 81 techniques carry empirical evaluator-reliability evidence, including 7 of the 28 assigned to the LLM-judge family \cite{surveytechnicalcatalogue2026}. The recorded facets are human agreement (8), bias (2), consistency (1) and other (2); no technique records calibration or judge robustness as an empirical facet, although the catalogue documents a calibration metric for model confidence (HELM, T066) that concerns the evaluated model rather than the instrument. The trustworthy-verdict-rate proposal (T078) illustrates a judge audit that combines correctness, repeated judgments and answer-order instability \cite{kumar-etal-2026-verdicts}; a high consistency rate alone cannot distinguish a reliably correct judge from one that repeats the same error. These counts describe documented evidence, not measured reliability of the tools.

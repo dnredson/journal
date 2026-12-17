@@ -1,79 +1,60 @@
-\section{Operational Quality and Evaluation Trade-offs}
+\section{RQ5: Operational Properties and Evaluation Regime}
 \label{sec:operational-tradeoffs}
 
-RQ5 examines whether the assessment of LLM-based systems accounts for the conditions under which their behavior is delivered. Section~\ref{sec:operational-quality} summarizes representative serving and resource-management studies. Here, we examine the measurement boundaries and experimental designs needed to interpret their results alongside semantic and task-level quality.
+RQ5 asks whether assessment accounts for the conditions under which quality is delivered. The codebook records operational measures of the evaluated system, whether they are analyzed jointly with task quality, and the evaluation regime. Operational measures of the evaluation procedure itself, such as the cost of running a judge, are not counted; measures of generated artifacts or of training are recorded but flagged.
 
-\subsection{Measurement Boundaries and Service Objectives}
-
-Operational evaluation may concern a model invocation, an accelerator, a serving endpoint, an entire application request or a prolonged interaction. These boundaries determine which overheads and failures are observable. For example, model generation latency excludes retrieval and external tool execution unless these are included in the measurement interval. Token throughput does not measure completed user tasks, and the monetary cost of a model call need not include the cost of retries, retrieval services or evaluation.
-
-For a fixed observation interval of duration $T$, let $\mathcal{R}$ denote the set of requests submitted during a specified observation window, and let $I_i$ indicate whether request $i$ completes and satisfies the registered service objectives. A useful illustrative distinction is
-\begin{equation}
-A_{\mathrm{SLO}}=\frac{\sum_{i\in\mathcal{R}} I_i}{|\mathcal{R}|},
-\qquad
-G_{\mathrm{SLO}}=\frac{\sum_{i\in\mathcal{R}} I_i}{T}.
-\end{equation}
-The former measures attainment for the defined request cohort, whereas the latter measures its compliant completion rate. The cohort, completion cutoff, warm-up and treatment of failures and timeouts must be specified. Neither expression is identical to the maximum sustainable offered load satisfying a required attainment level, as studied in DistServe \cite{zhong2024distserve}. These definitions are explanatory examples, not a new assessment method.
-
-Service objectives can concern first-token latency, generation latency, deadline compliance or other application-specific properties. They should not be silently interpreted as semantic correctness criteria. Moreover, service-level attainment during a benchmark is not equivalent to service availability over a deployment interval.
-
-\subsection{Energy, Cost and Useful Work}
-
-Resource measurements require both a measurement boundary and a denominator. GPU energy, host energy and facility-level energy are different quantities. For power $P(t)$ measured at a specified boundary, energy over an interval is
-\begin{equation}
-E=\int_{t_0}^{t_1} P(t)\,dt.
-\end{equation}
-The corresponding estimate from discrete telemetry depends on the sampling procedure and treatment of idle power. Analytical estimates, such as the documented EcoLogits methodology, instead depend on fitted coefficients and infrastructure assumptions \cite{techEcoLogits2026}. A modeled estimate should not be presented as a directly metered observation.
-
-The denominator further determines the interpretation. Energy per generated token characterizes a different quantity from energy per completed request or correct answer. The frozen catalogue includes a benchmark-level energy-per-correct-answer measure (T071), documented in a preprint \cite{techEnergyCorrect2026}:
-\begin{equation}
-E_{\mathrm{correct}}=\frac{E_{\mathrm{benchmark}}}{N_{\mathrm{correct}}},
-\end{equation}
-where energy and correctness refer to the same benchmark run and configuration. This ratio includes energy spent on unsuccessful cases in the numerator and is undefined when no answer is correct. Its interpretation requires a correctness count rather than an arbitrary macro-averaged score. It does not independently establish which application stage consumed energy or produced an error.
-
-Cost accounting has analogous boundaries. Token-based API charges may be calculated from input and output token volumes and their respective prices, but application-level cost may also include tool calls, infrastructure, retries and evaluator calls. Prices, measurement periods and billing units must be retained when comparing configurations. Resource savings cannot be assumed to preserve task quality without appropriate evidence.
-
-\subsection{Joint Analysis Rather Than Co-reporting}
-
-The review distinguishes operational measurements reported independently from analyses that explicitly relate them to semantic or task quality. Three designs are useful for interpreting the evidence.
-
-\begin{description}
-\item[Operational-only analysis.] The study compares serving capacity, resource consumption or related service properties without establishing the behavior of a semantic or task-level quality measure.
-\item[Independent co-reporting.] The study reports both operational and task-level quality measures, but does not analyze their relationship.
-\item[Joint analysis.] The study evaluates a trade-off, constrained comparison or other explicit relationship between operational and task-level quality.
-\end{description}
-
-These are explanatory descriptions of the existing distinction in the review codebook, not additional coding categories. Joint operational analysis addresses RQ5, but does not automatically satisfy the lifecycle-integrated definition in RQ3, which also requires explicit relationships across application stages.
-
-For example, consider configurations evaluated on a common task distribution under a latency budget. The comparison may seek higher task quality among configurations that meet the budget, or examine the nondominated alternatives in a quality--cost plane. A configuration dominates another only when it is no worse on all selected objectives and strictly better on at least one, under comparable measurement conditions. This does not require converting all properties to a weighted scalar.
-
-A hypothetical quality--latency frontier illustrating this distinction is retained in the supplementary material.
-
-A defensible comparison also needs to account for workload variation. Prompt lengths, output lengths, concurrency, model configuration, hardware, cache state and request scheduling can influence the operational measurements. The task-quality reference, evaluator configuration and task distribution must be comparable across the alternatives. Otherwise, a measured trade-off may reflect a change of workload or assessment procedure rather than a change of system configuration.
-
-\subsection{Operational Evidence in the Technical Catalogue}
-
-Of the 81 techniques in the frozen complementary catalogue, 12 carry the operational/system dimension. Table~\ref{tab:technical-operational} reports their predefined operational property assignments. All 12 belong to the deterministic/execution family in the registered classification. One also carries an output-correctness assignment (T071). The recorded regimes are offline for eight, production for one, and undetermined for three. These are documented applicability and evidence classifications, not observations from a comparative deployment experiment.
+\subsection{Study-Level Evidence}
 
 \begin{table}[t]
-\caption{Operational property assignments in the frozen technical catalogue ($N=12$ operational techniques). The source catalogue is bounded; zero does not imply absence of a technique in the wider literature.}
-\label{tab:technical-operational}
+\caption{RQ5: operational measures, joint analysis and regime. Measures and regimes are multi-label. Regime denominators exclude one undetermined study (858 in the full corpus).}
+\label{tab:rq5}
 \small
-\begin{tabular}{@{}p{0.32\linewidth}rp{0.48\linewidth}@{}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
 \toprule
-Property & Count & Illustrative measurement \\
+& 859 & 312 & 285 \\
 \midrule
-Latency / throughput & 6 & First-token latency, token rate, constrained goodput \\
-Cost / tokens & 1 & Threshold assertion on reported cost \\
-Energy / resources & 5 & Modeled energy, hardware telemetry, energy per correct answer \\
-Availability / reliability & 0 & No assigned technique in this snapshot \\
+Operational dimension coded & 172 (20.0) & 53 (17.0) & 44 (15.4) \\
+Any operational measure & 171 (19.9) & 51 (16.3) & 43 (15.1) \\
+\quad of the evaluated system (excl.\ generated code, training) & 163 (19.0) & 50 (16.0) & 42 (14.7) \\
+Joint analysis with task quality & 116 (13.5) & 31 (9.9) & 28 (9.8) \\
 \midrule
-Total & 12 & Distinct operational technique identifiers \\
+Latency & 124 (14.4) & 38 (12.2) & 33 (11.6) \\
+Monetary cost & 49 (5.7) & 11 (3.5) & 9 (3.2) \\
+Tokens & 44 (5.1) & 14 (4.5) & 11 (3.9) \\
+Memory & 28 (3.3) & 7 (2.2) & 5 (1.8) \\
+Energy & 22 (2.6) & 8 (2.6) & 8 (2.8) \\
+Throughput & 15 (1.7) & 3 (1.0) & 3 (1.1) \\
+Observability & 6 (0.7) & 0 (0.0) & 0 (0.0) \\
+Availability & 1 (0.1) & 0 (0.0) & 0 (0.0) \\
+\midrule
+Offline regime & 843 (98.3) & 309 (99.0) & 282 (98.9) \\
+Any online, monitoring or production regime & 20 (2.3) & 3 (1.0) & 3 (1.1) \\
+\quad production & 6 (0.7) & 1 (0.3) & 1 (0.4) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The mapping documents substantial variation even within a single operational property. For instance, the request-level latency and token-rate definitions discussed in Section~\ref{sec:technical-methods} differ in instrumentation and aggregation. The energy entries include fitted models, telemetry-based measurements and correctness-conditioned summaries. Their values cannot be compared directly without harmonizing boundaries, workloads and denominators.
+\paragraph{Supported results.} Operational measures appear in 15.1--19.9\% of studies, and paired readers of the same 119 studies differ by 9.3 points (9.2\% versus 18.5\%). Latency is the most frequent measure; cost, tokens, memory and energy each appear in less than 6\% of studies, and availability and observability are almost absent. Evaluation is almost entirely offline: only 1.0--2.3\% of studies include online, continuous-monitoring or production assessment, and six studies in the full corpus assess production deployments.
 
-\paragraph{Implications for RQ5.}
-Operational assessment is already a substantial area of systems research, as illustrated by the representative studies in Section~\ref{sec:operational-quality}. The technical catalogue complements that evidence by documenting concrete measurement procedures. Neither the small technique-level counts nor the selected serving studies establish the prevalence of joint semantic--operational assessment across the academic literature. The final study-level synthesis must report operational properties, regimes and the existing joint-quality indicator separately. These results will inform the operational-relevance and measurement-transparency requirements in Section~\ref{sec:assessment-requirements}.
+\paragraph{Joint analysis.} Most studies that measure an operational property relate it to task quality: 111 of 171 in the full corpus (64.9\%), 31 of 51 without C1 (60.8\%) and 28 of 43 in the multi-reader subset (65.1\%). Five further studies in C1 are coded as joint analyses although their operational measure lies outside the controlled vocabulary. Operational assessment is therefore uncommon, but when present it is usually analyzed together with quality rather than reported separately. Joint operational analysis does not by itself satisfy the lifecycle-integrated criterion of RQ3, which also requires relationships between stages.
+
+\paragraph{Consistency of the indicators.} The operational dimension and the presence of a measure largely coincide but are not identical: in the full corpus, 155 studies have both, 17 have the dimension without a measure in the controlled vocabulary, and 16 have a measure without the dimension. The final extraction round recovered measures that the first pass had not coded, raising the number of studies reporting energy or carbon from 3 to 22; two of these measure the energy of generated code rather than of the evaluated system.
+
+\paragraph{How operational quality is assessed.} Corpus studies benchmark inference energy, latency and throughput across model sizes, hardware, batching and quantization \cite{samsi2023from,argerich2024measuring,fernandez2025energy}, relate energy to task difficulty and output length \cite{poddar2025energy}, and report energy and emissions by environment alongside task performance \cite{alzuraiqi2025evaluation}. Joint analyses rank systems by utility, latency, cost and energy in a multi-objective comparison \cite{ma2025systemawar}, report cost, emissions and time with end-to-end software development success \cite{liu2026e2edev}, compare accuracy and cost of low-cost models in screening tasks \cite{akinseloyin2026large}, or manipulate response latency in a user study and measure perceived quality \cite{tan2026the}. The last case illustrates that perceived quality is a distinct construct from objective accuracy.
+
+\subsection{Measurement Boundaries}
+
+Operational evaluation may concern a model invocation, an accelerator, a serving endpoint, an application request or a prolonged interaction, and the boundary determines which overheads and failures are observed. Model latency excludes retrieval and tool execution unless they lie within the measured interval; token throughput does not measure completed tasks; and the cost of a model call need not include retries, retrieval or evaluation. Service-level attainment during a benchmark is not availability over a deployment interval, and serving studies evaluate feasible load under joint latency objectives rather than single-request rates \cite{zhong2024distserve}.
+
+The denominator also determines interpretation. Energy per generated token, per completed request and per correct answer are different quantities. A benchmark-level energy-per-correct-answer measure (T071) is
+\begin{equation}
+E_{\mathrm{correct}}=\frac{E_{\mathrm{benchmark}}}{N_{\mathrm{correct}}},
+\end{equation}
+where energy and correctness refer to the same run \cite{techEnergyCorrect2026}. The ratio includes energy spent on failed cases, is undefined when no answer is correct and does not identify which stage consumed energy or produced an error. Modeled energy estimates depend on fitted infrastructure assumptions and should not be presented as metered observations \cite{techEcoLogits2026}.
+
+A joint analysis relates an operational and a task-quality measure explicitly, for example by comparing configurations under a latency budget or by identifying nondominated alternatives in a quality--cost plane; independent co-reporting does not. Such comparisons require comparable workloads, prompt and output lengths, concurrency, hardware, cache state and evaluator configuration. Otherwise, a measured trade-off may reflect a change of workload or assessment procedure rather than of the system.
+
+\subsection{Technique-Level Evidence}
+
+Twelve of the 81 techniques carry the operational dimension: six for latency or throughput, five for energy or resources and one for cost; none addresses availability \cite{surveytechnicalcatalogue2026}. All twelve are deterministic measurement procedures, and one (T071) also assesses output correctness. Their regimes are offline (8), production (1) and undetermined (3). Values from different techniques cannot be compared without harmonizing boundaries, workloads and denominators.

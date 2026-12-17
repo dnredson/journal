@@ -1,49 +1,43 @@
-\section{Evidence Synthesis by Quality Dimension}
+\section{RQ1: Evaluated Quality Dimensions}
 \label{sec:dimensions}
 
-The following representative studies illustrate how the six dimensions are operationalized. They are not a frequency estimate of the final eligible corpus. Detailed study comparisons are retained in the supplementary evidence tables; the final study-level distributions will be incorporated after academic reconciliation.
+Dimensions were coded for all 859 CORE studies. Figure~\ref{fig:dimensions} and Table~\ref{tab:rq1} report their distribution in the three populations, and Table~\ref{tab:rq1} adds the paired readings of the same studies by the two model readers.
 
-\subsection{Input and Specification Quality}
-\label{sec:input-quality}
+\begin{figure}[t]
+\centering
+\input{figures/dimensions_populations.tex}
+\caption{Quality dimensions assessed by CORE studies in the three populations. Labels are multi-label; percentages are not additive.}
+\label{fig:dimensions}
+\Description{Horizontal grouped bars. Output is assessed by 93.4, 86.5 and 85.6 percent of studies in the full, without-C1 and multi-reader populations; input by 58.7, 44.9 and 44.9; process by 26.0, 23.7 and 23.2; operational by 20.0, 17.0 and 15.4; context by 14.9, 15.4 and 14.4; conversation by 10.1, 14.7 and 15.8.}
+\end{figure}
 
-Input assessment distinguishes intrinsic specification properties from the effect of input changes on downstream behavior. Sclar et al.~\cite{sclar2024formatting} report substantial accuracy variation across meaning-preserving prompt formats, introducing FormatSpread to characterize this sensitivity. POSIX measures relative changes in response log-likelihood rather than task-accuracy spread \cite{chatterjee2024posix}, while Liu and Chu connect prompt perturbations to hidden states and token probabilities \cite{liu2026promptsensitivity}. These approaches examine different signals of input stability, not a universal measure of prompt clarity.
+\begin{table}[t]
+\caption{RQ1: studies assessing each dimension. Paired: the same 115 studies read blindly by GPT and by Claude before adjudication. Robustness follows Section~\ref{sec:synthesis}.}
+\label{tab:rq1}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrl@{}}
+\toprule
+& \multicolumn{3}{c}{Studies (\%)} & \multicolumn{2}{c}{Paired (\%)} & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Dimension & 859 & 312 & 285 & GPT & Claude & Stability \\
+\midrule
+Output and response & 802 (93.4) & 270 (86.5) & 244 (85.6) & 99.1 & 95.7 & Dominant in all analyses \\
+Input and specification & 504 (58.7) & 140 (44.9) & 128 (44.9) & 71.3 & 30.4 & Composition and reader \\
+Process and agent & 223 (26.0) & 74 (23.7) & 66 (23.2) & 26.1 & 15.7 & Reader \\
+Operational and system & 172 (20.0) & 53 (17.0) & 44 (15.4) & 17.4 & 13.0 & Robust \\
+Context and retrieval & 128 (14.9) & 48 (15.4) & 41 (14.4) & 12.2 & 9.6 & Robust \\
+Conversation & 87 (10.1) & 46 (14.7) & 45 (15.8) & 12.2 & 9.6 & Composition \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-Optimization methods such as ProTeGi and OPRO search for instructions that improve a specified task objective \cite{pryzant2023protegi,yang2024opro}. The limited transfer of OPRO gains to smaller models illustrates the dependence on the evaluated model and task \cite{zhang2024revisitingopro}. DSPy extends optimization to multi-step pipelines \cite{khattab2024dspy}, while Ramnath et al.~\cite{ramnath2025aposurvey} synthesize automatic prompt optimization techniques. Peak task performance, stability under reformulation and intrinsic adequacy of a specification are distinct constructs. Optimization and sensitivity studies provide input-related evidence only to the extent that the input property and its relationship to the outcome are explicitly examined.
+\paragraph{Supported results.} Output quality is the dominant assessment target in every population and for both readers. Context and retrieval (14.4--15.4\%) and operational quality (15.4--20.0\%) are minority targets, with stable proportions across populations and readers. Conversation is assessed in 10.1--15.8\% of studies. Most studies cover one or two dimensions (68.9\% in the full corpus, 76.9\% in the subset without C1), and 119 studies (13.9\%) assess the output alone; this share is 19.9\% and 19.6\% in the two subsets.
 
-\subsection{Context and Retrieval Quality}
-\label{sec:context-quality}
+\paragraph{Reader-dependent results.} The share of studies assessing input and specification quality ranges from 44.9\% to 58.7\% across populations and differs by 41 points between paired readers (71.3\% versus 30.4\%). One reader coded the dimension whenever the prompt was varied; the other only when a property of the input itself was assessed. The proportion of input assessment is therefore not a stable result. Process and agent quality varies little across populations but differs by about 10 points between readers.
 
-RAG systems illustrate the difference between retrieved evidence and generated-answer quality. RAGAs distinguishes context relevance and generation measures \cite{es2024ragas}; ARES estimates context relevance, answer faithfulness and answer relevance using learned judges and a human calibration sample \cite{saadfalcon2024ares}; RAGChecker uses claim-level evidence for retrieval and generation diagnosis \cite{ru2024ragchecker}. Their measurement procedures differ in reference requirements and diagnostic granularity. Component scores alone do not establish causal attribution.
+\paragraph{How the dimensions are operationalized.} Input assessment ranges from intrinsic properties of a specification to the effect of reformulation on the response. Studies score prompt quality against a theoretical rubric and relate it to the feedback produced \cite{jacobsen2025the}, measure accuracy spread across meaning-preserving formats \cite{sclar2024formatting} or derive sensitivity indices from response likelihoods \cite{chatterjee2024posix}; optimization methods search for instructions that maximize a task objective \cite{pryzant2023protegi,yang2024opro}. Context assessment separates retrieved evidence from answer quality: RGB isolates noise robustness, negative rejection, information integration and counterfactual robustness \cite{chen2024benchmarki}, MIRAGE compares corpora and retrievers in medical RAG \cite{xiong2024benchmarki}, and RAGAs and ARES score context relevance separately from faithfulness \cite{es2024ragas,saadfalcon2024ares}. Process assessment ranges from terminal task success in interactive environments \cite{liu2024agentbench,zhou2024webarena} to incremental progress and requirement-level judgments of trajectories \cite{ma2024agentboard,zhuge2025agentjudge}. Conversation assessment requires dependence between turns or on persistent state: MT-Eval contrasts multi-turn with single-turn queries \cite{kwan2024mteval}, and long-term memory benchmarks evaluate retention over chronological dialogue \cite{jia2025evaluating,maharana2024locomo}. Operational assessment measures latency, throughput and energy of inference under varying models, hardware and batching \cite{samsi2023from,argerich2024measuring}.
 
-Evaluator comparisons reinforce this distinction. Cho et al.~\cite{cho2026graphene} report different responses to retrieval augmentation among expert and automated evaluators in a bounded materials-science task. Neloy and Islam report a median pairwise correlation of $0.21$ across 20 evaluation frameworks applied to 200 shared examples \cite{neloy2026metarag}. Disagreement may reflect different constructs as well as measurement error. Secondary reviews already address retrieval--generation relationships and operational efficiency \cite{knollmeyer2026rag,wu2026ragsurvey}; proposed reliability-aware architectures also combine multiple assessment targets \cite{garcialopez2026reliabilityrag}. Their conceptual integration must be distinguished from empirical validation. A correct answer need not imply successful retrieval, and faithfulness to retrieved evidence does not establish the independent truth of that evidence.
+\paragraph{Interpretation.} The response is the point at which the effects of upstream stages become observable, which explains its predominance; it does not follow that upstream quality is unimportant. The minority position of context, conversation and operation is consistent across populations and readers, whereas the relative position of input assessment depends on how input variation is interpreted.
 
-\subsection{Process, Agent and Trajectory Quality}
-\label{sec:agent-quality}
-
-AgentBench, WebArena, WorkArena and GAIA assess capabilities or task outcomes in interactive and tool-dependent settings \cite{liu2024agentbench,zhou2024webarena,drouin2024workarena,mialon2024gaia}. These benchmarks provide useful outcome evidence, but tool dependence or a successful environment state does not certify intermediate actions. AgentBoard measures incremental progress \cite{ma2024agentboard}, whereas SWE-agent investigates the effect of the agent--computer interface on software-task outcomes \cite{yang2024sweagent}. Progress and intervention-based comparisons provide different evidence from terminal success alone.
-
-Agent-as-a-Judge evaluates intermediate and final behavior against hierarchical requirements and human assessment \cite{zhuge2025agentjudge}. AgentRewardBench compares 12 LLM-based evaluators on 1,302 expert-annotated web-agent trajectories and reports that no judge is universally best across its settings \cite{lu2025agentrewardbench}. The validity-oriented review by Nageshwaran et al.~\cite{nageshwaran2026agent} places these concerns within agent benchmark design. The key distinction is between trace availability, explicit trajectory assessment and evidence validating the instrument used to judge a trajectory. Process quality must not be inferred merely from the presence of an agent architecture.
-
-\subsection{Output and Response Quality}
-\label{sec:output-quality}
-
-Output evaluation encompasses correctness, factual support, instruction compliance and usefulness. BERTScore measures contextual similarity to references \cite{zhang2020bertscore}, while Adlakha et al.~\cite{adlakha2024correctness} distinguish correctness relative to user needs from faithfulness to supplied knowledge. TruthfulQA targets common misconceptions \cite{lin2022truthfulqa}; FActScore checks atomic claims against evidence \cite{min2023factscore}; AlignScore estimates textual consistency \cite{zha2023alignscore}; and SelfCheckGPT uses cross-sample disagreement as a signal of potentially unsupported claims \cite{manakul2023selfcheckgpt}. Similarity, evidence support and stochastic consistency are not interchangeable indicators of truth.
-
-G-Eval and MT-bench illustrate structured model-based judgment and comparison with human preferences \cite{liu2023geval,zheng2023mtbench}. DINGO examines fine-grained instruction compliance \cite{gu2024dingo}, whereas SWE-bench assesses executable repository-task outcomes \cite{jimenez2024swebench}. HELM demonstrates multidimensional evaluation across standardized scenarios \cite{liang2023helm}. Each method answers a particular question about an output or outcome; neither a single score nor a collection of independent scores establishes the quality of upstream components.
-
-\subsection{Conversation and Interaction Quality}
-\label{sec:conversation-quality}
-
-Conversation assessment requires evidence of dependencies between turns, persistent state or interactive feedback. MT-Eval compares multi-turn queries with single-turn counterparts to examine performance degradation and error propagation \cite{kwan2024mteval}. MultiChallenge targets cross-turn instruction and context handling with instance-level rubrics \cite{deshpande2025multichallenge}, while CMT-Eval examines persona-sensitive Chinese-language interaction \cite{tian2025cmteval}. These designs expose limitations not necessarily visible in independent response scores.
-
-LoCoMo assesses long-range conversational memory and temporal understanding \cite{maharana2024locomo}; LongMemEval additionally examines indexing, retrieval and reading stages, providing a concrete example of component-level memory analysis \cite{wu2025longmemeval}. MINT investigates tool use and feedback in multi-turn tasks \cite{wang2024mint}; $\tau$-bench verifies environment goals and repeated task success \cite{yao2025taubench}; and SOTOPIA evaluates social interaction in simulated scenarios \cite{zhou2024sotopia}. Their differing reference and simulation assumptions delimit the conclusions. Final-turn correctness, state maintenance and successful interaction are related but distinct targets.
-
-\subsection{Operational and System Quality}
-\label{sec:operational-quality}
-
-Operational evaluation includes latency, throughput, cost, resource use and service availability. vLLM investigates KV-cache management and throughput \cite{kwon2023vllm}; Sarathi-Serve examines interference between prefill and decoding under latency constraints \cite{agrawal2024sarathi}; DistServe studies sustainable serving capacity under joint latency objectives \cite{zhong2024distserve}. These are important operational relationships, but inference-serving phases are not equivalent to the full application lifecycle.
-
-Splitwise evaluates throughput, cost and power alternatives \cite{patel2024splitwise}; SGLang studies runtime efficiency across structured LLM workloads \cite{zheng2024sglang}; Poddar et al.~\cite{poddar2025energy} examine inference energy across tasks and configurations; and DynamoLLM evaluates energy, carbon and cost under service objectives \cite{stojkovic2025dynamollm}. Such studies demonstrate sophisticated operational evaluation without necessarily establishing preservation of semantic or interaction quality. Section~\ref{sec:operational-tradeoffs} discusses the evidence required to connect these properties.
-
-\paragraph{Synthesis.}
-Across the six dimensions, the measurement target, reference and scope of inference determine what a result establishes. The examples show why architectural presence, downstream success and validated component-level measurement must be distinguished. Section~\ref{sec:evaluation-methods} examines the mechanisms producing these judgments, before Section~\ref{sec:integration} considers how the measurements are related.
+\paragraph{Limitation.} Architectural presence does not justify a dimension, so a RAG or agent system assessed only through its answer contributes output evidence. These distributions describe what is measured, not which components the evaluated systems contain.
